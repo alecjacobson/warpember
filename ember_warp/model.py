@@ -1,0 +1,364 @@
+"""Quantize once and preserve plane references and per-corner provenance."""
+
+from dataclasses import dataclass
+from enum import Enum
+
+import numpy as np
+import warp as wp
+
+from .planes import Plane, edge, triangle, valid
+from .rings import Data, Ring, Soup, copy_data, data, shift, soup
+
+wp.set_module_options({"enable_backward": False, "fuse_fp": False})
+LIMIT = (1 << 26) - 1
+
+
+class Status(str, Enum):
+    OK = "OK"
+    INVALID_INPUT = "INVALID_INPUT"
+    UNVERIFIED_PWN = "UNVERIFIED_PWN"
+    RANGE = "RANGE"
+    CAPACITY = "CAPACITY"
+    TRACE_UNRESOLVED = "TRACE_UNRESOLVED"
+    INVARIANT = "INVARIANT"
+
+
+class GeometryError(ValueError):
+    def __init__(self, status, detail):
+        self.status = status
+        super().__init__(f"{status.value} {detail}")
+
+
+def check_size(*values):
+    if any(not 0 <= v < 2**31 - 1 for v in values):
+        raise GeometryError(Status.CAPACITY, "array exceeds the signed page limit")
+
+
+def launch(kernel, n, args, device, block=128):
+    if n:
+        wp.launch(kernel, n, inputs=args, device=device, block_dim=block)
+
+
+@dataclass(frozen=True)
+class Frame:
+    origin: tuple
+    length: float
+    bits: int
+
+
+def make_frame(bounds, bits=26):
+    """Define a shared frame from two extreme corners."""
+    x = np.asarray(bounds, dtype=np.float64)
+    if not isinstance(bits, int) or not 1 <= bits <= 26 or x.shape != (2, 3) or not np.isfinite(x).all():
+        raise GeometryError(Status.INVALID_INPUT, "expected two finite corners and 1 to 26 bits")
+    delta = x[1] - x[0]
+    if (delta < 0).any() or not 0 < max(delta) < float("inf"):
+        raise GeometryError(Status.INVALID_INPUT, "invalid or empty extent")
+    return Frame(tuple(x[0]), float(max(delta)), bits)
+
+
+@wp.kernel
+def _map(
+    v: wp.array[wp.vec3d],
+    m: wp.array2d[wp.float64],
+    out: wp.array[wp.vec3d],
+    bounds: wp.array[wp.float64],
+    bad: wp.array[int],
+):
+    i = wp.tid()
+    x = v[i]
+    y = wp.vec3d()
+    for k in range(3):
+        t = m[k, 0] * x[0] + m[k, 1] * x[1] + m[k, 2] * x[2] + m[k, 3]
+        if not wp.isfinite(t):
+            wp.atomic_max(bad, 0, i + 1)
+        wp.atomic_min(bounds, k, t)
+        wp.atomic_max(bounds, k + 3, t)
+        y[k] = t
+    out[i] = y
+
+
+def _mapped(vertices, transform, device):
+    v = np.asarray(vertices)
+    if v.ndim != 2 or v.shape[1] != 3 or v.dtype.kind not in "fiu":
+        raise GeometryError(Status.INVALID_INPUT, "expected numeric (N,3) vertices")
+    m = np.eye(3, 4) if transform is None else np.asarray(transform, dtype=np.float64)
+    if m.shape == (4, 3):
+        m = m.T
+    if m.shape != (3, 4):
+        raise GeometryError(Status.INVALID_INPUT, "expected a 3x4 affine matrix")
+    raw = wp.array(np.ascontiguousarray(v, dtype=np.float64), dtype=wp.vec3d, device=device)
+    out = wp.empty_like(raw)
+    bounds = wp.array([np.inf] * 3 + [-np.inf] * 3, dtype=wp.float64, device=device)
+    bad = wp.zeros(1, dtype=int, device=device)
+    launch(
+        _map,
+        len(v),
+        [raw, wp.array(np.ascontiguousarray(m), dtype=wp.float64, device=device), out, bounds, bad],
+        device,
+    )
+    if bad.numpy()[0]:
+        raise GeometryError(Status.INVALID_INPUT, "nonfinite transformed vertex")
+    return out, bounds
+
+
+@wp.kernel
+def _combine_bounds(a: wp.array[wp.float64], b: wp.array[wp.float64]):
+    k = wp.tid()
+    wp.atomic_min(a, k, b[k])
+    wp.atomic_max(a, k + 3, b[k + 3])
+
+
+def joint_frame(instances, device="cpu", bits=26):
+    """Compute the common bounds of (vertices, affine matrix) instances."""
+    bounds = wp.array([np.inf] * 3 + [-np.inf] * 3, dtype=wp.float64, device=device)
+    for v, m in instances:
+        _, b = _mapped(v, m, device)
+        launch(_combine_bounds, 3, [bounds, b], device)
+    return make_frame(bounds.numpy().reshape(2, 3), bits)
+
+
+@wp.kernel
+def _snap(
+    v: wp.array[wp.vec3d], o: wp.vec3d, length: wp.float64, limit: int, q: wp.array[wp.vec3i], bad: wp.array[int]
+):
+    i = wp.tid()
+    y = wp.vec3i()
+    for k in range(3):
+        t = v[i][k]
+        if length > wp.float64(0):
+            t = t - o[k]
+            if t < wp.float64(0) or t > length:
+                wp.atomic_max(bad, 0, i + 1)
+                return
+            t = wp.floor(t * wp.float64(limit) / length + wp.float64(0.5))
+        if wp.abs(t) > wp.float64(limit) or wp.floor(t) != t:
+            wp.atomic_max(bad, 0, i + 1)
+            return
+        y[k] = int(t)
+    q[i] = y
+
+
+@wp.kernel
+def _import(q: wp.array[wp.vec3i], f: wp.array[wp.vec3l], out: Soup, d: Data, source: int, bad: wp.array[int]):
+    i = wp.tid()
+    refs = f[i]
+    for k in range(3):
+        if refs[k] < wp.int64(0) or refs[k] >= wp.int64(q.shape[0]):
+            wp.atomic_max(bad, 1, i + 1)
+            return
+    a = q[int(refs[0])]
+    b = q[int(refs[1])]
+    c = q[int(refs[2])]
+    s = triangle(a, b, c)
+    if not valid(s):
+        wp.atomic_max(bad, 2, i + 1)
+        return
+    out.planes[4 * i] = s
+    r = Ring()
+    r.s = i * 4 + 1
+    r.start = i * 3
+    r.n = 3
+    r.origin = i
+    out.rings[i] = r
+    d.source[i] = source
+    d.face[i] = i
+    d.original_edges[i] = wp.vec3i(r.s + 1, r.s + 2, r.s + 3)
+    for k in range(3):
+        v = q[int(refs[k])]
+        d.corners[i, k] = v
+        out.planes[4 * i + k + 1] = edge(v, q[int(refs[(k + 1) % 3])], s)
+        out.edges[3 * i + k] = r.s + 1 + k
+
+
+@wp.kernel
+def _link(c: wp.array2d[wp.vec3i], heads: wp.array[int], links: wp.array[int]):
+    i = wp.tid()
+    a = c[i // 3, i % 3]
+    b = c[i // 3, (i + 1) % 3]
+    # Collisions affect work only. Always compare the two endpoints.
+    h = wp.uint32(0)
+    for k in range(3):
+        h = (h * wp.uint32(16777619)) ^ wp.uint32(a[k] + b[k])
+    slot = int(h % wp.uint32(heads.shape[0]))
+    links[i] = wp.atomic_exch(heads, slot, i + 1)
+    links[i + links.shape[0] // 2] = slot
+
+
+@wp.kernel
+def _balance(c: wp.array2d[wp.vec3i], heads: wp.array[int], links: wp.array[int], bad: wp.array[int]):
+    i = wp.tid()
+    a = c[i // 3, i % 3]
+    b = c[i // 3, (i + 1) % 3]
+    j = heads[links[i + links.shape[0] // 2]] - 1
+    total = int(0)
+    while j >= 0:
+        x = c[j // 3, j % 3]
+        y = c[j // 3, (j + 1) % 3]
+        if x == a and y == b:
+            total += 1
+        if x == b and y == a:
+            total -= 1
+        j = links[j] - 1
+    if total != 0:
+        wp.atomic_max(bad, 0, i + 1)
+
+
+@wp.kernel
+def _junctions(c: wp.array2d[wp.vec3i], bad: wp.array[int]):
+    # The derivative of the oriented interval sum on each supporting
+    # line consists of +1 at tails and -1 at heads, even at T-junctions.
+    i = wp.tid()
+    a = c[i // 3, i % 3]
+    b = c[i // 3, (i + 1) % 3]
+    for k in range(2):
+        p = a if k == 0 else b
+        total = int(0)
+        for j in range(c.shape[0] * 3):
+            x = c[j // 3, j % 3]
+            y = c[j // 3, (j + 1) % 3]
+            if x == p or y == p:
+                z = y if x == p else x
+                if not valid(triangle(a, b, z)):
+                    total += 1 if x == p else -1
+        if total != 0:
+            wp.atomic_max(bad, 0, i + 1)
+
+
+class Mesh:
+    """Hold a validated device soup. Treat the buffers as immutable."""
+
+    status = Status.OK
+
+    def __init__(self, pool, attrs, frame, front=None, back=None, stats=None, solid=True):
+        self.pool, self.attrs, self.frame = pool, attrs, frame
+        self.planes, self.edges, self.rings = pool.planes, pool.edges, pool.rings
+        self.device = self.rings.device
+        self.n = len(self.rings)
+        self.front, self.back = front, back
+        self.stats = {} if stats is None else stats
+        self.solid = solid
+        for key in Data.vars:
+            setattr(self, key, getattr(attrs, key))
+
+    def numpy(self):
+        """Download exact buffers for offline inspection and serialization."""
+        r = self.rings.numpy()
+        p = self.planes.numpy()
+        result = dict(
+            support=r["s"],
+            offsets=np.append(r["start"].astype(np.int64), np.int64(len(self.edges))),
+            planes=np.column_stack([p[k] for k in p.dtype.names]).astype(np.int64),
+            edges=self.edges.numpy(),
+        )
+        for k in Data.vars:
+            result[k] = getattr(self, k).numpy()
+        if self.front is not None:
+            result.update(front=self.front.numpy(), back=self.back.numpy())
+        return result
+
+
+def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, uv=None, material=None):
+    """Snap and validate a closed triangle soup, or use exact integer coordinates."""
+    v, f = np.asarray(V), np.asarray(F)
+    if frame is None and (v.dtype.kind not in "iu" or transform is not None):
+        raise GeometryError(Status.INVALID_INPUT, "floating or transformed input requires a shared frame")
+    if f.ndim != 2 or f.shape[1] != 3 or f.dtype.kind not in "iu":
+        raise GeometryError(Status.INVALID_INPUT, "expected integer (N,3) indices")
+    n = len(f)
+    check_size(len(v), n * 6)
+    if not isinstance(source, (int, np.integer)) or not -(1 << 31) <= source < 1 << 31:
+        raise GeometryError(Status.RANGE, "source must fit int32")
+    mapped, bounds = _mapped(v, transform, device)
+    if frame is None:
+        b = bounds.numpy()
+        if np.any(b[3:] - b[:3] > LIMIT):
+            raise GeometryError(Status.RANGE, "integer extent exceeds the plane proof")
+    q = wp.empty(len(v), dtype=wp.vec3i, device=device)
+    bad = wp.zeros(3, dtype=int, device=device)
+    launch(
+        _snap,
+        len(v),
+        [
+            mapped,
+            wp.vec3d(*(frame.origin if frame else (0, 0, 0))),
+            frame.length if frame else 0.0,
+            (1 << frame.bits) - 1 if frame else LIMIT,
+            q,
+            bad,
+        ],
+        device,
+    )
+    if bad.numpy()[0]:
+        raise GeometryError(Status.RANGE, "out-of-frame vertex")
+    out = soup(n, n * 3, wp.empty(n * 4, dtype=Plane, device=device), device)
+    d = data(n, device)
+    faces = wp.array(np.ascontiguousarray(f, dtype=np.int64), dtype=wp.vec3l, device=device)
+    launch(_import, n, [q, faces, out, d, source, bad], device)
+    _, index, collapsed = bad.numpy()
+    if index or collapsed:
+        raise GeometryError(Status.INVALID_INPUT, f"invalid index or collapsed face {max(index, collapsed) - 1}")
+    heads = wp.zeros(n * 3, dtype=int, device=device)
+    links = wp.empty(n * 6, dtype=int, device=device)
+    launch(_link, n * 3, [d.corners, heads, links], device)
+    launch(_balance, n * 3, [d.corners, heads, links, bad], device)
+    if bad.numpy()[0]:
+        bad.zero_()
+        launch(_junctions, n * 3, [d.corners, bad], device)
+        if bad.numpy()[0]:
+            raise GeometryError(Status.UNVERIFIED_PWN, f"open oriented chain at edge {bad.numpy()[0] - 1}")
+    if uv is not None:
+        if np.shape(uv) != (n, 3, 2):
+            raise ValueError("expected three UV pairs per face")
+        d.uv = wp.array(np.ascontiguousarray(uv, dtype=np.float64), dtype=wp.vec2d, device=device)
+    if material is not None:
+        if np.shape(material) != (n,):
+            raise ValueError("expected one material per face")
+        d.material = wp.array(np.ascontiguousarray(material, dtype=np.int32), dtype=int, device=device)
+    return Mesh(out, d, frame)
+
+
+@wp.kernel
+def _append(inp: Soup, a: Data, out: Soup, b: Data, fo: int, eo: int, po: int, operand: int):
+    i = wp.tid()
+    r = inp.rings[i]
+    for j in range(r.n):
+        out.edges[r.start + eo + j] = shift(inp.edges[r.start + j], po)
+    r.start += eo
+    r.s = shift(r.s, po)
+    r.origin = i + fo
+    out.rings[i + fo] = r
+    copy_data(a, i, b, i + fo, po)
+    b.operand[i + fo] = operand
+
+
+def bind(meshes, jumps=None):
+    """Bind oriented solids to the rows of an integer winding jump matrix."""
+    if not meshes:
+        raise ValueError("at least one operand is required")
+    device = meshes[0].device
+    frame = meshes[0].frame
+    if any(not a.solid or a.device != device or a.frame != frame for a in meshes):
+        raise ValueError("all operands must be oriented solids sharing one frame and device")
+    j = np.eye(len(meshes), dtype=np.int32) if jumps is None else np.asarray(jumps)
+    if j.ndim != 2 or j.shape[0] != len(meshes) or not j.shape[1] or j.dtype.kind not in "iu":
+        raise ValueError("expected an integer jump row per operand")
+    n = sum(m.n for m in meshes)
+    ne = sum(len(m.edges) for m in meshes)
+    np_ = sum(len(m.planes) for m in meshes)
+    check_size(n, ne, np_, n * j.shape[1])
+    if max(abs(int(x)) for x in j.flat) * max(n, 1) * 8 >= 2**31:
+        raise GeometryError(Status.RANGE, "winding accumulation could overflow")
+    out = soup(n, ne, wp.empty(np_, dtype=Plane, device=device), device)
+    d = data(n, device)
+    fo = eo = po = 0
+    for i, a in enumerate(meshes):
+        if len(a.planes):
+            wp.copy(out.planes, a.planes, dest_offset=po)
+        launch(_append, a.n, [a.pool, a.attrs, out, d, fo, eo, po, i], device)
+        fo += a.n
+        eo += len(a.edges)
+        po += len(a.planes)
+    result = Mesh(out, d, frame, solid=False)
+    result.jumps = wp.array(np.ascontiguousarray(j, dtype=np.int32), dtype=int, device=device)
+    return result
