@@ -18,8 +18,6 @@ def test_milling_entry(tmp_path):
     np.testing.assert_equal(rows[1]["continued_from"], 1)
     np.testing.assert_equal(rows[0]["removed"], "0")
     volumes = [Fraction(r["volume"]) for r in rows]
-    np.testing.assert_array_equal(
-        [a - b for a, b in pairwise(volumes)], [Fraction(r["removed"]) for r in rows[1:]]
-    )
+    np.testing.assert_array_equal([a - b for a, b in pairwise(volumes)], [Fraction(r["removed"]) for r in rows[1:]])
     np.testing.assert_equal(volumes[0] > volumes[-1], True)
     np.testing.assert_equal((tmp_path / "checkpoints/stock-012.npz").exists(), True)

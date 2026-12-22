@@ -1,0 +1,63 @@
+# Running the experiments
+
+The package depends on Warp and NumPy. Run the measurement, plotting and offline oracle commands from the checkout with `uv sync --locked`. The solver wheel can be built separately with `uv build --wheel`. It excludes the repository-only experiment harness, tests and fixture metadata.
+
+The Linux x86-64 warp-lang 1.20.1 wheel has SHA-256 `6b04a0f2bdba5a6ec3dac2339a5ed3b54ee5339daf14713d9a56ca667c2b0d72`. Other platform hashes are recorded in the lock file.
+
+See the [benchmark source guide](../bench/README.md) for original asset credits, raw import checks, gallery panels, placement choices, batch runs and exact replay commands.
+
+## Inputs and historical scope
+
+[The original project](https://www.graphics.rwth-aachen.de/publication/03339/) links the supplemental archive. The ordered [manifest](../cases/pairs.jsonl) preserves all 1,000 rows, including reuse of the same file IDs. The [catalog](../cases/pairs-assets.jsonl) links those rows to 1,499 distinct raw Thingi10K file IDs with asset hashes, face counts and source metadata. The operation is inferred from the [Manifold runner](https://github.com/elalish/manifold/tree/066e54d5d06844b96e407edd1bbcd6c8201e1348/extras/ember_tests). We use A minus B. The two affine transforms act on column vectors. The first three columns give the basis images relative to the translated origin. The fourth gives translation.
+
+[Recovery](../bench/recover.py) verifies the ZIP and embedded case JSON by SHA-256, checks the secondary catalog and reads the raw file index. The historical references in [the targets](../ember-paper-targets.json) include reported numbers and coordinates digitized from plots. The authors' executable, corresponding comparator builds, drill sweep geometry and gallery camera matrices have not been verified. The old Intel i9 timings cannot be divided by these Warp times to establish a speedup.
+
+The pair runner fetches each original STL if no directory is configured. Set `THINGI10K_RAW` for a local directory of the original STL files. To use the same indexed inputs as the saved trials, set `THINGI10K_NPZ` to the `npz` directory of the [pinned Thingi10K snapshot](https://huggingface.co/datasets/Thingi10K/Thingi10K/tree/2d5d3b2f3cd3711028ad75b12788c13b25559ec6/npz). Indexed data take precedence. The harness checks the asset bytes against the recorded hashes.
+
+All [indexed CPU](../bench/evidence/preflight-cpu/imports.jsonl) and [indexed CUDA](../bench/evidence/preflight-cuda/imports.jsonl) import statuses, frames and successful snapped triangle streams agree. The [raw audit](../bench/evidence/preflight-raw/imports.jsonl) found 219 last-bit frame differences between original and indexed inputs. All 988 successful integer streams still agree. Strict import rejects 12 rows because at least one triangle collapses on the grid. The [diagnostic experiment](../evidence/diagnostic/diagnostic.jsonl) records 298 explicitly quarantined face instances, checks residual inputs and verifies the resulting outputs. Keep the strict failures in every denominator.
+
+## Commands
+
+Choose an idle device before timing, including for warm-ups and compilation. A job writes to a fresh directory. Use the commands below separately.
+
+```bash
+uv run python -m ember_warp check --suite exact --device cpu --random-scenes 1000
+uv run python -m ember_warp check --suite exact --device cuda:0 --force-replay
+uv run python -m ember_warp bench --suite pairs --device cuda:0 --rows 34 --out runs/one
+uv run python -m ember_warp bench --suite pairs --variant all --device cuda:0 --out runs/all
+uv run python -m ember_warp bench --suite milling --save-checkpoints --out runs/tools
+uv run python -m ember_warp bench --suite fixtures --device cpu --out runs/fixtures
+uv run python -m ember_warp bench --suite gallery --figures 21 22 --small --out runs/layers-grid
+uv run python -m ember_warp reproduce --figures 1-26 --include-threshold --out runs/ledger
+```
+
+Omit `--rows` to include every pair. Indices start at zero. A strict run exits nonzero if any case fails. It continues recording independent cases. The default plot command consumes the repository evidence directories. Pass `--inputs` followed by individual JSONL paths or run directories to use other measurements. A policy or pair result with missing repetitions stays out of the timing aggregate.
+
+## Measurement intervals
+
+- **Resident.** Start after binding the transformed inputs. Stop after selection and plane compaction. Use a pair of CUDA events on the work stream or a monotonic CPU clock. The pipeline includes the launches, allocation and host waits required by the algorithm.
+- **End to end.** Time decoded host arrays through device transformation, import, binding, solve and synchronized exact download. Exclude file reads, postprocessing, plotting and independent validation.
+- **Batched.** Submit a declared group of already resident inputs, retaining each result through group completion. Report throughput separately from the per-case median distribution. The host scheduler has data-dependent waits, even in a batch.
+
+The first call for a variant in a job is recorded separately. Compilation can already be cached. Production latency trials use two warm-ups and seven measured calls per case. A separate survey takes one measured sample, without the two warm-ups. The first successful sample of each distinct native output undergoes device structural and closed-chain verification and independent winding checks at up to two deterministic interior points. Repeated exact buffer hashes must match. Three size strata also have [full CPU/CUDA overlays](../evidence/overlay/overlay.jsonl).
+
+Use seed 3530181. To replay the independent survey batches, run `python -m bench.groups --size 20` and pass each row of indices to the pair command with `--warmups 0 --reps 1` in a separate output directory. For the repeated series, the `all` trials on rows 34, 346 and 350 come from the ablation runs. Generate the remaining batches with `python -m bench.groups --size 8 --skip 34 346 350`. The pair driver shuffles inside each batch with the same seed. The CPU survey uses batches of ten at nice level 10, with the same single-sample protocol as the CUDA survey. Every batch records the exact order. A nonzero exit from a complete batch with strict input failures is expected.
+
+The figure builder uses the per-case median, then the geometric mean across successful cases. Throughput is the sum of both input face counts divided by summed median times. Paired ratios use only common successful case IDs with equal integer-stream hashes. Bootstrap intervals resample the matched log ratios with replacement. With only a few policy cases these intervals are descriptive. Hardware counters, launch-level occupancy and device memory traffic require a separate hardware profiler. Buffer sizes, wall-clock stage durations and queue lengths do not estimate those counters.
+
+## Policy checks
+
+The ablation, profiling and CUDA block experiments use rows 34, 346 and 350. The threshold sweep uses rows 346 and 350. These small cases were selected for tractability. They are not a random sample of the 1,000 pairs. Run `--variant ablations`, `profile`, `blocks` or `threshold` through the same pair command. Compare only one changed option at a time. Variance uses a sampled mean, while median bisects the rounded centroid order. The threshold test is inclusive. The default symbolic classifier's slow-path control forces the global corner scan. The finite-path solver is a separate control.
+
+A raw imported mesh lacks a unit-boundary certificate. Toggling the shortcut alone on that mesh is a negative control. The [policy checker](../bench/check_policies.py) separately certifies both operands before timing the same scene with direct emission on and off. This check also regenerates each distinct measured surface by digest and compares ordered labels and exact oriented multiplicity against the baseline. Preprocessing is recorded separately from its synchronized resident wall times.
+
+To repeat the overlay and certificate check, start with the archived policy logs. Use a fresh output directory for the comparison report.
+
+```bash
+uv run python -m bench.check_policies replay --index 346 --scratch runs/control
+uv run python -m bench.check_policies compare --index 346 --scratch runs/control --policy runs/verified
+```
+
+## Machine and resource scope
+
+The saved measurements used a four-core CPU quota, an AMD EPYC 9B45 host and an NVIDIA RTX PRO 6000 Blackwell MIG 2g.48gb slice. GPU benchmarks ran under a cooperative exclusive lock with activity checks. Correctness work used a shared lock. No unrelated GPU activity was visible during preflight. Process queries were permission-limited, so hardware-wide isolation could not be established. Exclusive GPU access did not reserve CPU time. Each benchmark family records CPU throttling metadata in its manifests or summaries. Results include the cost of Python scheduling. They describe this hardware and port only.
