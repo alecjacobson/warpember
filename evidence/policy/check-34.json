@@ -1,0 +1,543 @@
+{
+  "machine": {
+    "start": "2026-12-22T22:04:32.348304+00:00",
+    "revision": "0d7158b32916efc7f05b0441b9154d195dda5548",
+    "dirty": true,
+    "os": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "warp": "1.20.1",
+    "numpy": "2.5.5",
+    "device": "cuda:0",
+    "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+    "cpu": {
+      "quota": "400000 100000",
+      "usage": "usage_usec 114552891721\nuser_usec 106243926561\nsystem_usec 8308965159\ncore_sched.force_idle_usec 0\nnr_periods 3354275\nnr_throttled 56622\nthrottled_usec 12400987722\nnr_bursts 0\nburst_usec 0"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "timer": "cuda events",
+    "driver": [
+      13,
+      2
+    ],
+    "toolkit": [
+      13,
+      4
+    ],
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.91.07, 2332 MHz, 12481 MHz"
+  },
+  "source_row": 34,
+  "variants": {
+    "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "paper_only": false,
+        "path_attempts": 32,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 64,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "block64",
+        "block128",
+        "block256",
+        "profile",
+        "all",
+        "no_shortcuts",
+        "no_fast_trace",
+        "no_prune"
+      ],
+      "overlay": {
+        "rings": [
+          9022,
+          9022
+        ],
+        "edges": [
+          34907,
+          34907
+        ],
+        "residual_events": 0
+      }
+    },
+    "fe18694ee29fae704eaeb286d95f38cd731ab7df06ffffe8af16ec75288d964c": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "variance",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "variance"
+      ],
+      "overlay": {
+        "rings": [
+          9022,
+          9004
+        ],
+        "edges": [
+          34907,
+          34835
+        ],
+        "residual_events": 0
+      }
+    },
+    "5492b0a2038b8c68db81b52c7d60ed26de989593aa2925f7dd800a55ad52456f": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "median",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "median"
+      ],
+      "overlay": {
+        "rings": [
+          9022,
+          10507
+        ],
+        "edges": [
+          34907,
+          40847
+        ],
+        "residual_events": 0
+      }
+    },
+    "fc8ecbb3c72cc920b27530e284d70922f9c6e075a456518473f047589ccff83a": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "midpoint",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "midpoint"
+      ],
+      "overlay": {
+        "rings": [
+          9022,
+          9180
+        ],
+        "edges": [
+          34907,
+          35539
+        ],
+        "residual_events": 0
+      }
+    },
+    "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "paper_only": false,
+        "path_attempts": 32,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "certified_direct"
+      ],
+      "overlay": {
+        "rings": [
+          9022,
+          6797
+        ],
+        "edges": [
+          34907,
+          26007
+        ],
+        "residual_events": 0
+      }
+    }
+  },
+  "certification_ms": 197.144195,
+  "eligible": [
+    true,
+    true
+  ],
+  "timings": [
+    {
+      "direct": false,
+      "rep": -2,
+      "resident_wall_ms": 213.031533,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": -1,
+      "resident_wall_ms": 213.401023,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 0,
+      "resident_wall_ms": 213.396623,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 1,
+      "resident_wall_ms": 239.724282,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 2,
+      "resident_wall_ms": 213.329583,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 3,
+      "resident_wall_ms": 213.503233,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 4,
+      "resident_wall_ms": 213.279363,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 5,
+      "resident_wall_ms": 213.186033,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": false,
+      "rep": 6,
+      "resident_wall_ms": 213.112823,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "direct_faces": 0,
+      "pairs": 100767
+    },
+    {
+      "direct": true,
+      "rep": -2,
+      "resident_wall_ms": 206.105299,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": -1,
+      "resident_wall_ms": 206.378079,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 0,
+      "resident_wall_ms": 206.469918,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 1,
+      "resident_wall_ms": 206.339719,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 2,
+      "resident_wall_ms": 206.212059,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 3,
+      "resident_wall_ms": 206.184698,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 4,
+      "resident_wall_ms": 206.308309,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 5,
+      "resident_wall_ms": 206.254179,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    },
+    {
+      "direct": true,
+      "rep": 6,
+      "resident_wall_ms": 206.320348,
+      "digest": "a24bf77d643ecb55d642a4be6ba6a2c2103023440deeec43bb3691e92b1b1033",
+      "direct_faces": 2202,
+      "pairs": 58829
+    }
+  ],
+  "cpu_end": {
+    "quota": "400000 100000",
+    "usage": "usage_usec 114568938561\nuser_usec 106259462523\nsystem_usec 8309476037\ncore_sched.force_idle_usec 0\nnr_periods 3354325\nnr_throttled 56625\nthrottled_usec 12400993450\nnr_bursts 0\nburst_usec 0"
+  },
+  "replay_source_sha256": "9ce4645c9c90faf8fb70c1b0676f3554617da4b7a9bc4c3603bcfc463c9686b9"
+}
