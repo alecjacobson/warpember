@@ -80,8 +80,9 @@ def compact(mesh):
     launch(_copy_planes, n, [mesh.planes, index, planes], device)
     launch(_remap, mesh.n, [mesh.pool, mesh.original_edges, index, out, attrs.original_edges], device)
     result = Mesh(out, attrs, mesh.frame, mesh.front, mesh.back, mesh.stats, mesh.solid)
-    if hasattr(mesh, "jumps"):
-        result.jumps = mesh.jumps
+    for key in ("jumps", "certified", "_selected", "_computed", "quarantined"):
+        if hasattr(mesh, key):
+            setattr(result, key, getattr(mesh, key))
     return result
 
 
