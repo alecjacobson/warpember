@@ -1,19 +1,12 @@
 """Exact mesh Boolean operations in Warp."""
 
-from .exact_io import compact, import_exact, verify, save, load
-from .attributes import interpolate, export
+from .attributes import export, interpolate
 from .engine import Config, arrange, boolean
+from .exact_io import compact, import_exact, load, save, verify
 from .model import Frame, GeometryError, Mesh, Status, bind, import_triangles, joint_frame, make_frame
 from .select import DIFFERENCE, INTERSECTION, UNION, XOR, Indicator, at_least, select, select_layers
 
 __all__ = [
-    "compact",
-    "import_exact",
-    "verify",
-    "save",
-    "load",
-    "interpolate",
-    "export",
     "DIFFERENCE",
     "INTERSECTION",
     "UNION",
@@ -28,9 +21,16 @@ __all__ = [
     "at_least",
     "bind",
     "boolean",
+    "compact",
+    "export",
+    "import_exact",
     "import_triangles",
+    "interpolate",
     "joint_frame",
+    "load",
     "make_frame",
+    "save",
     "select",
     "select_layers",
+    "verify",
 ]

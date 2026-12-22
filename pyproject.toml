@@ -16,4 +16,4 @@ line-length = 120
 
 [tool.ruff.lint]
 # Explicit scalar constructors distinguish dynamic Warp locals from constants.
-ignore = ["UP018"]
+ignore = ["UP018", "RUF046"]

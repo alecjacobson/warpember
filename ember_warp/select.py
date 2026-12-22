@@ -138,7 +138,10 @@ def publish(scene, planes, groups, op, stats):
             [cells, scene.attrs, f, b, flags, ro, eo, fo, offset, out, attrs, front, back],
             device,
         )
-    return compact(Mesh(out, attrs, scene.frame, front, back, stats, solid=op != 0))
+    result = compact(Mesh(out, attrs, scene.frame, front, back, stats, solid=op != 0))
+    result._selected = op != 0 and (hasattr(scene, "jumps") or getattr(scene, "_computed", False))
+    result._computed = hasattr(scene, "jumps")
+    return result
 
 
 def select(arrangement, indicator=UNION):

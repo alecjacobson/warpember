@@ -245,12 +245,12 @@ class Mesh:
         """Download exact buffers for offline inspection and serialization."""
         r = self.rings.numpy()
         p = self.planes.numpy()
-        result = dict(
-            support=r["s"],
-            offsets=np.append(r["start"].astype(np.int64), np.int64(len(self.edges))),
-            planes=np.column_stack([p[k] for k in p.dtype.names]).astype(np.int64),
-            edges=self.edges.numpy(),
-        )
+        result = {
+            "support": r["s"],
+            "offsets": np.append(r["start"].astype(np.int64), np.int64(len(self.edges))),
+            "planes": np.column_stack([p[k] for k in p.dtype.names]).astype(np.int64),
+            "edges": self.edges.numpy(),
+        }
         for k in Data.vars:
             result[k] = getattr(self, k).numpy()
         if self.front is not None:
@@ -360,5 +360,10 @@ def bind(meshes, jumps=None):
         eo += len(a.edges)
         po += len(a.planes)
     result = Mesh(out, d, frame, solid=False)
+    # Only a previously selected boundary is certified to have indicator
+    # winding 0/1 without nested or intersecting input components. Reusing
+    # that side pair requires a jump component untouched by other operands.
+    certified = [int(getattr(a, "_selected", False) and jumps is None) for a in meshes]
+    result.certified = wp.array(certified, dtype=int, device=device)
     result.jumps = wp.array(np.ascontiguousarray(j, dtype=np.int32), dtype=int, device=device)
     return result

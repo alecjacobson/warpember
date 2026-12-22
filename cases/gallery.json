@@ -1,0 +1,5439 @@
+[
+  {
+    "thing_id": 11660,
+    "title": "Two Color World",
+    "author": "m6mafia",
+    "license": "GNU - GPL",
+    "candidates": [
+      {
+        "file_id": 37266,
+        "thing_id": 11660,
+        "filename": "Land.stl",
+        "faces": 29472,
+        "npz_sha256": "6de44eeca9103786ad374caee75db5663db89f17e2b40d2cdd8f7c01c4436179",
+        "raw": "37266.stl",
+        "raw_sha256": "29e5b519a2e685eb5bbd706b23f96dc9079506f76c8362fa150074b6a9ee3535",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 37267,
+        "thing_id": 11660,
+        "filename": "Water.stl",
+        "faces": 37878,
+        "npz_sha256": "3456d6f4ca525e7e41c6396290ce86d34231bd624251628d67937a4cabab8304",
+        "raw": "37267.stl",
+        "raw_sha256": "40000d6efed027dc8ae9f5633acebc7efc711efbfa05b0a3452babfec6c33dd3",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 170,
+          "num_connected_components": 25
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 11782,
+    "title": "Laser Chess",
+    "author": "colah",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 37620,
+        "thing_id": 11782,
+        "filename": "laser_chess_GaurdOrKing.stl",
+        "faces": 12,
+        "npz_sha256": "987535a0f32c2175eee142bea5ba2929fc96c227d21996738401449fe50e5d90",
+        "raw": "37620.stl",
+        "raw_sha256": "0165eff96fe8bccfe68aed35fc753f123c4de89711d8e10fb29606e8b1964fce",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 37621,
+        "thing_id": 11782,
+        "filename": "laser_chess_pyramid.stl",
+        "faces": 16,
+        "npz_sha256": "e1ccef866bac738a5da34d977160a825b568e2768fe1bdf7ebd5ceffba2e7c14",
+        "raw": "37621.stl",
+        "raw_sha256": "1991f68b627aa550e9dfa7bcc570eaa64f0f3673fb1860316605df56b40f7202",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 4,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 37622,
+        "thing_id": 11782,
+        "filename": "laserchess-scarab-base.stl",
+        "faces": 28,
+        "npz_sha256": "5caed9cc1c51ea63120e8f54f6a958bfca8c2fd3b693ae5ae5576f80ed73db55",
+        "raw": "37622.stl",
+        "raw_sha256": "36e0b0226044467b65f766535fb6121ccf71993954aac90bc01b37284030496e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 37627,
+        "thing_id": 11782,
+        "filename": "laser_chess_laser.stl",
+        "faces": 80,
+        "npz_sha256": "90e82d6e2c1b98b407f420b14e53f78a580b7575f8838193ae637a75a74576e0",
+        "raw": "37627.stl",
+        "raw_sha256": "71157c0ce492fe0d6f86f4ad1e78e037f3543b67816834c8d4ed3c7f39299b9d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 16673,
+    "title": "metratron (by bathsheba grossman)",
+    "author": "addy",
+    "license": "GNU - GPL",
+    "candidates": [
+      {
+        "file_id": 54725,
+        "thing_id": 16673,
+        "filename": "metatron.stl",
+        "faces": 138380,
+        "npz_sha256": "8bf9899af36e07884d7ad6358a5a493c01cfbf43bf8dbb0063bbe3077d84f671",
+        "raw": "54725.stl",
+        "raw_sha256": "7ad51f7cfb928d10a538d79abe9215dcf14f27e100906ae028acce3083326311",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 17336,
+    "title": "Textured Earth",
+    "author": "bld",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 56630,
+        "thing_id": 17336,
+        "filename": "earthmap.stl",
+        "faces": 122880,
+        "npz_sha256": "1ded412cdd7d821a72fb3e5c7a543a05e47ce9b02946097a76c7babfd53e9067",
+        "raw": "56630.stl",
+        "raw_sha256": "c3ed51cab22f3daedf6b54b9f342a61f37874a5f97ecf2fff706d2ee93d0cc90",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 18284,
+    "title": "GOYLE",
+    "author": "fong182",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 59197,
+        "thing_id": 18284,
+        "filename": "GOYLE.STL",
+        "faces": 786432,
+        "npz_sha256": "f5cb3a35281fd1c0655f712df794d6f3fd64acf51f089f3532043c9beddba072",
+        "raw": "59197.stl",
+        "raw_sha256": "1ec85abfd311234364c6ad45aef0afc5728c4f02ac318ac637b32553bb1a9afb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 59333,
+        "thing_id": 18284,
+        "filename": "GOYLE_LOW.STL",
+        "faces": 196608,
+        "npz_sha256": "05d39202c9d367ca74d1ad903389411fd5e67fb17a95cab9caafcb835fd8103f",
+        "raw": "59333.stl",
+        "raw_sha256": "4963d28767d9ea0a15582d430f322aaf6c090a7358c47c6489dea9e20cc858a9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 59340,
+        "thing_id": 18284,
+        "filename": "GOYLE.obj",
+        "faces": 393216,
+        "npz_sha256": "e592126c855afd198bb06387a14dafb5b4f435a2216be2a799c412706b11d4a8",
+        "raw": "59340.obj",
+        "raw_sha256": "5adc273e9c3192244edf8d2a4deb4248ca5f9b6ba0826e2715b01dd2fe8b8f93",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 21103,
+    "title": "Anatomical Heart",
+    "author": "chanso1",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 65904,
+        "thing_id": 21103,
+        "filename": "FinishedScanHollow.stl",
+        "faces": 157726,
+        "npz_sha256": "7216641c1ac88bad74b572e6bd6c1fcb77eacc65cb4e779bdc65bef24d91dedb",
+        "raw": "65904.stl",
+        "raw_sha256": "1ec1d4c646bbe39c61963cca16199df11c8740b100b5621f5eb4ba08913a9212",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 3
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 43969,
+    "title": "Race Car",
+    "author": "CentaurDesign",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 121394,
+        "thing_id": 43969,
+        "filename": "Axel.stl",
+        "faces": 140,
+        "npz_sha256": "b3d471438547d87f2c739e9b4f7d79b20447eac0d900313a73843bcc94d09eaa",
+        "raw": "121394.stl",
+        "raw_sha256": "761e154d49b145dbe4614a59d6e0a37ef6f84ec8cc85525475291d4d5a2a25a7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121395,
+        "thing_id": 43969,
+        "filename": "Back.stl",
+        "faces": 2648,
+        "npz_sha256": "e4d1f38f8a689f37a43ac592631833c7a5223841ba2f7719ff4f3af2faa83e4f",
+        "raw": "121395.stl",
+        "raw_sha256": "4f9489dcc1a1baa29d42986444ca4954a0a9624119b4b68800a341b055488aca",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121396,
+        "thing_id": 43969,
+        "filename": "ChairFrontEngine.stl",
+        "faces": 6396,
+        "npz_sha256": "8280c9974a16600cc8113382a70134f9f685eddfe8c7b8d7b3202ce4c5773a50",
+        "raw": "121396.stl",
+        "raw_sha256": "5d6878181918ea3edc9e07c009b1912e88c2d23fc40d88bb3f33c8d8e3dcb1eb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 3
+        }
+      },
+      {
+        "file_id": 121397,
+        "thing_id": 43969,
+        "filename": "Chair-Support.stl",
+        "faces": 260,
+        "npz_sha256": "aa0664e0e26ded74c47859f1e2383c5e9dad28af26c0a07cdc10929d18d218d4",
+        "raw": "121397.stl",
+        "raw_sha256": "f15deb0c61e0159e5f5c53c81128795f6c122023b3ec44a4e2f73c6a240adf30",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121398,
+        "thing_id": 43969,
+        "filename": "Engine-Support.stl",
+        "faces": 364,
+        "npz_sha256": "05a04dd89cdb65c91ac06a0825c7afd69fabd690472a48aaabfa348cd5daf8ed",
+        "raw": "121398.stl",
+        "raw_sha256": "9b6caaae6ecd77eeb367520b4e3f004887ee3ca6bf9b07aa8c691563705fd3d7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121399,
+        "thing_id": 43969,
+        "filename": "Lock.stl",
+        "faces": 502,
+        "npz_sha256": "b4dbb0fcc719b5b5a021b556689ed0811dac7c96d008d355077acc613c800d5b",
+        "raw": "121399.stl",
+        "raw_sha256": "5bd7a174c01c97bd06073c39dd986923b510e9872904a125505940fc388bbef7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121400,
+        "thing_id": 43969,
+        "filename": "Wheel.stl",
+        "faces": 438,
+        "npz_sha256": "f2e8fe02b846ea187fcd8e043e190ad062b16c00958cd130a2d93ed2047ec1bf",
+        "raw": "121400.stl",
+        "raw_sha256": "d95c14ce27c6bad570dd8ecb88c1c5bc8451cab8ba5fcd500f0dd886ae977652",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 121401,
+        "thing_id": 43969,
+        "filename": "WheelsAndBack.stl",
+        "faces": 4400,
+        "npz_sha256": "823fde5ddbe26d388f06ec259820b4e8300396142740d4e595ad4bae73384965",
+        "raw": "121401.stl",
+        "raw_sha256": "61328a294a4f760254cef26c9a2327c0cbc101238900a0148261c4bf5652a185",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 5
+        }
+      },
+      {
+        "file_id": 121404,
+        "thing_id": 43969,
+        "filename": "AxelsAndLocks.stl",
+        "faces": 2568,
+        "npz_sha256": "47dd258a3fc6f2c3a03562191525a5324b5d13dc407e38057796da31aa7ebab7",
+        "raw": "121404.stl",
+        "raw_sha256": "71f118df00d5afb60ca8d3e4c9184a70288a534a2437f11aa115f2a458b48367",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 8
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 49865,
+    "title": "Lancia Stratos",
+    "author": "MakerBot",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 132420,
+        "thing_id": 49865,
+        "filename": "Axles.stl",
+        "faces": 9580,
+        "npz_sha256": "61036c7ae3848ecf8399405e54f52b59f5bacddc7501350694f7fb02b32f3daf",
+        "raw": "132420.stl",
+        "raw_sha256": "04da045ed80bfae394df248e2a390e9724e06f80bf6a6105ba99fcabd22138ab",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132421,
+        "thing_id": 49865,
+        "filename": "BackWindow.stl",
+        "faces": 3666,
+        "npz_sha256": "aff159164777e0d2b9522df885dc16c983bc6cef82b6d7a7cc2fa3d30065e20c",
+        "raw": "132421.stl",
+        "raw_sha256": "2db2f68b2eb6e7611730faf6d230d96ac26b2fdcd22b406fc1323e65e1d73b10",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132422,
+        "thing_id": 49865,
+        "filename": "ExhaustPipes.stl",
+        "faces": 11828,
+        "npz_sha256": "8ea73e088a8ff30c26821bf6ee3f388e78d62c6a91586e85395ac200236ea1d6",
+        "raw": "132422.stl",
+        "raw_sha256": "6a82d25adc3411e98535b2d34bf37821ac1054a9a00f72e460eacce993a91dda",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132423,
+        "thing_id": 49865,
+        "filename": "Floodlights.stl",
+        "faces": 2000,
+        "npz_sha256": "9aa17a47a6f92e3c125980b4f3a21ab630ce0c87577f2b666d99c29e17fcf6d5",
+        "raw": "132423.stl",
+        "raw_sha256": "8d3fdd2d03f61fae550801981de750d8a7d803d180cf9f97815eb62d5bdec312",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132424,
+        "thing_id": 49865,
+        "filename": "FloodLightsCase.stl",
+        "faces": 21132,
+        "npz_sha256": "f323e2730124faa62f896296729d0ccdacc28a84e0808ac53106b790cffe889b",
+        "raw": "132424.stl",
+        "raw_sha256": "cd6c243cfe787d73f7c72412aa247d56028ad211aabeeec8648fc7b7c5f3c1f1",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 30,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132425,
+        "thing_id": 49865,
+        "filename": "FrontGrill.stl",
+        "faces": 4604,
+        "npz_sha256": "d7d5084d5d437c04685dd6a0f7312c002a22472c13b33b3035469bf1fc36afd2",
+        "raw": "132425.stl",
+        "raw_sha256": "1f2bf2e36d66b3b885136d4a180954ffc47f5a5e68f13ee599fbdca1bce4492a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132426,
+        "thing_id": 49865,
+        "filename": "FrontLights.stl",
+        "faces": 7128,
+        "npz_sha256": "bc1f93d0a216187a9c0e6c8b22d635245d762d747afff2f414e905f956766274",
+        "raw": "132426.stl",
+        "raw_sha256": "767cdc624d134b9d1ff024c76063f514bd1c69b9970bf2b624b82f5ac950d72a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 8
+        }
+      },
+      {
+        "file_id": 132427,
+        "thing_id": 49865,
+        "filename": "GoodSmilePlate.stl",
+        "faces": 4509,
+        "npz_sha256": "a3e723a902761f6d0e7719d3c1ac32d740ad9bd2d46dd5033c0a841c3871ad3a",
+        "raw": "132427.stl",
+        "raw_sha256": "392a11c03378a2d5a3bf2f861f191a1de920d5565eedf60fb7c8a0586bc83356",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 27,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132428,
+        "thing_id": 49865,
+        "filename": "HandleCases.stl",
+        "faces": 3828,
+        "npz_sha256": "51b4799b2c73006cc2d5f581cc8c2256a99d58d385f73793f7a27120d29d6a13",
+        "raw": "132428.stl",
+        "raw_sha256": "462198560ca99f55d8a11a7577854c3cfc1c9125e52e6c4cf69df058f4f87cb2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132429,
+        "thing_id": 49865,
+        "filename": "HandleMetal.stl",
+        "faces": 728,
+        "npz_sha256": "bffa0a206ee80bb61329807fc01469b37e489c70290d7ce6679fdba4de5284c4",
+        "raw": "132429.stl",
+        "raw_sha256": "ee91b22fdd762504f7f95c939b2d272a6afd6046543373bad04c54b2730e9869",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132430,
+        "thing_id": 49865,
+        "filename": "Headlights.stl",
+        "faces": 2712,
+        "npz_sha256": "e65947537019ae9f8f1a0fb125c90f717fae5ba9f93e4a9467ed86deae2571f7",
+        "raw": "132430.stl",
+        "raw_sha256": "254df323928ba1bf624e3c2835e3c0022a457419a19c8e7c2c50179686560572",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132431,
+        "thing_id": 49865,
+        "filename": "Hood.stl",
+        "faces": 12488,
+        "npz_sha256": "94906bb5b0913197caceff8b88137b4ec97afae9a0db9ba4f169ec75f570dbe3",
+        "raw": "132431.stl",
+        "raw_sha256": "987c2c176719ba9679942cb3fe6069011c34e59ee430c2a80e826661a99d77f4",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132432,
+        "thing_id": 49865,
+        "filename": "LancioStratosBody.stl",
+        "faces": 290080,
+        "npz_sha256": "418b255b0c340c9b6dba5da2460e239b9092ca4c55a5fbc93323709481aeb165",
+        "raw": "132432.stl",
+        "raw_sha256": "9f489ade90c41e1c60d15ccbf971b4b0033cbafcdfac20d18fca8d0a5e3418cf",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 19769,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132433,
+        "thing_id": 49865,
+        "filename": "Latches.stl",
+        "faces": 1766,
+        "npz_sha256": "16785163b5db087de302af07636f2756fe68a3ebc764a220be5453ba048759b7",
+        "raw": "132433.stl",
+        "raw_sha256": "8ce72d1dbc5efb8e2ab4caca67a465e6a726a4ee74bebbf27cf080dc5b53c807",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132434,
+        "thing_id": 49865,
+        "filename": "MakerBotPlate.stl",
+        "faces": 4586,
+        "npz_sha256": "4676ec270b6d44dbab0b4bbb43183a33aff28ec34aa4629ef7a5514d6526cdc7",
+        "raw": "132434.stl",
+        "raw_sha256": "261429aa0447caa909636334be08dbb6f47af52bcb8011b2b7e8e940f4ee5780",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132435,
+        "thing_id": 49865,
+        "filename": "MirrorCases.stl",
+        "faces": 11466,
+        "npz_sha256": "1352913b40ac3c34468a5258c5457c12117041984af959fa794abdc74a339f0d",
+        "raw": "132435.stl",
+        "raw_sha256": "b6e50cd1b92dad24a39237f0541aa91684672902878f76374dcb2f2605b0429c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132436,
+        "thing_id": 49865,
+        "filename": "Mirrors.stl",
+        "faces": 848,
+        "npz_sha256": "06edcbc71e6cd0cd8ec49c6979890aa0d83c6a3d4fc58af82cab361a4d8f39c2",
+        "raw": "132436.stl",
+        "raw_sha256": "39e80aef4bda33c3ba9bdeddf52e1d50b3857911909b25b1df3c9e36265155d8",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132438,
+        "thing_id": 49865,
+        "filename": "PlateCase.stl",
+        "faces": 998,
+        "npz_sha256": "69b3d8ba72b14ab6d18ecc0d4d055ea3e11cfab8fc2bfcb2abfa3308382100ec",
+        "raw": "132438.stl",
+        "raw_sha256": "13030bc4946f05b1da54bdaed40da28acc49abf7444ea3d599179f1b457146fc",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132440,
+        "thing_id": 49865,
+        "filename": "Rims.stl",
+        "faces": 85010,
+        "npz_sha256": "5c09aab4629d74eac8200d90b76ac41bbf93948c7ad637e3536bc31b65b298b8",
+        "raw": "132440.stl",
+        "raw_sha256": "8a8271ec88bbc8f02ef649cc367cb4148b53c4475166258e142de8324d8bafd5",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132441,
+        "thing_id": 49865,
+        "filename": "Rollbar.stl",
+        "faces": 2012,
+        "npz_sha256": "fbfb3b8dd94d909601146c66493103eb15de89c63f2fc53ed9c6c3230bb422c9",
+        "raw": "132441.stl",
+        "raw_sha256": "a1d6ca7902946b04a7f10790e3ad8dc6db269dcdb55641f5522c9739d801d712",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132442,
+        "thing_id": 49865,
+        "filename": "SideWindows.stl",
+        "faces": 592,
+        "npz_sha256": "02fb351de8158de6ac2f1165b5359f8f42dd6880a104a7a6f276fc14a75a1b73",
+        "raw": "132442.stl",
+        "raw_sha256": "bb683b0a23ee666cf8e7218d9e2ab297e41e0d56ebbad3460df4abbcf522ac67",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132444,
+        "thing_id": 49865,
+        "filename": "SmTailLightCases.stl",
+        "faces": 64,
+        "npz_sha256": "7535538e2d0d3d7a65c1646124bc22c6bd56b859e68aacb93db89931050b47c3",
+        "raw": "132444.stl",
+        "raw_sha256": "31da9b6e03cf2ca40245848761514046bd1c759b53a7970907da99633f4ac5f3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132445,
+        "thing_id": 49865,
+        "filename": "Spoiler.stl",
+        "faces": 33712,
+        "npz_sha256": "0f7b9be238112b6bf0e0f60844d21c38a13fe425c8a2cd5a40801229ee7de6b5",
+        "raw": "132445.stl",
+        "raw_sha256": "1537ffd113599831712250b675c785437b0597d092182a588f67ac878085ba83",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 1798,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 132446,
+        "thing_id": 49865,
+        "filename": "TaillightCases.stl",
+        "faces": 8464,
+        "npz_sha256": "4f4f0c1932cdd34bfcb31b51b1c8676b4b1a29d0b774bc9a64e486e1a828b55d",
+        "raw": "132446.stl",
+        "raw_sha256": "45f79515f193384282865cf780276679a197fa86358d7bb04803923e2ae80c3a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 132447,
+        "thing_id": 49865,
+        "filename": "Taillights.stl",
+        "faces": 3056,
+        "npz_sha256": "e647734167c1375cb82304491acea1461d658015851f2c064b444d433ce46181",
+        "raw": "132447.stl",
+        "raw_sha256": "cead8838d379b22a2798b7f1dd0c7f950aff8ef65cc8fb0d0bbf87bcf87f58ae",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132448,
+        "thing_id": 49865,
+        "filename": "Tires.stl",
+        "faces": 171742,
+        "npz_sha256": "fed1b5bb753a115a7d1ee6669efd56f8e0cb1c3daeb4c0efb7a988370222348f",
+        "raw": "132448.stl",
+        "raw_sha256": "e95db2f4632357940f6229b08d5c35260411236632d50ac744c950e6f200881d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132449,
+        "thing_id": 49865,
+        "filename": "WheelSpacers.stl",
+        "faces": 1920,
+        "npz_sha256": "7e32c3657d6d98f26388c7c51f4a781d9f95af50f120bf2f228779df69ef2b28",
+        "raw": "132449.stl",
+        "raw_sha256": "b202f42367102db3299e304b60d008c6c10521e73358dd59603c8d3ba73bc0be",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 4
+        }
+      },
+      {
+        "file_id": 132450,
+        "thing_id": 49865,
+        "filename": "Windshield.stl",
+        "faces": 728,
+        "npz_sha256": "381a8f26cf11243cbce11126f16b589c20af467bbcba5ddce6555288232a30e9",
+        "raw": "132450.stl",
+        "raw_sha256": "32fb40f22beb8b70dd5e2d294db16d6de7b2b9e84ac9a4ef0340e7baedd9aca3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 51501,
+    "title": "Albert Einstein by Jacob Epstein 1933",
+    "author": "CosmoWenman",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 135701,
+        "thing_id": 51501,
+        "filename": "EinsteinShell.stl",
+        "faces": 857976,
+        "npz_sha256": "45c0c6669ac04fea3082bbce55e6ef790501bea405aadecec5b16eec7d59a00d",
+        "raw": "135701.stl",
+        "raw_sha256": "418c4d773627688c48a175274b4b688990acd1a0f0acb2fb99a353dd84e1757d",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 156,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 135730,
+        "thing_id": 51501,
+        "filename": "EinsteinSolid.stl",
+        "faces": 674038,
+        "npz_sha256": "58d1871f21d580c54aeb7672a74e2c11a1e07f2f4144a26a1ed0e55de941f455",
+        "raw": "135730.stl",
+        "raw_sha256": "eadd918e1cbf8d5a3ec2a24b4c11710f6e5bf5d470848ee6b6d95d17cecf85d1",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 138,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 135771,
+        "thing_id": 51501,
+        "filename": "EinsteinSolidWithBase.stl",
+        "faces": 675522,
+        "npz_sha256": "29f4c4ea4d8c4bb470df215c02027348543524f6d3e47c178aa0aae649ba13c4",
+        "raw": "135771.stl",
+        "raw_sha256": "a8abdf280cee325deeaf942f67b23f852b8698148e8135cd3a1e49dd794d68d8",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 305,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 163032,
+    "title": "Waving Cat",
+    "author": "bourbon_and_cigars",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 313444,
+        "thing_id": 163032,
+        "filename": "Waving_Cat.stl",
+        "faces": 221416,
+        "npz_sha256": "30f22c56cb3c07e51e9b5d43e9b4dd778f311e433c2bf5ac247a36fe7b2c84c6",
+        "raw": "313444.stl",
+        "raw_sha256": "67506d34d1be8174f904f1a45e02842a4333458bfd05c046db9bdad2af2b9161",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 5
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 259005,
+    "title": "4-8-8-4 Big Boy Locomotive",
+    "author": "MakerBot",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 471983,
+        "thing_id": 259005,
+        "filename": "Cab_Support-_SCALED.STL",
+        "faces": 56,
+        "npz_sha256": "c1e5f96398eda6d642514412449c0663e32d6e182e6c669224046659923daa3e",
+        "raw": "471983.stl",
+        "raw_sha256": "92d6f247f96c0ce8053ce3687b7b53699be0788947758d16c3181d280f367183",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471984,
+        "thing_id": 259005,
+        "filename": "Cab-5c.STL",
+        "faces": 92,
+        "npz_sha256": "e3390ca5b75dc53002715f0f516da1e25488afed22bb391f741199992505d9b1",
+        "raw": "471984.stl",
+        "raw_sha256": "16c9f435a6e2ecb558fc59c913eeb81136cd2be9f4c1d4c4be1a483c2b92251d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471985,
+        "thing_id": 259005,
+        "filename": "Cab-6c.STL",
+        "faces": 92,
+        "npz_sha256": "7cb9b33e851a39d28480774e9719641ee7d62a5e3a32bcab3e4dc8504be35fbd",
+        "raw": "471985.stl",
+        "raw_sha256": "f252d5257c524720c45df8abd96abd9095b0cbdd164b454f876d929f999451f4",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471986,
+        "thing_id": 259005,
+        "filename": "Cab_Support_-_Left-_SCALED.STL",
+        "faces": 56,
+        "npz_sha256": "9085f0e0d96abc8052ab0ebfdf1584af7099325ea4f901e54afaecf6744407b6",
+        "raw": "471986.stl",
+        "raw_sha256": "d8b263b30202bb8f54413e7b93238fbe783379c427fe8ce378a71a9bda2ff10b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471987,
+        "thing_id": 259005,
+        "filename": "Cab-6b.STL",
+        "faces": 21474,
+        "npz_sha256": "a332332f97dfce88e5915b504bf444ccd57a4ae458bb874cb4536cf2e813e28a",
+        "raw": "471987.stl",
+        "raw_sha256": "2db8af566e5db5f9204b5c5e7a8ce8957a6bed6328c23f550c1065281d9718d2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471988,
+        "thing_id": 259005,
+        "filename": "Cab-2.STL",
+        "faces": 109296,
+        "npz_sha256": "a9aba25855b29674c4c1a192035787fd1837c960c79fa38c97aa85e7771e58d0",
+        "raw": "471988.stl",
+        "raw_sha256": "37e483692684b7594d6a9868b9dc00e27101e49b8dc28a611cd67ac37cd90686",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471989,
+        "thing_id": 259005,
+        "filename": "Cab-5a.STL",
+        "faces": 142994,
+        "npz_sha256": "a7097442bcdb1fa0095472469df4471f08cbee7d412f13d3cf2513445198b588",
+        "raw": "471989.stl",
+        "raw_sha256": "ab98d3711f370b715355ac35ad9eea8323cfaa22e60aabb8df83379a642cf1de",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471990,
+        "thing_id": 259005,
+        "filename": "Cab-1.STL",
+        "faces": 103860,
+        "npz_sha256": "2a21539859addae626b80dd33847da53d1776bf9f76c927bc21c6b8f89f371e6",
+        "raw": "471990.stl",
+        "raw_sha256": "4c03d8e7198111f3f5c3cd5e3f75517abb769ea21594b6919738099a5d381d5b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471991,
+        "thing_id": 259005,
+        "filename": "Cab-3.STL",
+        "faces": 118414,
+        "npz_sha256": "80228336c966c3bce1002b9bc40fb283c3db6d048c00a4ccf70fbf763fc8bd27",
+        "raw": "471991.stl",
+        "raw_sha256": "813abb4d2a1b7ef1bcc7fad89ba17e46f79a37c7568e052484a86329559a1adb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471992,
+        "thing_id": 259005,
+        "filename": "Cab_-_Side_Rivets-.STL",
+        "faces": 33494,
+        "npz_sha256": "616d24e946d6c3ab25f9f3db393bff8a208c15cf1ab7fcd86f11d776d2dc3684",
+        "raw": "471992.stl",
+        "raw_sha256": "2ca6ab2a8f111fcc73aa186808b919829702841073f906a3a6b7aad122374c6b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471993,
+        "thing_id": 259005,
+        "filename": "Engine_Truck_Swing_Frame.STL",
+        "faces": 15234,
+        "npz_sha256": "c2c3cffed881ea75f5fc338d83d9c7792b37505e263fd3efc14ecad35dac4ed3",
+        "raw": "471993.stl",
+        "raw_sha256": "4e7eeb38ea55fcba8dea45f329b959906c83365ee88538002cc04d76bb06e15b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471994,
+        "thing_id": 259005,
+        "filename": "Cab_-_Side_Rivets-2.STL",
+        "faces": 33494,
+        "npz_sha256": "c64c648b046f0c47bf8ed325877c8c781b30b39b9692c3d241d099dc6fc63b54",
+        "raw": "471994.stl",
+        "raw_sha256": "2b524f72e8077ee0050ece7d1e48247724b7e24ff01480c85badba9a28558963",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471995,
+        "thing_id": 259005,
+        "filename": "Cab-8.STL",
+        "faces": 43374,
+        "npz_sha256": "50bd624ed55b605e0f0d99e6bd77c9e75003501d8431143798f6ce485b82daec",
+        "raw": "471995.stl",
+        "raw_sha256": "d1384a270e2472c298947b1943c4c4c38b03b15231122d0358be8fbd3a2d0a1b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471996,
+        "thing_id": 259005,
+        "filename": "Engine_Truck_Axle_-_SCALED.STL",
+        "faces": 316,
+        "npz_sha256": "46c443c41bbca5bf657e4bfb63744bf08344d53a75b3e961df394dd0babc420c",
+        "raw": "471996.stl",
+        "raw_sha256": "3cc59720127683eb9b363a5bf392ae634158364e62a822a756bbcf8b9e01354a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471997,
+        "thing_id": 259005,
+        "filename": "Cab-9.STL",
+        "faces": 118968,
+        "npz_sha256": "c36941fb5b97d12b44c0fe2ca55ff7d39e42bf04bd758c381cb03afea4a747fd",
+        "raw": "471997.stl",
+        "raw_sha256": "24c02079168457a81f1ade413d2f63a89f0257f70b6744a7aa6e972564abad98",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 3,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471998,
+        "thing_id": 259005,
+        "filename": "Engine_Truke_-_36_inch_wheel.STL",
+        "faces": 69472,
+        "npz_sha256": "b71c6a3b9aa1bed400c2069d33926d921ead1210b98936812eda68606349989a",
+        "raw": "471998.stl",
+        "raw_sha256": "bbe786f1fe146564dc87a108fc651dba7c9170b6e8d89fff64665a48f5620ecd",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 471999,
+        "thing_id": 259005,
+        "filename": "Engine_Truck_Side_Frame.STL",
+        "faces": 24588,
+        "npz_sha256": "c450146fa7ee3be58143f23702c6745ede059a086b3b1ce00ff77b892909cefa",
+        "raw": "471999.stl",
+        "raw_sha256": "6c35441d331ec288e6cb18afed91943459e67887564a67378a2ed0b4298c66b5",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472000,
+        "thing_id": 259005,
+        "filename": "Engine_Truck_Axle_Box-SCALED.STL",
+        "faces": 15722,
+        "npz_sha256": "2fbc72139c46f1afeb4daf29a2cc7759d6fce58713889121af77dfe8801d8eea",
+        "raw": "472000.stl",
+        "raw_sha256": "883abcb08689f4d1359fc6f5670b249ca301c8e0c08e35503c168062f4b230a9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472001,
+        "thing_id": 259005,
+        "filename": "Engine_Truck_Spring_Replacement_-_Scaled.STL",
+        "faces": 1132,
+        "npz_sha256": "c3a8586d3cdfd91bd6294e80d5ac6855030c0319dadd0730f11a4258e9d0383b",
+        "raw": "472001.stl",
+        "raw_sha256": "d8ef1a03d62fc5694772592025488d72571bfd1c87fd5cf0bcfeccc50a42d16c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472002,
+        "thing_id": 259005,
+        "filename": "crosshead_-_LEFT.STL",
+        "faces": 11616,
+        "npz_sha256": "20c549e78e14edccdaf382fac0ef492679095002aadac902d950f8ee78bae229",
+        "raw": "472002.stl",
+        "raw_sha256": "4c192ddb8ad10d6d1470373179006c856db37560e38fd22f181732d5e46aa516",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472003,
+        "thing_id": 259005,
+        "filename": "Cab-7.STL",
+        "faces": 119522,
+        "npz_sha256": "d91c8f40886cb817aa85dc39d5cd1d5a8dce61e7910a4d4881122907b72cabaf",
+        "raw": "472003.stl",
+        "raw_sha256": "336e6bf9db492000395076589a1ee6c637387bf6b4f67e9c686218a5ed26e36f",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 6,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472004,
+        "thing_id": 259005,
+        "filename": "Crosshead_-_RIGHT.STL",
+        "faces": 11682,
+        "npz_sha256": "63fc552da05581aca9fe403f2cc2cb01b974adf18138c1e53c9828443a355f00",
+        "raw": "472004.stl",
+        "raw_sha256": "71b331327c54c8d25469712ddf7724fd1b7b0c4b921c0a1237b9ba685f0c0931",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472005,
+        "thing_id": 259005,
+        "filename": "CrossHead_Pin_-_NUT.STL",
+        "faces": 44576,
+        "npz_sha256": "d3b140d82045351d67ca321aa055270b8139a22c4014d73bf085a885f8ebec97",
+        "raw": "472005.stl",
+        "raw_sha256": "8875f4685de53b64e766bac80813b3648ea194c07d115c61a7d98fe4299be784",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 5,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472006,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Back_-_NUT.STL",
+        "faces": 44388,
+        "npz_sha256": "738e59446d7acefbb335bce2b80c7c1ca5da8cbef55ad154e0ce4bda2ea3fd38",
+        "raw": "472006.stl",
+        "raw_sha256": "f05e24604400421b805656a688f83d3c74a32d6c264052d828d17d6bd6d5fafd",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472007,
+        "thing_id": 259005,
+        "filename": "Cab-4.STL",
+        "faces": 120162,
+        "npz_sha256": "c372b258269561a81b97801c929d12536b100712409d351ff39904ffba36f94c",
+        "raw": "472007.stl",
+        "raw_sha256": "7b24fa6bc74760662d042bac39b530c21eaeae2cb955bb859d4e6e50821a7852",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 6,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472008,
+        "thing_id": 259005,
+        "filename": "Cab-10.STL",
+        "faces": 42442,
+        "npz_sha256": "46d5ee120b2841e2f65d29b6f666aa131a0d0f4d9deea16ffa79dfc583a9d354",
+        "raw": "472008.stl",
+        "raw_sha256": "5c858406557870ce447d893fbf1689385b12155945449854b456a25cacb25a5c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472009,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Front-A.STL",
+        "faces": 7152,
+        "npz_sha256": "eb4b80724170f5f6431d03a878688463a5190f8501c85547fa237be3cb3259be",
+        "raw": "472009.stl",
+        "raw_sha256": "13c6911455edfd090b7abd54e2cc56351a186cbb1edec59b00f1d42c273394b1",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472010,
+        "thing_id": 259005,
+        "filename": "Cab-5b.STL",
+        "faces": 18214,
+        "npz_sha256": "b21ae0a94be040def7715f2367e6f59554a019c5d9fb0b28281bbc75a027bc1b",
+        "raw": "472010.stl",
+        "raw_sha256": "93eb4992e1ece36aed90ddd8c388162c6b7b40a37956c6c9e8ced119c2017255",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 3,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472011,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Front-B.STL",
+        "faces": 13194,
+        "npz_sha256": "2dd74e413e8c9f98d8c666caa0792b34775714e29f9e5fb97f73afce1031d6c2",
+        "raw": "472011.stl",
+        "raw_sha256": "105943ae2fc7ffe36bb7b0cb9f1687a4c829ba146033f442b3d5f412ec458163",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472012,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Intermediate_-Nut.STL",
+        "faces": 19340,
+        "npz_sha256": "01ac5fb0a57c03d92158efd8f0e516c07745690db4e403ceedad445ff4db613d",
+        "raw": "472012.stl",
+        "raw_sha256": "e30903808df98ee5f49ea9a36d98d6694f2cca618225cb2673f14dabbf59799a",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 18,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472013,
+        "thing_id": 259005,
+        "filename": "Cab-6a.STL",
+        "faces": 142986,
+        "npz_sha256": "4e16e73dded86de9a2f4f59ac38a6b87ea64c405ae6c15bea0af8393a3dc5b6e",
+        "raw": "472013.stl",
+        "raw_sha256": "3448d9cc3323327f4a41abc44cee36b231dd5672a7bcc1f4824b931d2b9a1ca0",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 21,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472014,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_BACK.STL",
+        "faces": 49974,
+        "npz_sha256": "a9e3130ef5c643fab38ef451db1fac278e57f7e5059b8e7727a6c6b26caf9983",
+        "raw": "472014.stl",
+        "raw_sha256": "272a62af0375fb25c33d0a37d727d3f7737ea03cc60bbb6700cf875306fb99f2",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472015,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Back_-_COVER.STL",
+        "faces": 38096,
+        "npz_sha256": "813b7bfc955cbdad37cb6b150efcda454dfdcc1d09f5bf4c2d51095320f9eb0b",
+        "raw": "472015.stl",
+        "raw_sha256": "ce07881bf6574ee24d0319048d1fcb313f9b201609fb78f236720d59acf44386",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472016,
+        "thing_id": 259005,
+        "filename": "CrossHead_Pin.STL",
+        "faces": 970,
+        "npz_sha256": "7d67f8dfd869b0cb089a34f7b58782aa9e0068604a9d46ee7b7c2268a3648a21",
+        "raw": "472016.stl",
+        "raw_sha256": "804ff104e9e2e1e48c01a91eedfeae1c1b3e9594a0a4e80424a311573e344767",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472017,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Intermediate.STL",
+        "faces": 14684,
+        "npz_sha256": "2eb10ca2e38411e39473fd4c1557ba5a8127fe2be5013c99efb92c08ff84f0b1",
+        "raw": "472017.stl",
+        "raw_sha256": "054a67c22d315469d9df03393ebaf1b87d9f98b862224635fd5e0a2c01d69bcf",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472018,
+        "thing_id": 259005,
+        "filename": "Sandbox_3-SCALED-C.STL",
+        "faces": 3638,
+        "npz_sha256": "e445a16e9275af97cd95f385d703c357e071d0357a1ca65528e58e852d1416c1",
+        "raw": "472018.stl",
+        "raw_sha256": "5e87ea14f31a45445747f20c96282b83939e346c11f9d303c24dbd98e859970c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472019,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_3-_SCALED_Part_4.STL",
+        "faces": 69324,
+        "npz_sha256": "5916383c04df4465955f008bdb49dfa2f5d2333df69efd76193db75d69e5b271",
+        "raw": "472019.stl",
+        "raw_sha256": "27faeb4be1e09ee24dab84d81d37b25903562390b7cf14f4edb5cdd567ecca1c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472020,
+        "thing_id": 259005,
+        "filename": "Sandbox_3-SCALED-B.STL",
+        "faces": 8766,
+        "npz_sha256": "8db72ed8b7bd976ad3b0d9cc2d89b4b2fc8c9d443d4d17505c7fe3bff1156d14",
+        "raw": "472020.stl",
+        "raw_sha256": "1b9693858ce4d282e9fdeb37244601856e7f5c10038b1c0ae7d566e1fa2efd18",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472021,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_3-_SCALED_Part_3.STL",
+        "faces": 69354,
+        "npz_sha256": "1370ef605c64ed2a8d1e97af05d8c817f7feefca61fe3a4a360881575f25ffb7",
+        "raw": "472021.stl",
+        "raw_sha256": "4677eb90fcc7a67f7af59c156b888b6bad068d8f9ef283342d1324890fcea086",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472022,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_3-_SCALED_Part_1.STL",
+        "faces": 130126,
+        "npz_sha256": "b841a98684eb311d89f4c9159d2e76919c3c6c87a15dd9c2dee246287619c06e",
+        "raw": "472022.stl",
+        "raw_sha256": "fa94d8c35d97711fc6b6b502d38b1f3a13e60239504bf1fa0029be9990e390e7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472023,
+        "thing_id": 259005,
+        "filename": "Sandbox_3-SCALED-A.STL",
+        "faces": 26840,
+        "npz_sha256": "fbfa1fd81be1cb476a58b6677c055784192922d62db13dd21e966b2aa5b9d02f",
+        "raw": "472023.stl",
+        "raw_sha256": "849814c6fd5aa85f0823f2c73313dc7bfde88e73bb1678253a6550f01bdd2330",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472024,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_3-_SCALED_Part_2.STL",
+        "faces": 128056,
+        "npz_sha256": "2932637c561fdd904df2333c788c7b4df62e3d0e32dfbc7c5f4478f1a4d27fea",
+        "raw": "472024.stl",
+        "raw_sha256": "054b3638f8c8d8e9242b76c5da0f6b7fd727cd9b6158f4e8fe5c1c30794f7fb3",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 12,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472025,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-2.STL",
+        "faces": 2802,
+        "npz_sha256": "0d59211fc8d1e5ecd18c67b86f13d4d9f55a4e8221b24196079e3ca0b55e1a25",
+        "raw": "472025.stl",
+        "raw_sha256": "6075f360b0accea7ae8a2c3774abdef9f1e9cefa07f8b02141da1533f7ee86f1",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472026,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-1.STL",
+        "faces": 2458,
+        "npz_sha256": "8b7b27b9ed5e30eba4d03735252b054ce3d3e14d961d8c15a0c368ccb2ab72ba",
+        "raw": "472026.stl",
+        "raw_sha256": "8609c438bbe16b4d713e412302108b0ee382bbb753c5770635ce0fa8a3e41252",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472027,
+        "thing_id": 259005,
+        "filename": "Stoker_Pipe_2.STL",
+        "faces": 39410,
+        "npz_sha256": "4224b701dc059231d5e5d1c248d6cb85c1b691936d67712f63a62d08dfee3d66",
+        "raw": "472027.stl",
+        "raw_sha256": "028e5bf7ecfbae18b16591ef0f10245951998fc9ad8e1ced01ccbffe8b0deaa0",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472028,
+        "thing_id": 259005,
+        "filename": "side_tank.STL",
+        "faces": 340,
+        "npz_sha256": "2796a6956d1150ce18cb3a265cc70ebf02e10835a75cc610fb7c7dfa3410fcd9",
+        "raw": "472028.stl",
+        "raw_sha256": "33e0db4405831c92704395eee73623c53d710ce120efb3fca27ba9d351f4a523",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472029,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-5.STL",
+        "faces": 2422,
+        "npz_sha256": "0fbec5ae62894e3cba2d6c40eb099e4e74294aa9eca0438267f9cc1a8a83ccc3",
+        "raw": "472029.stl",
+        "raw_sha256": "bc0f1e9ad4374ef1890dfbf51e17c22a37534ae33c8cc9702a16046351852137",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472030,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-6.STL",
+        "faces": 2444,
+        "npz_sha256": "cad0cb14e6a7f2ee66f0b8dba91fa5c5473719ff8ee660c360b9d805c5b82c80",
+        "raw": "472030.stl",
+        "raw_sha256": "07c4f56123226d99212a6588f8ca2b4b3601c209346a003b9c97ac60f8339595",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472031,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-7.STL",
+        "faces": 3340,
+        "npz_sha256": "2f6ccb7a63ea0050b0a36df73c28ba2992e8296f7ab8f4530363ed6ea3f0a6bc",
+        "raw": "472031.stl",
+        "raw_sha256": "12e84733040207d906f6c470ce178a08d9f9a780b242db0d753e6c28bd0f4ec3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472032,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-4.STL",
+        "faces": 2924,
+        "npz_sha256": "14d1a186d95a1b1e7b9262adc092c69cb31a61d83bf3d68f3ec67b350952ab47",
+        "raw": "472032.stl",
+        "raw_sha256": "af057a192dc1d95731d7294fed96efe50f9b2716b808211cc72f71d988aa85da",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472033,
+        "thing_id": 259005,
+        "filename": "Sandbox_Back-_top_SCALED-b.STL",
+        "faces": 26388,
+        "npz_sha256": "68bb994f5bcaefb553733fd1059cf94060cbb6ecc6ea27a875c57c21d628eeb8",
+        "raw": "472033.stl",
+        "raw_sha256": "e5721881a61901a65d4cda43edbd460cc5401c05a5e5a6676dc7c51e82c0d896",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472034,
+        "thing_id": 259005,
+        "filename": "Stoker_Pipe_1.STL",
+        "faces": 50508,
+        "npz_sha256": "88fc56425a2fc36c8fbe558711e95d8eeb778c367740da3cf9aa46f91a50ef86",
+        "raw": "472034.stl",
+        "raw_sha256": "32f90a10475af4b04ec0d1b77eaed8f52e52f2cad471d7024d1764052e769711",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472035,
+        "thing_id": 259005,
+        "filename": "Crank_Pin_-_Main.STL",
+        "faces": 21688,
+        "npz_sha256": "aaf9aa17a569b473a00e8dcbcca8d669daca4f308100cb14ee9c40d1e3730082",
+        "raw": "472035.stl",
+        "raw_sha256": "c23bdfd3d384f66b7d66bd519c9499e99a72d651b99bc2b7238a152bec01ddfc",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472036,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-8.STL",
+        "faces": 3396,
+        "npz_sha256": "eeffe80e3699a525b920fd29cf5080479cd04d2fcefd87b659b443809a6294cc",
+        "raw": "472036.stl",
+        "raw_sha256": "7b578e0f93cb27dae55e3ec6340789ade4b8b650985754f07c95e959024d4f7a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472037,
+        "thing_id": 259005,
+        "filename": "Stoker_Pipe_3.STL",
+        "faces": 61884,
+        "npz_sha256": "9d6b327d8b222f7e075e1e51c1fcdd11d5f5d033b51daecf658331118c08557f",
+        "raw": "472037.stl",
+        "raw_sha256": "ca2f0a998f367a7ba8ec679880e37b089a790ae3418eff4bedf7598987c1c41d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472038,
+        "thing_id": 259005,
+        "filename": "Stoker_Support.STL",
+        "faces": 50726,
+        "npz_sha256": "1b9f2ec33aad65e938b1e17e3453a306ed18146801709fdf80f4be5ea61982ef",
+        "raw": "472038.stl",
+        "raw_sha256": "088999571f1ed3ae1683a5c05244a7a386caab34e0e1859641410280759c79a2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472039,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_4-_SCALED-3.STL",
+        "faces": 2838,
+        "npz_sha256": "23ca18d9a09db3d36f9d2c12ccce57468314f540faa90ce4761d8b151b0dc206",
+        "raw": "472039.stl",
+        "raw_sha256": "bce0ba91003522d69b2d199b87f4da6e5e5558cb9d46dcbd2c2f52b308c32260",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472040,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_3b-.STL",
+        "faces": 3504,
+        "npz_sha256": "4dec99d9a40f101538cea992eda85fff198efbe1a6fcecf65784d9123110cb16",
+        "raw": "472040.stl",
+        "raw_sha256": "3fe40bf68ab8ed4bf0a65b36127c5b10fda6914f9a57e95ee228a3c0ec8bbfc3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472041,
+        "thing_id": 259005,
+        "filename": "Dome_-_SCALED.STL",
+        "faces": 28368,
+        "npz_sha256": "42eb773de2ba7de3ebcbdef7991a8611451c7dc97a383d506356751972ae181e",
+        "raw": "472041.stl",
+        "raw_sha256": "e96c6eac8cc6c4f89809ef148c2a21a706a494ae72a00653148d225cfcc33858",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472042,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_4a-.STL",
+        "faces": 3632,
+        "npz_sha256": "bcb59809ed209f9a62bc40a8178e4e861330f265ed8d9e92dc09025dbb944113",
+        "raw": "472042.stl",
+        "raw_sha256": "a75ab6a7833e678032b92995263df6ad1048d98e0bccb7e6d3796602ef72e6fb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472043,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_2_-_SCALED_Part_2.STL",
+        "faces": 129714,
+        "npz_sha256": "a68b58880af4719b690dbf545e817afc6c0eb8301da584d922629c66f20c22cd",
+        "raw": "472043.stl",
+        "raw_sha256": "ecba3af387367d38d9e8380fc7164f474da765ff4254461f4bce6ff382c08404",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472044,
+        "thing_id": 259005,
+        "filename": "Sandbox_Front-Part_1_-_SCALED-B.STL",
+        "faces": 20948,
+        "npz_sha256": "8e91bd0c21a6d8fa436902534b5b89c6d3d4c3331940a7263fd6b926cef00291",
+        "raw": "472044.stl",
+        "raw_sha256": "6bbf5a7acd099b8b0b43eafaf358fe0fe066685a4a79a0853673cbb001e4acae",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 3,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472045,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_2_-_SCALED_Part_4.STL",
+        "faces": 133012,
+        "npz_sha256": "53c5444e3f3aaf0633634a426c0117a8b4084c2610b415c97aa7aecb4c6a793b",
+        "raw": "472045.stl",
+        "raw_sha256": "9e1cc4124b0ed20324ac8410948f3bb989c613de1d6d15a9d2048752b1c8fcde",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472046,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_2_-_SCALED_Part_1.STL",
+        "faces": 127710,
+        "npz_sha256": "22724a470d4f64992af5ddc6cabdef395ae7b2cffac8aaa34e5f4fa4c91790cf",
+        "raw": "472046.stl",
+        "raw_sha256": "e797547c89b9570aafdaf8bfec016dd2631664b3f4c3209ce39dab27d9fddc44",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472047,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_3a-.STL",
+        "faces": 3546,
+        "npz_sha256": "ceeac769121f508b606cba0f05980f2c7d5a070a051b9fa2067d433f2de9137c",
+        "raw": "472047.stl",
+        "raw_sha256": "604a35d64b104d3007a79438227a56ad8b81055b5d51b3f07c970c149c009138",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472048,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_4b-.STL",
+        "faces": 3588,
+        "npz_sha256": "73bba4d3ac5ae7d9b6dbf8550c0be3946f39bba001591da9c7058b15f12de445",
+        "raw": "472048.stl",
+        "raw_sha256": "678dc65020c576408e6493c78d4faa17dd5db68c89e53ab9b6358dd98de5d314",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472049,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_6-arm_2.STL",
+        "faces": 1694,
+        "npz_sha256": "91f9babfb6e369d7b1e20a51afbffbe134d2c5136961ab7d04d1a89294b7d5f9",
+        "raw": "472049.stl",
+        "raw_sha256": "c8a289b03fae8c3bf11bce350d6da47d5a4a2be43d74d00570b09079945bd200",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472050,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_2.STL",
+        "faces": 2452,
+        "npz_sha256": "4ea914d4fcce78580e3f01c1ed7b03e0ac332a4529ab9c389bb4d38a040d0615",
+        "raw": "472050.stl",
+        "raw_sha256": "048b86e0064952b408cea5957385bc67df7aaf4877f93b8832389d8f88a6dc2a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472051,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_1-.STL",
+        "faces": 122682,
+        "npz_sha256": "a92db6968636ff95bc66920285216ba2ef08e7ec9cdbaeaa7268a5f10e2babd6",
+        "raw": "472051.stl",
+        "raw_sha256": "576b9c239bf0ce3042caf3cbc7fc245ea190d072e2bcafbb2a4827e427817438",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472052,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_2_-_SCALED_Part_3.STL",
+        "faces": 132308,
+        "npz_sha256": "6ea09890b9c77f18f35f9976e68ea0dab2a6c90d0b5d7acfba8c404afd994372",
+        "raw": "472052.stl",
+        "raw_sha256": "1fe929fcfc3a054439eb8bfcfba449a8bc3dcfde389437b5461d8d0947478277",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472053,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_3.STL",
+        "faces": 12234,
+        "npz_sha256": "a2f10f18a57d49f0bdefd02835ba1fa1b3f0df92c30cdb2f81a3c28450ac1734",
+        "raw": "472053.stl",
+        "raw_sha256": "bdbee87c1c6fb6bb3511cc31bb57941f9e3b66b7899d4c0a0eed0933ecf06ecc",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472054,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_5-.STL",
+        "faces": 117656,
+        "npz_sha256": "68253f3447fc58d78a8013b57c18da53798e9dca0b625e1465081e3e2cecd970",
+        "raw": "472054.stl",
+        "raw_sha256": "b00b9a7fec9b4608a49326ce249a7b7372070e691fb242d48bc08cb938531de5",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472055,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_4.STL",
+        "faces": 12226,
+        "npz_sha256": "9abb66cff56d7943e2798590406133e367dd8a7c5a62756bb299d6126d9876aa",
+        "raw": "472055.stl",
+        "raw_sha256": "2b3dab0d6a9ab5b546810baa8b79617fa55356b5ff5b8961d013c4708ffb5aeb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472056,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_3a-.STL",
+        "faces": 11854,
+        "npz_sha256": "e74b6b7309b3812a6f32db8a7c76cbef429a69088f071904988f178fc6a3b33e",
+        "raw": "472056.stl",
+        "raw_sha256": "3bc1b172f1ab146dfd30bf87f06e5cfce345ecdb6e9a2ebc7c6f1fac167b3025",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472057,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_3b-.STL",
+        "faces": 14526,
+        "npz_sha256": "5321ecf7f9a063f85127db1ee9529f92d9cd08b64f89f57d20e16ef5c9196396",
+        "raw": "472057.stl",
+        "raw_sha256": "ec0be355b5ad2f1fa4f5f99067c08ab96bc90ef97db9fe2d94f0bba8fbc994c6",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472058,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_5.STL",
+        "faces": 384,
+        "npz_sha256": "2329d623842d3f5e63fdc176fc226151e4e20f04ba40e1019762eff49a494be2",
+        "raw": "472058.stl",
+        "raw_sha256": "51185e366dbe363255c099b4ca2f64eae87f99f76142832d5eac33109a5f8380",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472059,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_4b-.STL",
+        "faces": 14526,
+        "npz_sha256": "4deb99bb25465a7f7492461aa6d566f97b306e904d56234c57876e5b74287bb4",
+        "raw": "472059.stl",
+        "raw_sha256": "b1f0dfe82dace796f64d56970848c13dcdb13f2ca25fd6d1795286092c95b390",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472060,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_6.STL",
+        "faces": 2736,
+        "npz_sha256": "566e00c9f7ce229b2430139403cb867b99ad51d1891c7ef01c3f1662949b2b8e",
+        "raw": "472060.stl",
+        "raw_sha256": "13a60166f2569bd5326b5afe88d9c016657c497ff94cfcd09ab79ddf80dcaffd",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472061,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_6-arm_1.STL",
+        "faces": 1196,
+        "npz_sha256": "c347591affceab2b50574d417c667ea355448f9ae121b0b19cd2a851074b408a",
+        "raw": "472061.stl",
+        "raw_sha256": "3949dd4770ebe8645916c424c1be83662e18022e6ee7931c3a3df51050b79c8e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472062,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_6-arm_4.STL",
+        "faces": 1192,
+        "npz_sha256": "c2b9bb81d26bcfd776c9c68d18d1a0f0c42e544105115387d64952a5f5ee45aa",
+        "raw": "472062.stl",
+        "raw_sha256": "5623a8232b7e499d1e6b612283ebf421ef0a861c287fd83aefb03f65cf6349c3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472063,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_1.STL",
+        "faces": 10760,
+        "npz_sha256": "dc429f4e4d009f8e3f555c10e74291f99597759e6c91739c58c2ec89620647f9",
+        "raw": "472063.stl",
+        "raw_sha256": "cca0b81cb27c47e332a9bcc4d8167a58f569902a6549dce57d95216e294855e6",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472064,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_4a-.STL",
+        "faces": 11854,
+        "npz_sha256": "1ac8698055c74a3b7bd0a6ffc630fdfc68d4eb6f4b798d37ffc4a23dfe03cfe8",
+        "raw": "472064.stl",
+        "raw_sha256": "0093e2c2cd87c3538e0d333d9c6f56d88c24dc38f0405928ba8b6a2deaa3909f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472065,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_8-Arm_2.STL",
+        "faces": 508,
+        "npz_sha256": "bfd809cf3f8548af190985913ea620034ce89770cd1f2a3468916b24ba1dc302",
+        "raw": "472065.stl",
+        "raw_sha256": "1728ccd868d07bab9149cf719d60812990b80baec6f2d21601fd105c8e5cbfe7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472067,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_7.STL",
+        "faces": 4006,
+        "npz_sha256": "aa33218fd478cf3baee69d0fe5555d438a650193ba93777eb4b664813a8e5c34",
+        "raw": "472067.stl",
+        "raw_sha256": "856da8495e4455b9a596a492b08e6a2158a7d84cedaad419c6a7a6600a7142e4",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472068,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_6-arm_3.STL",
+        "faces": 1702,
+        "npz_sha256": "9c4a31a73322edcf97bba4d68354a569a6dd5547225fb4f188b64e7eefd302d1",
+        "raw": "472068.stl",
+        "raw_sha256": "60708db4f7dd9a06610d9ef13e9fa1364c4d594e5e3403792590d041d719b810",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472069,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_2-.STL",
+        "faces": 122490,
+        "npz_sha256": "fcb75b44e83a13a084c732c593e6fc0ef53483813728d1d4cb56ded5f421a4e6",
+        "raw": "472069.stl",
+        "raw_sha256": "0db9f2fd07c2c0ffa529801aaa677a82a785fd2544fd997bbf5bc10e715e0674",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472070,
+        "thing_id": 259005,
+        "filename": "New_Handrail-A.STL",
+        "faces": 298,
+        "npz_sha256": "42386fb99c78c4654c6576d310ed8978af5678d1c496040502fc97f4513b33a2",
+        "raw": "472070.stl",
+        "raw_sha256": "291970c06038fc9b1e69ab388f59e1076fb30c3df36880ccc207a81295b4d9ee",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472071,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_8-Arm_1.STL",
+        "faces": 508,
+        "npz_sha256": "aad3110227844e5040d67c4a2b37b4d7d85a0faeeb4d8253bd93770b6a4f2198",
+        "raw": "472071.stl",
+        "raw_sha256": "ffd8d04c826fa7437840e079a6b71394783924c98d300167fe021837327031f9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472072,
+        "thing_id": 259005,
+        "filename": "New_Handrail_2.STL",
+        "faces": 448,
+        "npz_sha256": "1e54145afe13f89391817cf5af4d27b7650403bee6a0cafdd6217b611114751d",
+        "raw": "472072.stl",
+        "raw_sha256": "58f3126ae7402d9c56d4cf67ea749350c910ac624f14f205b5813e293008e937",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472073,
+        "thing_id": 259005,
+        "filename": "New_Handrail-B.STL",
+        "faces": 296,
+        "npz_sha256": "53579e29e76cccca7a371bbfc54160a444816413f293ed627a3d8afebae24be4",
+        "raw": "472073.stl",
+        "raw_sha256": "e74cc7e53a7d41f219223fc46b7b63f514187bd572b2229fdd79164959dc96d9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472074,
+        "thing_id": 259005,
+        "filename": "New_Handrail-C.STL",
+        "faces": 296,
+        "npz_sha256": "17443d0205e7445ef57fdf06aae4097d2a85edbbc54afd80dcc8b93bacaef103",
+        "raw": "472074.stl",
+        "raw_sha256": "1c52698c0fe99a98bb511b167d6c94f8d464a9023f7ff2ac2a6ef87e4866300d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472075,
+        "thing_id": 259005,
+        "filename": "Handrail.STL",
+        "faces": 7046,
+        "npz_sha256": "0a0b4b6e71ac06eb36e66ef1eccaab90323dc0b3023ced5a59440277005431a7",
+        "raw": "472075.stl",
+        "raw_sha256": "3808c34dff1debd1ca1ac3532cf45ed359d3909a34315d79f75c149280f0f856",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472076,
+        "thing_id": 259005,
+        "filename": "Handrail_support.STL",
+        "faces": 14194,
+        "npz_sha256": "12dedefa01966bbdacc0d781584e07095778d8ad4227f1b177bb8151f24b38b5",
+        "raw": "472076.stl",
+        "raw_sha256": "1dd4347b7546ab6262e4106010dd3ff8dcaa447a2f5d11b885d854984fb17d54",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472077,
+        "thing_id": 259005,
+        "filename": "Boiler_Section_1_-_SCALED_Part_6-.STL",
+        "faces": 119306,
+        "npz_sha256": "127ff2ee80035ba4b6786238c6807e3af365b558eeccfbf4d2b714cbfd106729",
+        "raw": "472077.stl",
+        "raw_sha256": "24693a4212ee23b3e0ca01b0e9d672d770665b08ace947b2fe7e88fa12d02312",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472078,
+        "thing_id": 259005,
+        "filename": "air_Pump-b.STL",
+        "faces": 4198,
+        "npz_sha256": "b66852d5e05fb9637c773f0b673cb5da58c696b2d312cd9e5bba50f986926c25",
+        "raw": "472078.stl",
+        "raw_sha256": "8cd73047ec9bbc257e07caefab92641601b6de02ce85a06170bbbc901313fb8f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472079,
+        "thing_id": 259005,
+        "filename": "Front_Engine_-_Part_8.STL",
+        "faces": 1264,
+        "npz_sha256": "51addd56ef664e5a75a0cd06676e0f9058cac89f53b12813ecb9a118c49f9085",
+        "raw": "472079.stl",
+        "raw_sha256": "e0a42e0ae03595a0e1995ac5c8faf461d4711c106614818ec6706f8a4637be62",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472080,
+        "thing_id": 259005,
+        "filename": "MirrorLink_Support_Frame-B.STL",
+        "faces": 2006,
+        "npz_sha256": "b6d50779cf7c7c58bbd614025a2f79207d2ab0d8ea78ecaa259d92096c5efe84",
+        "raw": "472080.stl",
+        "raw_sha256": "6716ce8c164a073ea6b1581b539d6f037f49eb163104b515b2c8594af0a23ce4",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472081,
+        "thing_id": 259005,
+        "filename": "New_Handrail-D.STL",
+        "faces": 298,
+        "npz_sha256": "88c20f4d78db00e3a69ee410f1dd54f42fc50697f6450c4c7365853016189f03",
+        "raw": "472081.stl",
+        "raw_sha256": "c26a8bc3a7d8b168a9933df56dfa163d4269b75b120bf3f35fb6d4a0c2615584",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472082,
+        "thing_id": 259005,
+        "filename": "MirrorLink_Support_Frame-A.STL",
+        "faces": 1612,
+        "npz_sha256": "ff43869ba0ec3f96d4a3652e3e14208c0e8d4e9918cd9e94e26a2ed3eca1e3c3",
+        "raw": "472082.stl",
+        "raw_sha256": "60d0bab234e71bcfe40b79fd665ac846bdbc294365ecab89b636ad4da5f54bee",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472083,
+        "thing_id": 259005,
+        "filename": "Link_Support_Frame-A.STL",
+        "faces": 1612,
+        "npz_sha256": "554c03fc8afb8af621101888c1be0eebff483f90f5dcb3e1c2208e9bc1944539",
+        "raw": "472083.stl",
+        "raw_sha256": "421b50cb9c724f1abcf08330006f7f2170bd1dfa5456a9d9cf3ff60e8be4cae7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472084,
+        "thing_id": 259005,
+        "filename": "reverse_rod.STL",
+        "faces": 300,
+        "npz_sha256": "b2a3f3fe2cd04b90c365af873013bd3e8310b709e7763485414eb2cf30a6e50d",
+        "raw": "472084.stl",
+        "raw_sha256": "ca26093489519617728d303adf7c9db6f72aae69f31ce524908a24c3edef7432",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472085,
+        "thing_id": 259005,
+        "filename": "Mirror_air_Pump_a.STL",
+        "faces": 15406,
+        "npz_sha256": "38eb45c156136025d17866125f40e06f949f9af7357f679906d927e3cd4d5e3e",
+        "raw": "472085.stl",
+        "raw_sha256": "9b12bbb1e42294bf453ad52bfc231b7476a286c56d3fc1fd2d92f865edede3ad",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472086,
+        "thing_id": 259005,
+        "filename": "Mirror_air_Pump_b.STL",
+        "faces": 4198,
+        "npz_sha256": "cdb5141653add560b772c43a1e0c133b72be39404ff36a049607a147e857db4e",
+        "raw": "472086.stl",
+        "raw_sha256": "6a56e622fa5c145f0f371ed695d77a3d6ed85c11a3158947a17f4da545f40c9f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472087,
+        "thing_id": 259005,
+        "filename": "sump_tank.STL",
+        "faces": 19744,
+        "npz_sha256": "7b085d1ce90de2fc7f38e6519766b0fe581bcfe2e9a836cb8ab6cb481d6a194f",
+        "raw": "472087.stl",
+        "raw_sha256": "925e2b47fbca066c8c141fd0836b25c32c521c9d1feb9b680045e04f639482e6",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472088,
+        "thing_id": 259005,
+        "filename": "Link_Support_Frame-B.STL",
+        "faces": 1998,
+        "npz_sha256": "632e226fd69ca39bc22bdf4cffb027b676cadaa3aa0f737b598cc08b267ad852",
+        "raw": "472088.stl",
+        "raw_sha256": "52699854909531b6dabef62bc50d489e4c49b3f38afb0fc6c71f71de9daa9c31",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472089,
+        "thing_id": 259005,
+        "filename": "Trunion.STL",
+        "faces": 1464,
+        "npz_sha256": "6e52a41883ccf81ae76dadc8e54090bd7d215e2e8c4cdc861250732dcb9fe82a",
+        "raw": "472089.stl",
+        "raw_sha256": "cb8a03d61fd0bbff1c12bada321e37eb8fd3d3ff7906420d4fe69f5a9602b425",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472090,
+        "thing_id": 259005,
+        "filename": "Radius_Bar_Pin_nut.STL",
+        "faces": 7468,
+        "npz_sha256": "191ac918a2eb8ec91a00d0f75e850a730ea2dd90e3193d50774fa7ce12450895",
+        "raw": "472090.stl",
+        "raw_sha256": "bdb7289ec7bd9c5fbe4858d2d550e379a83afd4a87edd83c479ddf56db40e85e",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472091,
+        "thing_id": 259005,
+        "filename": "Reverse_Shaft_Pivot_nut.STL",
+        "faces": 9204,
+        "npz_sha256": "eceaa32a85911208731513c128b9e228fa149febbb118eac06a77da7b217ee7d",
+        "raw": "472091.stl",
+        "raw_sha256": "886e941f1fa2208dce58c023ad58ed3ca1f59bfcea35d6ffa58c027af346c328",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472092,
+        "thing_id": 259005,
+        "filename": "Reverse_Bar_Pin.STL",
+        "faces": 612,
+        "npz_sha256": "f3118f159cd1ab30cd557f40a85215bb4bb2c3300d17b605ca6ab6644920d070",
+        "raw": "472092.stl",
+        "raw_sha256": "cc3de3701358962036b50ba88c19b8715b400778446f86864a244d11cdb8fc03",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472093,
+        "thing_id": 259005,
+        "filename": "air_Pump-a.STL",
+        "faces": 15406,
+        "npz_sha256": "ed7bcf5abe0a55d45eaccb75249f15cc66c04016f926f528559796d22d481210",
+        "raw": "472093.stl",
+        "raw_sha256": "07d2b0ff17d17cd7dc3b440c75548ac71e9f99324c651053ba4d7c87c74fef57",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472094,
+        "thing_id": 259005,
+        "filename": "Radius_Bar_Pin.STL",
+        "faces": 5546,
+        "npz_sha256": "9b659bddf5b5554bc3a2fb0d547030b5e382526bfbf213f7b1d0f92d854bbb10",
+        "raw": "472094.stl",
+        "raw_sha256": "9a79d8fbf92ee182ceeb6d4984582ebe979837d40c76d60d1a5a0d967f643832",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472095,
+        "thing_id": 259005,
+        "filename": "Radius_bar_lifter.STL",
+        "faces": 1620,
+        "npz_sha256": "23b7e5024d5fad70a161d55b32b860b31989e2f937fbacd46a923ea1a4aef7d2",
+        "raw": "472095.stl",
+        "raw_sha256": "6c94abc9af094abf1d1d93e46ef76f4e955c7168e1c536d31cbc76b8675af6b5",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472096,
+        "thing_id": 259005,
+        "filename": "Link_Block.STL",
+        "faces": 648,
+        "npz_sha256": "92d24659378476797db6c8330cd7b69714f0bc7a707e19a4ccfb7aa190b5d0c0",
+        "raw": "472096.stl",
+        "raw_sha256": "e9ba22fb052ad224d8cb8f8456f7919161bd6b4d993dc6404a20e2446f74f27a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472097,
+        "thing_id": 259005,
+        "filename": "Link_Motion_pivot_pin.STL",
+        "faces": 516,
+        "npz_sha256": "630f7a223fec68c082a8a5508cc4f8b0f56c8b5b99ae8568f98973967d699abb",
+        "raw": "472097.stl",
+        "raw_sha256": "fe10f61a29e22fde4a739d030e86ab51e805d89b53fdc025af124117aa7e08da",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472098,
+        "thing_id": 259005,
+        "filename": "Lift_arm_pivot_plate_B.STL",
+        "faces": 574,
+        "npz_sha256": "9ee429178412375100338cfd7171355f377e06aee32af2aee91f3c16c8d082a6",
+        "raw": "472098.stl",
+        "raw_sha256": "62550bca09bed154700ee683dfc7117da94b0887381a2832e5018fde03d84fa3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472099,
+        "thing_id": 259005,
+        "filename": "Link_Support_Frame.STL",
+        "faces": 3038,
+        "npz_sha256": "843c18584b07a3bc00885b32b7f672b46fb3472f756552273efc40a55e74949d",
+        "raw": "472099.stl",
+        "raw_sha256": "a5823c6ad2b909857a2a9f2d2a12005f8492302cc1a9c992c2e1e9987a90ac6c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472100,
+        "thing_id": 259005,
+        "filename": "Reverse_Shaft_Pivot.STL",
+        "faces": 300,
+        "npz_sha256": "63393b88ddf168741f2bf35bcaa1ed7fd94573b4a3eda99344b911d617e1da77",
+        "raw": "472100.stl",
+        "raw_sha256": "e70ca8bdebd9aa0e8445d00fae254955968642b52db5a73c6541cd465e2f8554",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472101,
+        "thing_id": 259005,
+        "filename": "Link_and_Trunion.STL",
+        "faces": 14596,
+        "npz_sha256": "c01c5c67198b356c20ada6caaef7c4ce8147aea597de0ce9c550a1d40613892d",
+        "raw": "472101.stl",
+        "raw_sha256": "96ecae5071ac120872cf15bb59a7a3adf003b5e1bdca3f53be32f2828787f91a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472102,
+        "thing_id": 259005,
+        "filename": "Piston_Rod.STL",
+        "faces": 904,
+        "npz_sha256": "cc3e901f74a49c01b65debe541bd0c214633fcb6579a58047f06dfcd6af0f878",
+        "raw": "472102.stl",
+        "raw_sha256": "ee7b8cd5956e0a6b706252fc55a985c89787585f4219b2035cf56f1ea24cf42d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472103,
+        "thing_id": 259005,
+        "filename": "reverse_Shaft_Arm.STL",
+        "faces": 8560,
+        "npz_sha256": "0c80eb8b99f9e608d4517ed5b1b97ddb1ef9f0280ea8991a80e67edcfd4a361d",
+        "raw": "472103.stl",
+        "raw_sha256": "97430be73a74b7e6a8dcdf7cdabf5301bfa3b154d7eab1d45070180a1d64f28e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472104,
+        "thing_id": 259005,
+        "filename": "Radius_Bar.STL",
+        "faces": 30806,
+        "npz_sha256": "4bb6ee438d3530482de1c1a5557e94cb2aead2f6854d126a7ada9a4ba9953bb5",
+        "raw": "472104.stl",
+        "raw_sha256": "28dc0366c6ffd7aad1d90dfb6c4ab3dfee8aa4216bdc55efe66acc6a1c6587e2",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472105,
+        "thing_id": 259005,
+        "filename": "Lift_arm_pivot_plate_A.STL",
+        "faces": 60,
+        "npz_sha256": "2a9837bfa65b37377dbff005052278a131328e00320e1246358defaf1a24350d",
+        "raw": "472105.stl",
+        "raw_sha256": "11128ede0e5961948fe56aa4bb6048b5d5b9bf0a1dbb41f203a22019054892c0",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472106,
+        "thing_id": 259005,
+        "filename": "Radius_bar_lifter_pin.STL",
+        "faces": 508,
+        "npz_sha256": "1fc6120c5bcd3f4d0f3019617aac1e9cf3cb009871d2815bae7dd25247763432",
+        "raw": "472106.stl",
+        "raw_sha256": "7f9c82e7ab6b1656ab408ca972d58b1f0d881b26c0c2e81db4a55aa9dbbec0fa",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472107,
+        "thing_id": 259005,
+        "filename": "MirrorLink_Support_Frame.STL",
+        "faces": 3076,
+        "npz_sha256": "eb1c8bdc3ce2f2df9b667c76cb418ba323aedc05fd3ad2bc8a3f7fd6e7ffe3c1",
+        "raw": "472107.stl",
+        "raw_sha256": "946ac38709abac239066824e4c889084fce6dba7fef60b9f21f6a2adf41e14cb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472108,
+        "thing_id": 259005,
+        "filename": "Piston_Rod-_Rear.STL",
+        "faces": 1028,
+        "npz_sha256": "4771e8ae9b066b46a38c059e175c84f8e7ddc74d9fbe03c2a618ef48109c4c4f",
+        "raw": "472108.stl",
+        "raw_sha256": "e7c514ec0bad95bce6d9da9833162137ed25705e58c66d5217d4bd305fdd053f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472109,
+        "thing_id": 259005,
+        "filename": "Imtermediate_Rod.STL",
+        "faces": 9616,
+        "npz_sha256": "c52c0bed3967e62ab93a59a16afb39c51c2aa175a46580d698a077112b4ed93c",
+        "raw": "472109.stl",
+        "raw_sha256": "9827e9963357d83d8078495af62671adce27ad39bc74cf2010630d9a4061f69d",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 11,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472111,
+        "thing_id": 259005,
+        "filename": "Union_Link.STL",
+        "faces": 64716,
+        "npz_sha256": "2a98a7aaa39d74a6ff39c010d5f0fb8f22cc6cc56b3658dbb5b972564660fa48",
+        "raw": "472111.stl",
+        "raw_sha256": "388f1610dd2f55362b7740fd3c243cdf3b2a898bd2955467ddd9b5ba0497bc66",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472112,
+        "thing_id": 259005,
+        "filename": "crosshead_pin_-_small.STL",
+        "faces": 452,
+        "npz_sha256": "f2b071ec83d9c7185eeedabea73ea285834bb024fb32357f38bcfd24b83a57fb",
+        "raw": "472112.stl",
+        "raw_sha256": "101e640d9a1f34ee750e967087ca5016719b685925e6d33485c7379817398363",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472113,
+        "thing_id": 259005,
+        "filename": "Sandbox_Front-Part_1_-_SCALED-A.STL",
+        "faces": 20974,
+        "npz_sha256": "725abdb9511fb79923c14f54d54784800178342e2d05371cab73ae9657a79033",
+        "raw": "472113.stl",
+        "raw_sha256": "06a1626dea567098ee00cf0a6dd362fb961526ad5cacd4b59b467fbc0c8eadb6",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472114,
+        "thing_id": 259005,
+        "filename": "Guild_Plate-_Back_Engine.STL",
+        "faces": 20,
+        "npz_sha256": "20b727d3fecb366bd040f6601ba3a8aaca33a01279ea47e9da25df8587ad9ebb",
+        "raw": "472114.stl",
+        "raw_sha256": "55b42f05eb50ea5375e3fca2cdd14a895af5b59fc1cb66bd4201481dbeb55b03",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472115,
+        "thing_id": 259005,
+        "filename": "Crosshead_Guild_Lower_Support.STL",
+        "faces": 37884,
+        "npz_sha256": "ce09add6eb1a22f0ab83eed8511b8d5902fc954f94600fdb9675f3e694202377",
+        "raw": "472115.stl",
+        "raw_sha256": "263f03c746427059148ef6b77de32df7650b3df2a04ceeb6c330323ee8aa8aab",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472116,
+        "thing_id": 259005,
+        "filename": "Front_Rod.STL",
+        "faces": 22498,
+        "npz_sha256": "bfe3b6040d7224007195bb52739c09f56c0a0b86ad9d32262ffbca41ba9a5e76",
+        "raw": "472116.stl",
+        "raw_sha256": "c1edd824264054d7e0d6a72033cefb77816e222ac66a96fb76d6e239b619200d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472117,
+        "thing_id": 259005,
+        "filename": "sump_tank.STL",
+        "faces": 19744,
+        "npz_sha256": "a4dc5725aed057535bc34d69d2fedac74f252a3fdbb14d709f6346c038ba4b67",
+        "raw": "472117.stl",
+        "raw_sha256": "0e1eee53f9ac612a549f092035b3f3fd02d73ea84742ff7576ff840910f548d8",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472118,
+        "thing_id": 259005,
+        "filename": "COMBINATION_LEVER.STL",
+        "faces": 37174,
+        "npz_sha256": "f9d71ad2721a5d94164cc87dd34ee359ef7cf9670f9605913d46ea5feed55baf",
+        "raw": "472118.stl",
+        "raw_sha256": "0984a23b798017b4a53939813fab2ccc6369414d4b76aac079ec636523757b14",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472119,
+        "thing_id": 259005,
+        "filename": "Guide_-_Front_Engine.STL",
+        "faces": 2822,
+        "npz_sha256": "79b797f376bb92a0bd752c8b35b93f91de545450038df7404059050f3d5362d0",
+        "raw": "472119.stl",
+        "raw_sha256": "72090ef189e3a53c08ef4d40b3d5ec03f673b0229adca5581de0cf28e8da19c3",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 472120,
+        "thing_id": 259005,
+        "filename": "Ecentric_Crank.STL",
+        "faces": 5206,
+        "npz_sha256": "85a781c2d56aa205f0500fc129ebbd2866185daee94dca168a3749ab4e898899",
+        "raw": "472120.stl",
+        "raw_sha256": "6749cfaa53f6e5a39fb1f127da2a8551681ccbf17adb1fdd36542544905603cf",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472121,
+        "thing_id": 259005,
+        "filename": "Combination_Lever_Pin_1.STL",
+        "faces": 524,
+        "npz_sha256": "5fc0de772e848a333200cfa6a3eaf20635ed92b8efb1d8a7054a47efbc702e6e",
+        "raw": "472121.stl",
+        "raw_sha256": "2a3eec7660fb6cea2b70ab95c3ab848e62538f78ae01059011355f5f396eb2ff",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472122,
+        "thing_id": 259005,
+        "filename": "Pilot_Light_Rail.STL",
+        "faces": 13656,
+        "npz_sha256": "3d19711c28722689cd203e915aeff842c7072eace364c0bb92f1f3336e346485",
+        "raw": "472122.stl",
+        "raw_sha256": "11286e91e36fa796968c8429c8f4c0280537b5932729d0826d7d0ef7a7d76ec8",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472123,
+        "thing_id": 259005,
+        "filename": "ECCENTRIC_ROD_COVER.STL",
+        "faces": 23572,
+        "npz_sha256": "777b32d5f4089ac67454dbdbb38dc07eadd85a67c632b535ff3d07d64dc32216",
+        "raw": "472123.stl",
+        "raw_sha256": "187f437d973b0b9ead720c646344e05631a66b93843bfe5ee45acea13f959df3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472124,
+        "thing_id": 259005,
+        "filename": "Pilot_Railing-a.STL",
+        "faces": 10354,
+        "npz_sha256": "6faa8bd69e11b26194c23ba4074788011badc50202b840d08fa004bcc97a1caf",
+        "raw": "472124.stl",
+        "raw_sha256": "9ba1100aad270454b82bf8741cede8699b3cc5e027797b11aed6bee6fd7be9b2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472125,
+        "thing_id": 259005,
+        "filename": "pilot_step_2.STL",
+        "faces": 902,
+        "npz_sha256": "27aa92832d68450649d41664ee05b8a9dab3546efd61138263d59ac8d4c5fc43",
+        "raw": "472125.stl",
+        "raw_sha256": "ad0f11ac48dcfdd7a99a4bbd2df46a24d9977400418d5e27defde42fb976e71c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472126,
+        "thing_id": 259005,
+        "filename": "Pilot.STL",
+        "faces": 8582,
+        "npz_sha256": "b4ecde494051c15d9a3808f8879ba3c31ae75fe3184f097a8295aabe13f2caf5",
+        "raw": "472126.stl",
+        "raw_sha256": "fa2b9417be4a2c18322e7343e531155dc63d09ee459c60f4f0d945981fed5f6a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472127,
+        "thing_id": 259005,
+        "filename": "ECCENTRIC_ROD.STL",
+        "faces": 4160,
+        "npz_sha256": "45f96a8650432db52b6f784efee152beef3bb3b64d72c6334fcc3e0cebc7a08e",
+        "raw": "472127.stl",
+        "raw_sha256": "f4f1c098b7bee4dad83f2f054d348cc7cd921b7c05bdc3134a96e902b05e88c7",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 0,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472128,
+        "thing_id": 259005,
+        "filename": "Main_Rod.STL",
+        "faces": 54690,
+        "npz_sha256": "14b34792dfcb61f3856ead414f9d18e18169a20531f79b13c1e4b5bb349f3ef0",
+        "raw": "472128.stl",
+        "raw_sha256": "47a2ba174f11ba015a8177ff3c2697aad58bdd51ce18f6f93d63b96381c96ace",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472129,
+        "thing_id": 259005,
+        "filename": "Back_Rod.STL",
+        "faces": 22558,
+        "npz_sha256": "f24651547a255f86436b87f5d8eb997827f469ea612a1d24b8a4886c9d1ce40e",
+        "raw": "472129.stl",
+        "raw_sha256": "77452d1a30b61d5f47396526f2ca8f72b1191828a9f6663d858fe3f491ff219a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472130,
+        "thing_id": 259005,
+        "filename": "Crosshead_Guild_Support.STL",
+        "faces": 39646,
+        "npz_sha256": "2f331eacae850dae35b6413ccc87e5aae7f186de0c74d0682523523f6d1f46a9",
+        "raw": "472130.stl",
+        "raw_sha256": "5cf0741ec1f840bac8883ac41f33eec10d009cadb8248d566eb979c97800c8fc",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472131,
+        "thing_id": 259005,
+        "filename": "Pilot_Railing-b.STL",
+        "faces": 10252,
+        "npz_sha256": "b006df33d476d13a7682166d62f1563a367dfeb02558735c05e0c86a1f9d4beb",
+        "raw": "472131.stl",
+        "raw_sha256": "79b41f40b333ddbe39ba49277ae1f831c8d6c49fab1fe3b690dfac9e20b5f2c1",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472132,
+        "thing_id": 259005,
+        "filename": "pilot_step_1.STL",
+        "faces": 894,
+        "npz_sha256": "35d2d313001ffc9e6d4ee7ade61db9157c91266a96c8b91893dc18e0d7e51893",
+        "raw": "472132.stl",
+        "raw_sha256": "5f6616ca4b1c13696da48845e901a4fc88c89eec1805d973e714a6f8c0250f56",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472133,
+        "thing_id": 259005,
+        "filename": "Front_Step_Bracket_-_Front.STL",
+        "faces": 4866,
+        "npz_sha256": "a33c893b1a715dfeab9d9d33e9810f7474a0d86e9e70a18bc1bf0f368f8216c6",
+        "raw": "472133.stl",
+        "raw_sha256": "0bd53bc8a52cd3aed21bffc49ebfa758add0557c9f737c3d3f28ef76563bed6a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472134,
+        "thing_id": 259005,
+        "filename": "Front_Step_Bracket_Seat_Right.STL",
+        "faces": 7432,
+        "npz_sha256": "c2ba9cb1aa6a4d16f18dabf9dc64148e74f555ce2f4ed529c1c13e4da68bda4c",
+        "raw": "472134.stl",
+        "raw_sha256": "6d3964ef11199309dd8afb7989337c7b1be84a9e39817308aea8cd3306f64291",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472135,
+        "thing_id": 259005,
+        "filename": "Front_Step_Plate.STL",
+        "faces": 652,
+        "npz_sha256": "478d45d1bbcc8c06a312b300223f91c6ceba0f18d3f26d277ed3be87665e4232",
+        "raw": "472135.stl",
+        "raw_sha256": "5373b5371d132a85925608988f6f10ab758c57549735c3a7c9ea6170c9054bc9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472136,
+        "thing_id": 259005,
+        "filename": "Air_Pump_Shield.STL",
+        "faces": 22394,
+        "npz_sha256": "2739769486ca572dbe61c6cd2049512604629e4b239b03fb33db8432c0c6908f",
+        "raw": "472136.stl",
+        "raw_sha256": "6ad9a1fc43648c2c55cf28e8357805eacda945a9cd77f3267c02395a70059bbd",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472137,
+        "thing_id": 259005,
+        "filename": "Bumper_Step.STL",
+        "faces": 1236,
+        "npz_sha256": "8115d6e26ec0047928208960b413761dbbccb62c3622b45e22524b6135c4f5d8",
+        "raw": "472137.stl",
+        "raw_sha256": "02114f5e81f22ea329df38e2beb9679828607001d34489e113f8d351fc311c6c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472138,
+        "thing_id": 259005,
+        "filename": "Mirror_Pilot_Railing_-B.STL",
+        "faces": 10252,
+        "npz_sha256": "402d5dbfdb78a61e5f3eff80f309dac07d2c503adbf7b88795ef438f5d92c2df",
+        "raw": "472138.stl",
+        "raw_sha256": "2b29bfece8b4691d4a9fe8020a44469fc6b35b0617614a47ecd12de069f5e537",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472139,
+        "thing_id": 259005,
+        "filename": "Radiator_Core_a.STL",
+        "faces": 111404,
+        "npz_sha256": "67893c9ee435b432f4dc435ad107cdb6427c90c13a7909f4f3ff41d96e54c623",
+        "raw": "472139.stl",
+        "raw_sha256": "59141d9ddeb4b30ab81c333e4e5a11cf23ed39e15ed396c27f905ef9d2264598",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472140,
+        "thing_id": 259005,
+        "filename": "MirrorFront_Step_Bracket_Seat_Right.STL",
+        "faces": 7432,
+        "npz_sha256": "30239d1c05e7391c190811dfb6964ade7750e77725cca33ff1e3849c598e37f7",
+        "raw": "472140.stl",
+        "raw_sha256": "cfd4f775030046d3fe05270328dbd14d52b9bf4a9d534642e42eb0596ec3246b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472141,
+        "thing_id": 259005,
+        "filename": "MirrorFront_Step_Bracket_-_Right.STL",
+        "faces": 15412,
+        "npz_sha256": "aa7cc89f89eb4f77a8141ccc3d635b6973b2b7c2e73e068289f0b95622cc0fbb",
+        "raw": "472141.stl",
+        "raw_sha256": "1a0e6342516c8f9cb97784d47b84a9d559690fc3734030fb611c4cbf0a9c7481",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472142,
+        "thing_id": 259005,
+        "filename": "Mirrorpilot_step_1.STL",
+        "faces": 894,
+        "npz_sha256": "fd33a9a69e57656a8eccb8b7a0866bd08c6f0f63838aae2374a1ce31dc67d9cb",
+        "raw": "472142.stl",
+        "raw_sha256": "14c3a6b5bf42e03b25c5db68c1143b3b5b376b7838c74cbc7b3e2d6a3c960100",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472143,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-9b-.STL",
+        "faces": 296,
+        "npz_sha256": "b30789703710a4dbca613e688cf825755039581aa7fb82380ec22fd88dfd6762",
+        "raw": "472143.stl",
+        "raw_sha256": "006a87303646f37e2de2a3153651985e28b90899030f75b330e9ae21974cf6af",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472144,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-10-b.STL",
+        "faces": 132,
+        "npz_sha256": "dfe68d4904809105657370eef9a58302315f786c577951d935ef6ea2275fd2d9",
+        "raw": "472144.stl",
+        "raw_sha256": "a84af2d6f9ca909642a16d0c9f10ef3b9617db773e0093fd11e6ccbcdc1f825f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472145,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-9a-.STL",
+        "faces": 1020,
+        "npz_sha256": "f51b5b7a019984f5687365023839359029cbb2b0727962b04ebbba94f0178ece",
+        "raw": "472145.stl",
+        "raw_sha256": "2d3d16d28c89b2fbbadae0f233b843a3d5ed1125154a3a2ce5d1754ab929159f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472146,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-10-a.STL",
+        "faces": 80,
+        "npz_sha256": "656e3fbae6c36936b85fbeae8e78703e5c038e645d43c66fb5921da77f40dc36",
+        "raw": "472146.stl",
+        "raw_sha256": "0b2021e0f7f6100469721f890832194b1defcdb519d3db45fb18128775c9d512",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472147,
+        "thing_id": 259005,
+        "filename": "Front_Step_Bracket_-_Right.STL",
+        "faces": 15444,
+        "npz_sha256": "8161b31d3aed6a803b1c1faf1683df7fbdd54c795532acda280b5bce162c3331",
+        "raw": "472147.stl",
+        "raw_sha256": "5118fb6f193c6a3cbc94451deee36709a0cc9e23c6efd4401b3a9e9cd7bef35b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472148,
+        "thing_id": 259005,
+        "filename": "Mirror_Pilot_Railing_-A.STL",
+        "faces": 10354,
+        "npz_sha256": "d68cb00198e35df13c9fdb4f36b00a6f8b609f3a647d7e28681d6bf768fb60fd",
+        "raw": "472148.stl",
+        "raw_sha256": "395e88e68c85b4569e7bc972d0c2aed78e0bb9ff785be16e0eaa1af3412d5e0d",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472149,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-11-a.STL",
+        "faces": 44,
+        "npz_sha256": "d163428862e7b0d2e5ba49ed826f9090343993bc6ba7e211821d4bc28740618a",
+        "raw": "472149.stl",
+        "raw_sha256": "9ea8ad063b2ad86da74ff1cfaecbf0b3298c0d725fe1f56340e1c16e01a57da3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472150,
+        "thing_id": 259005,
+        "filename": "Mirrorpilot_step_2.STL",
+        "faces": 902,
+        "npz_sha256": "2cba53c055c441cc6878e3d9a70566ba41494df93559372d5270551ad8fd4579",
+        "raw": "472150.stl",
+        "raw_sha256": "564b84d2ec1903332bdd7dba9b9805debe75f897781b9932f71dc24a401805fd",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472151,
+        "thing_id": 259005,
+        "filename": "Sump_Radiator_-A.STL",
+        "faces": 64164,
+        "npz_sha256": "12eae0751fc653edda06f72aef5a9f06493931ae3ab78f2ac4988fbac2d6e9bc",
+        "raw": "472151.stl",
+        "raw_sha256": "c4220e7b0e84d204c057fc193dac516fe8cdf0033caaf381dd21fcd7dba2973d",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 2413,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472152,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-10-c.STL",
+        "faces": 2240,
+        "npz_sha256": "a0f5c128d24513f3830f61a9ae185043a7edea24127842e5f1f863051bb1aa04",
+        "raw": "472152.stl",
+        "raw_sha256": "788d1c7e874cb05d3c39af41c99001e57876629838d66169282449532813cad0",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472153,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-12-b.STL",
+        "faces": 1656,
+        "npz_sha256": "30b422cc0e55883681399df4383889ea8d1935b20a2b55da874882b0f5a8034e",
+        "raw": "472153.stl",
+        "raw_sha256": "32aa3695a6c43768d63c8cf11ef2b44e6d8ae8110b51120e24fa8f827bd8aed3",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472154,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-11.STL",
+        "faces": 3440,
+        "npz_sha256": "c6795ab4f7f4911e556a9bcbfb842f09994b55860840952c29c8e979bca01c8b",
+        "raw": "472154.stl",
+        "raw_sha256": "9e534be871aac9e419af91556e3a3ccd49f576af58eaf16b2ccbe10ce4a50464",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472155,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-13.STL",
+        "faces": 10424,
+        "npz_sha256": "eb43ff55924f1e39a3a2b91c3039d9e5fc0593eb47dae0cc1b6382cdac701e2a",
+        "raw": "472155.stl",
+        "raw_sha256": "93719d5664f6a3aa65af4b6f57063481e243b06fba83162f80917898c649266a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472156,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-1.STL",
+        "faces": 72,
+        "npz_sha256": "c9f9b15ded1ed00a1e0821ee261062d3f8bf5953d7f589daa5b98a621403c01a",
+        "raw": "472156.stl",
+        "raw_sha256": "c3a9c1ea0fc3b523af2fd7bca398fc5d4ea95e2e9e28a702ebd95d03a65f20b9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472157,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-12a-.STL",
+        "faces": 300,
+        "npz_sha256": "07c131a5a330ba2a49ab8719af030fa4c2fe03bcbf034605673ba9b209f6fc5c",
+        "raw": "472157.stl",
+        "raw_sha256": "d9ecb77677b054ad409c4cd9d6665348d6c7f8b5f2e2fab8438d8649ad0b06ba",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472158,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-3.STL",
+        "faces": 806,
+        "npz_sha256": "17a364e68b0b37296bf678a6911ea0eb951f571b27c28b834743ef3ecdb0b9ce",
+        "raw": "472158.stl",
+        "raw_sha256": "e78b21c40b5ed322b4f1a26de8522a7258b952574ef1fd5b3c4840dbac9b89d0",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472159,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-20.STL",
+        "faces": 10044,
+        "npz_sha256": "b6f2700d19d71f737da650fd762ae70dd2e139f093b4a1628548e5d229a00d9d",
+        "raw": "472159.stl",
+        "raw_sha256": "061d23820e019384d5936fe36aeb4cb202c691b379b19368da64c4df4c0631bf",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472160,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-4.STL",
+        "faces": 806,
+        "npz_sha256": "39af18d2160c587711301a5dadbb0d351585fe38860a158ad00c9930fac63495",
+        "raw": "472160.stl",
+        "raw_sha256": "83c1cd4b34e2eedeeb43f2a352c5475bcb6a1904b7f231d24e0db8c369013ea8",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472161,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-2.STL",
+        "faces": 72,
+        "npz_sha256": "ab25880e6dfa57427841036f8fba1f685ec570b73cf30391a3239f7086de8c85",
+        "raw": "472161.stl",
+        "raw_sha256": "960d15c155898546cb8565e7b43297e0a0fcfb4ed7d2d1f30ac0e87cf3f50197",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472162,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-6.STL",
+        "faces": 1472,
+        "npz_sha256": "c8edf6937c94c06b0211bd5e4fe66a710cce5e4ab98b5eb69a6a95dbe9824c2a",
+        "raw": "472162.stl",
+        "raw_sha256": "36e81c4982a3e60aa165a475e203017699952ba79575aebaf5071163742fc435",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472163,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-7.STL",
+        "faces": 228,
+        "npz_sha256": "5c9dacb2a83ba75701ea0581fa328d8d55c00a5dc075c4822ce6b6c211c238c8",
+        "raw": "472163.stl",
+        "raw_sha256": "b61130c7eeb28f93f55d47d810f422381d8607e0de42b14b1b333f22ad94eb96",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472164,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-5.STL",
+        "faces": 1462,
+        "npz_sha256": "4a08278f7767742b42dd6544925f3208b6c5f7f92a57f5d985d27b9dcdf11308",
+        "raw": "472164.stl",
+        "raw_sha256": "bed95b6573fcb8c88ecd727f324487e614c020c76c2a7b2959c97fa84c9a8a42",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472165,
+        "thing_id": 259005,
+        "filename": "Headlight_with_number_plates.STL",
+        "faces": 55134,
+        "npz_sha256": "2d8445dedcea036143a47f640d3ab72acff97427b6a5ffd02179d40691e5057f",
+        "raw": "472165.stl",
+        "raw_sha256": "f5ab806b933db921a6d10c3dbcd51d917ccfb7acbb56da786ac46573911d4e68",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472166,
+        "thing_id": 259005,
+        "filename": "brake_motor_connecting_rod.STL",
+        "faces": 1180,
+        "npz_sha256": "f36c5d394e1a227aeffa38d27abc241289c611488f58ab9b0dc769c75a40de41",
+        "raw": "472166.stl",
+        "raw_sha256": "47bb31e27ffb3476e7f6604bc97fa95f0ac52abeb44f4e3b7bba99b196aa9613",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472167,
+        "thing_id": 259005,
+        "filename": "Rail_Bed_Section.STL",
+        "faces": 900,
+        "npz_sha256": "ed15c020bf606a6e0dfecfa7fc03dbfe18b9ce8ab9bf2c4c5fc69fd9e08c51f7",
+        "raw": "472167.stl",
+        "raw_sha256": "e8cc25a231222d422ff0f9198462b122d1a9a2fbb86005586b42f826b2c1c827",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472168,
+        "thing_id": 259005,
+        "filename": "Reverse_Gear_Motor-Standoff_Short.STL",
+        "faces": 262,
+        "npz_sha256": "77083e5d30e719ca9f7ae293d3b244cdb37c0c51e20b801a34f558eada3fc848",
+        "raw": "472168.stl",
+        "raw_sha256": "4e4efd95973a29849efc6294c9e77b09a0d757f14d20197cecc811f2072116aa",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472169,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-19.STL",
+        "faces": 9996,
+        "npz_sha256": "ed141bd16b333f2eae3bae77eb2cbb43e09ccf5bc5b3b9141299b4ca0fd4deda",
+        "raw": "472169.stl",
+        "raw_sha256": "272812e64831ea46b435e1e1864b82ac2fba3ba5f96044fc0c6ec7b71bb17e33",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472171,
+        "thing_id": 259005,
+        "filename": "Sump_Radiator_-B.STL",
+        "faces": 68554,
+        "npz_sha256": "5ff5096d9f34c2568b432636751e3c2ea1441a395c22fd94308bdb4ecf9e646c",
+        "raw": "472171.stl",
+        "raw_sha256": "c9a034b4dbdf5c5d573b5569372dc79ab0f918062f74e6f0537d5e016fcd6790",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472172,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Back-A.STL",
+        "faces": 14548,
+        "npz_sha256": "f47d333779dd6dc2e5e6c0758ad1319dfd82276516ec266ad79de3d29887e90a",
+        "raw": "472172.stl",
+        "raw_sha256": "50423064d9b6d8fa0112657db27b857160b4554f82e751424f8424ba22d8067a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472173,
+        "thing_id": 259005,
+        "filename": "Radiator_Core_b.STL",
+        "faces": 111642,
+        "npz_sha256": "a7feb24972f4de4c4fc16ec4ddf3517be842515208c2e74fd889509942a9f069",
+        "raw": "472173.stl",
+        "raw_sha256": "f8d88820c2997d390dd2b47ad23c99549c0dfcd02379e9fa8795682d36f3fe4b",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472174,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-14.STL",
+        "faces": 14526,
+        "npz_sha256": "c6b66760f1e09375296bbfa99b968cb8cb4ef64c2a7bef2126f9644dd5952fb6",
+        "raw": "472174.stl",
+        "raw_sha256": "d75e3e66a0b2e1be324f50afd498c95b5a6eb252690e94044177e7875209691f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472175,
+        "thing_id": 259005,
+        "filename": "MakerBot_-_Rear_Engine-_SCALED-8.STL",
+        "faces": 228,
+        "npz_sha256": "e2d536b1d71acf274db866576cb9d4b761fd282532f00dddc687830bca7a7b53",
+        "raw": "472175.stl",
+        "raw_sha256": "dd835d1ff4e6affda73772337e1983c25b47ebd0b56ad287a67cc01e699b840e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472176,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Back-B.STL",
+        "faces": 15594,
+        "npz_sha256": "0d10bc5842a7b730ceee0c3e4ec9a84385557187f09de4d32d69be1f69785c88",
+        "raw": "472176.stl",
+        "raw_sha256": "7f897326929fa9da382923a093e584e95c4535e5d8cc955729f3517a9c3efc45",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472177,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Front-A.STL",
+        "faces": 33680,
+        "npz_sha256": "b568978ff383748a34ca1e577abe7e8a089c4a3dd4d48b0405bacc43582a0115",
+        "raw": "472177.stl",
+        "raw_sha256": "fab5cbe21a61351221ff2c1faabf270fb534f35d35b50378ccacf9dc145e2441",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472178,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Front-C.STL",
+        "faces": 11700,
+        "npz_sha256": "d6443ffd130e880acad8086fe6a9b44272b3505599ec9d35fb10f26a12435b63",
+        "raw": "472178.stl",
+        "raw_sha256": "1aaf3daf7780ad2c5ec6243b5b4f09099b66ca83517bb276515497b7cc522f10",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472179,
+        "thing_id": 259005,
+        "filename": "Run_Board_Back-A.STL",
+        "faces": 14548,
+        "npz_sha256": "e3ba621a0d88ba33627f59a4b17bb186130147f2a01aa79afa9b8b432cb73dd1",
+        "raw": "472179.stl",
+        "raw_sha256": "b9c2527fd9315fb577f2ecce56ea91c7714a02b3d8141141b97fcfc01b954a15",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472180,
+        "thing_id": 259005,
+        "filename": "Reverse_Gear_Motor-Standoff_Long.STL",
+        "faces": 186,
+        "npz_sha256": "7c8756e1b2373af63c94c040d8c375ed428290857b4bf72cbc964884783b379f",
+        "raw": "472180.stl",
+        "raw_sha256": "9afc867ca91c6633c73b2f32a27c5280b50c4b1a00aeea749e62bbc643c17d6c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472181,
+        "thing_id": 259005,
+        "filename": "Run_Board_Back-C.STL",
+        "faces": 17158,
+        "npz_sha256": "10eb46b0b017ddf07b67418f78164bde6554b4d7bf3c285513d17ae3af827d55",
+        "raw": "472181.stl",
+        "raw_sha256": "29f7815d06144e9ce3ef26694bf3b4cbf030079407e39b009ca4d085c1428c05",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472182,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Back-C.STL",
+        "faces": 17170,
+        "npz_sha256": "aaad149cfad6d62bdc02534cc0bb87ef970ded7a42a177abff9e97e1f4ea6811",
+        "raw": "472182.stl",
+        "raw_sha256": "89e9af8105b2caf7e18c639d133072aa0b892dab1a4c54e92cf3935d7999de53",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472183,
+        "thing_id": 259005,
+        "filename": "MirrorRun_Board_Front-B.STL",
+        "faces": 25288,
+        "npz_sha256": "45871f9f135605f0afbecb90ab5748a31f13d6034876b754e0359cd86bb03880",
+        "raw": "472183.stl",
+        "raw_sha256": "f6c648d78d0b3330f8f4c4e014fc3561a1ac1012657e1a7d9c2a4d62ab9df835",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472184,
+        "thing_id": 259005,
+        "filename": "MirrorReverse_Gear_Motor-NO_STAND-OFF.STL",
+        "faces": 72502,
+        "npz_sha256": "95274b079cc8506db0b5e11a6b3f8d7ffa2910ae38e1dffcbec4713485ff34cc",
+        "raw": "472184.stl",
+        "raw_sha256": "fe71d6c57ce369d52d8d751fce0af41daefa5b6ee8672d371d1af5de41bda171",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 13,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472185,
+        "thing_id": 259005,
+        "filename": "Run_Board_Front-B.STL",
+        "faces": 25332,
+        "npz_sha256": "121017a8ef5c2431398a247e1e8a27edc4755fd13a35e62ce9191ba9f32ffefa",
+        "raw": "472185.stl",
+        "raw_sha256": "29aac5d03354330226731f38ddc4e83c59032fd12e5c5ef9fbc91f8f610e9183",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472186,
+        "thing_id": 259005,
+        "filename": "Smoke_Box_-_Part_4-.STL",
+        "faces": 5986,
+        "npz_sha256": "357d07dff38948521656d0d995e96c893f3de4eccff0c9a99ec3545b233892d1",
+        "raw": "472186.stl",
+        "raw_sha256": "d4c1bab4eccc83f9beff1ae75febdb6c3ad8c7a120c0b6d71ff72e34ce16cac1",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472187,
+        "thing_id": 259005,
+        "filename": "Run_Board_Back-B.STL",
+        "faces": 15584,
+        "npz_sha256": "09a32917a74ce9c4ec2ff1cf71f34322794f0504a5c19185ec263e32a35088e5",
+        "raw": "472187.stl",
+        "raw_sha256": "7a065064e97adfa8834a68b085f590b0e1c1115171ec9f13bc9d7e324b7c7a44",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472188,
+        "thing_id": 259005,
+        "filename": "Reverse_Gear_Motor-_NO_STAND-OFF.STL",
+        "faces": 72994,
+        "npz_sha256": "a8bea08eafcff46bdb42a5f648b051afd0205eb48ca569812492894c5bcf792f",
+        "raw": "472188.stl",
+        "raw_sha256": "bb07b5029b33a64d1f15ae22e1edaeb0c41e59900dd2b82b92a4548c3cef4731",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 14,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472189,
+        "thing_id": 259005,
+        "filename": "Run_Board_Front-C.STL",
+        "faces": 11688,
+        "npz_sha256": "37c9bf564e66f65b8c742f447c9348b0a964dac46a27c8fa7aa2d73d59f01d60",
+        "raw": "472189.stl",
+        "raw_sha256": "b0f93e651221afe5b025b475d23cdad20865418229148fc357f7c346e527bb87",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472190,
+        "thing_id": 259005,
+        "filename": "Smoke_Box_-_Part_3-.STL",
+        "faces": 8314,
+        "npz_sha256": "8830daa66cb23da4161bf3e0b2a6d61ecdd9c230cd07c72f52c395ec70005aa8",
+        "raw": "472190.stl",
+        "raw_sha256": "99a66eba5cdfa8eeafbedfe7e54baf7c44ce56777a2e8268dd9caa75aa5f260a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472191,
+        "thing_id": 259005,
+        "filename": "Smoke_Box_-_Part_1-.STL",
+        "faces": 6684,
+        "npz_sha256": "5bf5a90d2069d03f8711dc918238524a82f1033619084b4038c933ac0db676e8",
+        "raw": "472191.stl",
+        "raw_sha256": "5f81d845db8be69de359695f4c0f36ccf2bd4d2a8ec173e975ea0c0c34e56b77",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472192,
+        "thing_id": 259005,
+        "filename": "Train_Indicator_Bracket_Left.STL",
+        "faces": 1070,
+        "npz_sha256": "d90923a7af563bb26df2f9d6d73c03c6d071e2cea726b403011f4a0904ef8fb4",
+        "raw": "472192.stl",
+        "raw_sha256": "bc02a186d36e2432641b4a65249ffedeed8658b2a2515df7059ffdf911548983",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472193,
+        "thing_id": 259005,
+        "filename": "Smoke_Stack_and_Shield-_SCALED.STL",
+        "faces": 7174,
+        "npz_sha256": "62a1bd7c4eb6b9100a86989c0e1e124f10e1111aca6cefeb0eea157c92c72de1",
+        "raw": "472193.stl",
+        "raw_sha256": "01baf2b69d2280ec9edb69962348ebec6a4c11c648144ce4c1f99f216670010e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472194,
+        "thing_id": 259005,
+        "filename": "mirror_reverse_Shaft_Arm_-_back.STL",
+        "faces": 17696,
+        "npz_sha256": "86629f83f43495d76a5059f9e58b0cc8a4e1c3d3238f246f78a3b35831c5c445",
+        "raw": "472194.stl",
+        "raw_sha256": "a5337d87f09de321c921db7c63dd956a6926f75aa513038bac79a6b83742bb14",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472195,
+        "thing_id": 259005,
+        "filename": "Smoke_Box_-_Part_2-.STL",
+        "faces": 5692,
+        "npz_sha256": "c65d967ad0dd603a294acba3792d9aa09f79e7ac27574f67da66fe6273cbfa5b",
+        "raw": "472195.stl",
+        "raw_sha256": "b3af1e851a68a45cb2c6a8bfe8222a139f3b167d95aa366b3e3440a85e927ceb",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 249,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472196,
+        "thing_id": 259005,
+        "filename": "Indicator_Lamp.STL",
+        "faces": 1814,
+        "npz_sha256": "893f4961d0eff95830b69179edbfb440c87e9e8ef73013f3aa6b529c6336d725",
+        "raw": "472196.stl",
+        "raw_sha256": "ccae4d57e0882bab1417581d44845143aafca39501787881ff24b44d9eaf5dff",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472197,
+        "thing_id": 259005,
+        "filename": "reverse_Shaft_Arm_-_back.STL",
+        "faces": 17716,
+        "npz_sha256": "7aeb013c7e67c70312fbeb2e432f2f07d504b50e17d3f64226e3a177ddb31c3a",
+        "raw": "472197.stl",
+        "raw_sha256": "c2323929682d47b81fc97862ba7cdb608515d6105cca509dfacb05d7042083b2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472198,
+        "thing_id": 259005,
+        "filename": "Run_Board_Front-A.STL",
+        "faces": 33630,
+        "npz_sha256": "167999f80bc0c1e25ce8ee751f7518d0ac726d843f63658e5345f758000c0d52",
+        "raw": "472198.stl",
+        "raw_sha256": "0f6a59b8bb619319a03ae35460e8ee8dfb8e76eb720901acfa4f292c7e1a5ae5",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472199,
+        "thing_id": 259005,
+        "filename": "Axle_2.STL",
+        "faces": 1130,
+        "npz_sha256": "10565505ecb0d7473324f9588a3fcfd546505d6955e09cfc12d5dfdd9d353588",
+        "raw": "472199.stl",
+        "raw_sha256": "a43c31754b908500c26e702b0932b44db0c8a0533b849a779bb7f58e5391fce9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472200,
+        "thing_id": 259005,
+        "filename": "Smoke_Box_Front-HALF_a.STL",
+        "faces": 11920,
+        "npz_sha256": "be36876a866fa8d68c40ee9765ac7b9ed17fc9fec5a70295aabc62394581aa54",
+        "raw": "472200.stl",
+        "raw_sha256": "fb05ba95d26e4088d3e6a2f452ff4a87f4263798e5899628d2fde86bd9e48fb0",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472201,
+        "thing_id": 259005,
+        "filename": "Bell_Nut.STL",
+        "faces": 5572,
+        "npz_sha256": "3856a770dc12b1fd6ac3339893c7015aab5a7250febd54d01ccdd77bb4c061d2",
+        "raw": "472201.stl",
+        "raw_sha256": "89a238517d5ec2d7a2ac3892f70b244e1c940012f0327d2d2edf39d00cbe0954",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472202,
+        "thing_id": 259005,
+        "filename": "Bell_Cradle_.STL",
+        "faces": 4052,
+        "npz_sha256": "b3003d2bc8111dca0e1a127ee4a967fa3d8ae03452ec47ba1c940a7f316f0991",
+        "raw": "472202.stl",
+        "raw_sha256": "c0a24fddc4ed7370a0168681ed764679607a5141b73059006b45777eaaf34178",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472203,
+        "thing_id": 259005,
+        "filename": "Bell_Crib.STL",
+        "faces": 59852,
+        "npz_sha256": "92a9b4f6d4d02835174eeeab939e83546cc58080ed07639b3fae6c24cfd7cf40",
+        "raw": "472203.stl",
+        "raw_sha256": "d69b45fe2df826f084c026bd23da27e846ed4b940a276ee8f604efa0d7ba535c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472204,
+        "thing_id": 259005,
+        "filename": "68_inch_tire.STL",
+        "faces": 29458,
+        "npz_sha256": "a1922c332d23d72afdd048dd27617d10ca9b576a8a5ac7dbb501363f0a7f4507",
+        "raw": "472204.stl",
+        "raw_sha256": "382f3e361a9d4fad0e68951fe7a2d98afbb5ca22500a8733b0d1638a70d29b2f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472205,
+        "thing_id": 259005,
+        "filename": "Bell.STL",
+        "faces": 82358,
+        "npz_sha256": "c58cc03c80982cd846d159b6c6d564b59c304e9a7b17dd1672b561cc82ae7b8c",
+        "raw": "472205.stl",
+        "raw_sha256": "f49cd47480df8a5229cad949cdebf22daf8ca3e98aa40b720ef47cd503620c69",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 472206,
+        "thing_id": 259005,
+        "filename": "Main_Axle.STL",
+        "faces": 32912,
+        "npz_sha256": "30d2808872e5ae085a2b907eb8990f5ca49a0734ec624c86500af445c7498713",
+        "raw": "472206.stl",
+        "raw_sha256": "dc7a8aa42fc0d27ad16392821adcb663b5f8e7b02f1725d976e24c63a9da3991",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 311002,
+    "title": "Famous Paris buildings",
+    "author": "LeFabShop",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 550964,
+        "thing_id": 311002,
+        "filename": "Eiffel_Tower_mini.STL",
+        "faces": 6156,
+        "npz_sha256": "71d79f4597b0a59871e0c83a6dc69104f9453a1e0b8946ee1f1eecebd671f293",
+        "raw": "550964.stl",
+        "raw_sha256": "e9a81766577f716956bd4380d0b11c124b8d3fffb094adc995c3bcc8694d8b05",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 551019,
+        "thing_id": 311002,
+        "filename": "Pyramide_du_Louvre.STL",
+        "faces": 11648,
+        "npz_sha256": "cd70a6313cf20f305f465c559533848466541ad67fb62c131c12a405a9937f14",
+        "raw": "551019.stl",
+        "raw_sha256": "17d1e63d2d22f93ea10ad57dbca8e88ffb288330839fa68a98624b4688c86d83",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 3
+        }
+      },
+      {
+        "file_id": 551020,
+        "thing_id": 311002,
+        "filename": "Madeleine.STL",
+        "faces": 39000,
+        "npz_sha256": "dd86bfa54dae871eb5b6593ee7a14773f57a2275dc24fb2b4f02622606327ad4",
+        "raw": "551020.stl",
+        "raw_sha256": "77d3dab5bee7d99e89864eda03da1e54c5a1ba8948452061a7ea9dbed15e753f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 551021,
+        "thing_id": 311002,
+        "filename": "Arc_triomphe.stl",
+        "faces": 348128,
+        "npz_sha256": "bec5f74af53c6b9c5c3ca6fdc3be1d766cf8e667474ab8e8d96f204d02ce06e0",
+        "raw": "551021.stl",
+        "raw_sha256": "55a799da1a31ffa8a788c9f0b1f3ad65897d3cd6d98da98e916e19b6a4e77865",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 551074,
+        "thing_id": 311002,
+        "filename": "sacre_coeur.stl",
+        "faces": 204202,
+        "npz_sha256": "2c5f3d0d41495c7d599f08d03b7187da90903a706b1a34276420df8cc14c073c",
+        "raw": "551074.stl",
+        "raw_sha256": "f2d5a1831e64649882afda1457f1ab8d54005978d488aa0c26267ac8849f852f",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 551075,
+        "thing_id": 311002,
+        "filename": "notredameparis.stl",
+        "faces": 153456,
+        "npz_sha256": "fc24136c65eb47b082999eee6d10e4e80f649fdf9ede028d1111097fc6851238",
+        "raw": "551075.stl",
+        "raw_sha256": "37a88c815159dd02a3144fb30878e2ea9ef6aadeb21724af9aa3e2b589c880fb",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 584714,
+    "title": "Voronoi lamp",
+    "author": "Markellov",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 940414,
+        "thing_id": 584714,
+        "filename": "vlamp.stl",
+        "faces": 1194952,
+        "npz_sha256": "843c3a413a90db1cf6681646f933eb474ae4e624a4b71365656ed271e4bb38a1",
+        "raw": "940414.stl",
+        "raw_sha256": "42fe9ec44449d939702c7159e6a3ae204d66c32b900e28734319570e00489e1e",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 787623,
+    "title": "",
+    "author": null,
+    "license": null,
+    "candidates": []
+  },
+  {
+    "thing_id": 807591,
+    "title": "Pocket PiGRRL",
+    "author": "adafruit",
+    "license": "Creative Commons - Attribution - Share Alike",
+    "candidates": [
+      {
+        "file_id": 1288648,
+        "thing_id": 807591,
+        "filename": "PiTFT-Buttons.stl",
+        "faces": 8392,
+        "npz_sha256": "a5674d238d66559c244ff18ff2dfc62960f7ec78c420548e8b6060fa62f44156",
+        "raw": "1288648.stl",
+        "raw_sha256": "65faef7039394d12edbeb45b7cb8614f31a983b6643c8416b1581847474a28c9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1288649,
+        "thing_id": 807591,
+        "filename": "pgp-bot.stl",
+        "faces": 19726,
+        "npz_sha256": "10202c3a7a50c9b6d3c29efb68f24494dd8cecc6418fc34fdfd26463113fbd75",
+        "raw": "1288649.stl",
+        "raw_sha256": "d7354a41f22cea46de55874a97b1bf01c78c48f2bec7cecced95f16e4c56a749",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1288650,
+        "thing_id": 807591,
+        "filename": "pgp-top.stl",
+        "faces": 23742,
+        "npz_sha256": "e5e353457346c68f66ad4b1d1cb3e01d36cfe588e2faa6f6d82856a5090e7ce0",
+        "raw": "1288650.stl",
+        "raw_sha256": "816528e7890bde85b793423e8fc286be6f5b6e5058332d25da9b01a87bf1b03c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1288651,
+        "thing_id": 807591,
+        "filename": "perma-dpad.stl",
+        "faces": 5932,
+        "npz_sha256": "656e2789cf80952cd1dd4bc36c465fe508a3a645cba7e6ee88e3a792704038b7",
+        "raw": "1288651.stl",
+        "raw_sha256": "151951b8f649bfd2853abc79c318d12f7261ed8eb7b84ee22f099eef01376329",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1288652,
+        "thing_id": 807591,
+        "filename": "perma-ab-buttons.stl",
+        "faces": 5900,
+        "npz_sha256": "081a13b38e0e2cd0abb75ab3d0c16153c75ff1bc84558c5a49f262d43290441b",
+        "raw": "1288652.stl",
+        "raw_sha256": "f6d5c534058f5006bb9e0f145d9e77517324e127c86c03a1a455692f5b67757c",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1329184,
+        "thing_id": 807591,
+        "filename": "flex-4btn.stl",
+        "faces": 4888,
+        "npz_sha256": "a0a107b6ef23fa6866105a6d92a6ac460494f3645a54239db8db73644b47dbc2",
+        "raw": "1329184.stl",
+        "raw_sha256": "b013e8a25764bdd419872bdfe07a923a1eb22dc2d2318173419f36df6aeccdf9",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1329185,
+        "thing_id": 807591,
+        "filename": "hard-btn.stl",
+        "faces": 2450,
+        "npz_sha256": "c7482ab7934846a834042a6135c314608c50b188ad9a0a4da3e56bb63805dc52",
+        "raw": "1329185.stl",
+        "raw_sha256": "e97626414e713d83b3a07b86a43733329de008197ad2415cc80d93943ce7eb1a",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1329186,
+        "thing_id": 807591,
+        "filename": "pgp-4-top.stl",
+        "faces": 24402,
+        "npz_sha256": "58d0fdca4db215a604c90e75846ad0e72460438bd8ddcb3b214562972d3deb7c",
+        "raw": "1329186.stl",
+        "raw_sha256": "3e76fe9eb160d33f1ea4924ee4119227e5c707ea822c57153ed294dbc50ff5a6",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 0,
+          "vertex_manifold": 0,
+          "oriented": 1,
+          "num_self_intersections": 3,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1329188,
+        "thing_id": 807591,
+        "filename": "dpad.stl",
+        "faces": 11430,
+        "npz_sha256": "38b88129c9cdcc1d73972fa58297ac2ff0a3652920fbeadb3a4f266b36b7b447",
+        "raw": "1329188.stl",
+        "raw_sha256": "b2f92cad5aec996ddf4c1e4077923472104056dab0d2168af3221c42b17b8327",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1336194,
+        "thing_id": 807591,
+        "filename": "pgp-4-bot.stl",
+        "faces": 19856,
+        "npz_sha256": "6ab9f3341e36b2385cb75b1c3b4dca1a5ec96101fc206bc7693192d42982010c",
+        "raw": "1336194.stl",
+        "raw_sha256": "43e75824e5d9dc442329af20b2d5d96f14b57e18cb627717212bac950a0350f2",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  },
+  {
+    "thing_id": 1081535,
+    "title": "Frankenstein&#039;s Monster with Removable Brain",
+    "author": "yeg3d",
+    "license": "Creative Commons - Attribution",
+    "candidates": [
+      {
+        "file_id": 1700791,
+        "thing_id": 1081535,
+        "filename": "Frankenmonsterbrainless.stl",
+        "faces": 730212,
+        "npz_sha256": "02859557b7dede5edaabcd3b3b2a72725c2bc804475ddbd69bc8a02b7bc2958b",
+        "raw": "1700791.stl",
+        "raw_sha256": "e069d12c4b966ee7c84ce39f0a744348c7517ae0c190c12d0b70106958cab9d9",
+        "metadata": {
+          "solid": 0,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 237,
+          "num_connected_components": 2
+        }
+      },
+      {
+        "file_id": 1717684,
+        "thing_id": 1081535,
+        "filename": "BrainLow.stl",
+        "faces": 350328,
+        "npz_sha256": "70754ca32e17c02bc6de0339292ae1fc2d7fb9258e541553920d1cbdcddd2c29",
+        "raw": "1717684.stl",
+        "raw_sha256": "656e45880d9b8b6b1287463a31df44b1f24cc5548f51d64b95e2f3c1bb19db49",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1717685,
+        "thing_id": 1081535,
+        "filename": "BrainMid.stl",
+        "faces": 792898,
+        "npz_sha256": "de086cc7d4a0abda765e2735ecbfd471b148694d19ae25aa32f6dc30e4e77a6f",
+        "raw": "1717685.stl",
+        "raw_sha256": "62b2ded43de242ca610894c766cd235c5fab89892baa7cb657f0d7e23256cf64",
+        "metadata": {
+          "solid": 1,
+          "PWN": 1,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 0,
+          "num_connected_components": 1
+        }
+      },
+      {
+        "file_id": 1717686,
+        "thing_id": 1081535,
+        "filename": "BrainOriginal.stl",
+        "faces": 1374360,
+        "npz_sha256": "131b1015ae19b54a0f8603cb60fb94327597b9d49b15cfab9ebb1bfa1620f095",
+        "raw": "1717686.stl",
+        "raw_sha256": "e7601161f9c8d5112495eda838164e9c0c75869dadbbc7844f9d6bc3a6bb9c82",
+        "metadata": {
+          "solid": 0,
+          "PWN": 0,
+          "edge_manifold": 1,
+          "vertex_manifold": 1,
+          "oriented": 1,
+          "num_self_intersections": 19160,
+          "num_connected_components": 1
+        }
+      }
+    ]
+  }
+]

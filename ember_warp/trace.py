@@ -4,8 +4,9 @@ import warp as wp
 
 from .bsp import Level
 from .model import GeometryError, Status, launch
-from .planes import Plane, estimate, axis, det, normal, side, side_int
+from .planes import Plane, axis, det, estimate, make_plane, normal, side, side_int
 from .rings import Ring, Soup, bound, get
+from .wide import from_i64
 
 wp.set_module_options({"enable_backward": False})
 
@@ -58,17 +59,34 @@ def cross_axis(pool: Soup, q: Ring, x: wp.vec3i, y: wp.vec3i, k: int) -> int:
     return 0
 
 
+# One additional representable attempt. With |x| <= 2**26 the
+# dyadic numerator fits in 51 bits. The exact inside test is mandatory.
+@wp.func
+def grid_axis(k: int, x: wp.float64) -> Plane:
+    n = wp.vec3l()
+    n[k] = wp.int64(16777216)
+    return make_plane(n, from_i64(-wp.int64(x * wp.float64(16777216))))
+
+
 @wp.func(inline=False)
-def witness(pool: Soup, r: Ring, lo: wp.vec3i, hi: wp.vec3i) -> wp.vec3i:
+def bend(p: Plane, a: Plane, b: Plane, c: Plane) -> int:
+    value = side(a, b, c, p)
+    if value != 0:
+        return value
+    n = normal(p)
+    for h in range(3):
+        if n[h] != wp.int64(0):
+            return 1 if n[h] > wp.int64(0) else -1
+    return 0
+
+
+@wp.func(inline=False)
+def witness(pool: Soup, r: Ring) -> wp.vec3d:
     x = wp.vec3d()
     s = get(pool.planes, r.s)
     for j in range(r.n):
         x += estimate(s, bound(pool, r, j), bound(pool, r, j + 1))
-    x = x / wp.float64(r.n)
-    y = wp.vec3i()
-    for k in range(3):
-        y[k] = wp.clamp(int(wp.floor(x[k] + wp.float64(0.5))), lo[k], hi[k] - 1)
-    return y
+    return x / wp.float64(r.n)
 
 
 @wp.kernel
@@ -90,6 +108,13 @@ def _classify(
     s = get(cells.planes, r.s)
     u = normal(s)
     node = level.nodes[ids[t]]
+    if node.direct == 1:
+        row = operand[r.origin]
+        for h in range(jumps.shape[1]):
+            front[t, h] = level.refs[ids[t], h] if h != row else 0
+            back[t, h] = level.refs[ids[t], h] if h != row else 1
+        enabled[t] = 1
+        return
     k = int(0)
     if wp.abs(u[1]) > wp.abs(u[0]):
         k = 1
@@ -103,8 +128,14 @@ def _classify(
     x = node.lo
     y = x
     z = x
+    refined = bool(False)
+    wall = axis(k, x[k])
+    transverse = axis(j, x[j])
     if fast != 0:
-        target = witness(cells, r, node.lo, node.hi)
+        mean = witness(cells, r)
+        target = wp.vec3i()
+        for h in range(3):
+            target[h] = wp.clamp(int(wp.floor(mean[h] + wp.float64(0.5))), node.lo[h], node.hi[h] - 1)
         pa = axis(i, target[i])
         pb = axis(j, target[j])
         if hit(cells, r, pa, pb, s, 1):
@@ -114,6 +145,15 @@ def _classify(
             y[i] = target[i]
             z[i] = target[i]
             z[j] = target[j]
+        else:
+            da = grid_axis(i, mean[i])
+            db = grid_axis(j, mean[j])
+            if hit(cells, r, da, db, s, 1):
+                a = da
+                b = db
+                refined = True
+                direction = 1
+                wp.atomic_add(counts, 2, 1)
     orient = det(a, b, s)
     if orient == 0:
         wp.atomic_max(counts, 1, t + 1)
@@ -128,7 +168,7 @@ def _classify(
         pool = level.pool
         begin = node.start
         end = begin + node.n
-        approach = ref_side(s, z)
+        approach = bend(s, a, b, wall) if refined else ref_side(s, z)
         for h in range(width):
             front[t, h] = level.refs[ids[t], h]
     else:
@@ -139,26 +179,37 @@ def _classify(
         row = operand[q.origin]
         before = 0
         transition = 0
-        if local:
+        start_side = int(0)
+        if refined:
+            # The first two legs move along i then j. Always order
+            # transverse coordinates by axis so shared bends agree.
+            initial = ref_side(p, x)
+            middle = bend(p, a, transverse, wall)
+            start_side = bend(p, a, b, wall)
+            if initial != middle:  # noqa: SIM102
+                if (j < k and hit(pool, q, transverse, wall, p, 1)) or (j > k and hit(pool, q, wall, transverse, p, 1)):
+                    before += initial
+            if middle != start_side:  # noqa: SIM102
+                if (i < k and hit(pool, q, a, wall, p, 1)) or (i > k and hit(pool, q, wall, a, p, 1)):
+                    before += middle
+        elif local:
             if x[i] != y[i]:
                 before += cross_axis(pool, q, x, y, i)
             if y[j] != z[j]:
                 before += cross_axis(pool, q, y, z, j)
+            start_side = ref_side(p, z)
         slope = orient * det(a, b, p)
-        if slope != 0:
-            # A local segment ends at the cell. The start must precede
-            # the hit along the approach, including for a reversed path.
-            if not local or ref_side(p, z) == approach * slope:
-                rel = lex(a, b, p, s, direction)
-                if rel * approach >= 0 and hit(pool, q, a, b, p, direction):
-                    if rel == 0:
-                        if q.origin < r.origin:
-                            return
-                        transition = slope
-                        if approach < 0:
-                            before -= slope
-                    else:
-                        before += approach * slope
+        if slope != 0 and (not local or start_side == approach * slope):
+            rel = lex(a, b, p, s, direction)
+            if rel * approach >= 0 and hit(pool, q, a, b, p, direction):
+                if rel == 0:
+                    if q.origin < r.origin:
+                        return
+                    transition = slope
+                    if approach < 0:
+                        before -= slope
+                else:
+                    before += approach * slope
         if before != 0 or transition != 0:
             for h in range(width):
                 front[t, h] += before * jumps[row, h]
@@ -174,7 +225,7 @@ def classify(scene, level, cells, ids, cfg, stats):
     shape = (n, scene.jumps.shape[1])
     f, b = [wp.zeros(shape, dtype=int, device=device) for _ in range(2)]
     enabled = wp.zeros(n, dtype=int, device=device)
-    totals = wp.zeros(2, dtype=int, device=device)
+    totals = wp.zeros(3, dtype=int, device=device)
     launch(
         _classify,
         n,
@@ -182,7 +233,8 @@ def classify(scene, level, cells, ids, cfg, stats):
         device,
         cfg.block_dim,
     )
-    rescues, bad = totals.numpy()
+    rescues, bad, refined = totals.numpy()
+    stats["refined"] = stats.get("refined", 0) + int(refined)
     if bad:
         raise GeometryError(Status.INVARIANT, f"singular corner in cell {bad - 1}")
     stats["rescues"] += int(rescues)
