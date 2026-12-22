@@ -1,0 +1,15 @@
+[project]
+name = "ember-warp"
+version = "0.1.0"
+description = "Exact plane-based mesh Booleans in NVIDIA Warp"
+requires-python = ">=3.11"
+dependencies = ["warp-lang==1.20.1", "numpy>=1.26"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "matplotlib"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
