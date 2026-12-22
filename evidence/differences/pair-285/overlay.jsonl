@@ -1,0 +1,1 @@
+{"case_id": "pair-0285", "status": "OK", "packed_match": false, "rings": [506305, 505907], "edges": [2015019, 2013427], "residual_events": 0, "different_fields": ["back", "corners", "edges", "face", "flip", "front", "material", "offsets", "operand", "original_edges", "planes", "source", "support", "uv"]}
