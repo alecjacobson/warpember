@@ -156,13 +156,6 @@ def exact_at_int(p: Plane, x: wp.vec3i) -> Wide:
     return add(_dot(normal(p), x), offset(p))
 
 
-@wp.func
-def side_int(p: Plane, x: wp.vec3i) -> int:
-    if max_normal(p) < wp.int64(536870912) and (p.hi & _MASK) == wp.uint32(0) and p.mid < wp.uint32(1073741824):
-        return _sgn(p.a * wp.int64(x[0]) + p.b * wp.int64(x[1]) + p.c * wp.int64(x[2]) + _small_offset(p))
-    return sign(exact_at_int(p, x))
-
-
 @wp.func(inline=False)
 def det2(a: wp.int64, b: wp.int64, c: wp.int64, d: wp.int64) -> Wide:
     return sub(mul(from_i64(a), from_i64(d)), mul(from_i64(b), from_i64(c)))
@@ -217,6 +210,21 @@ def _fp_offset(p: Plane) -> wp.float64:
 _ERROR = wp.constant(wp.float64(5.684341886080802e-14))
 
 
+@wp.func
+def side_int(p: Plane, x: wp.vec3i) -> int:
+    if max_normal(p) < wp.int64(536870912) and (p.hi & _MASK) == wp.uint32(0) and p.mid < wp.uint32(1073741824):
+        return _sgn(p.a * wp.int64(x[0]) + p.b * wp.int64(x[1]) + p.c * wp.int64(x[2]) + _small_offset(p))
+    x0 = wp.float64(p.a) * wp.float64(x[0])
+    x1 = wp.float64(p.b) * wp.float64(x[1])
+    x2 = wp.float64(p.c) * wp.float64(x[2])
+    d = _fp_offset(p)
+    value = x0 + x1 + x2 + d
+    error = _ERROR * wp.max(wp.max(wp.abs(x0), wp.abs(x1)), wp.max(wp.abs(x2), wp.abs(d)))
+    if wp.abs(value) > error:
+        return 1 if value > wp.float64(0) else -1
+    return sign(exact_at_int(p, x))
+
+
 @wp.func(inline=False)
 def det(a: Plane, b: Plane, c: Plane) -> int:
     na = max_normal(a)
@@ -224,16 +232,41 @@ def det(a: Plane, b: Plane, c: Plane) -> int:
     nc = max_normal(c)
     if wp.max(na, wp.max(nb, nc)) < wp.int64(1048576):
         return _sgn(_i64_det(a, b, c))
+    if na == wp.int64(0) or nb == wp.int64(0) or nc == wp.int64(0):
+        return 0
+    # Two unit axis normals and a full-size third normal are common.
+    # Even rounding the product down, six terms of this size fit int64.
+    scale = wp.float64(na) * wp.float64(nb) * wp.float64(nc)
+    if scale <= wp.float64(1152921504606846976.0):
+        return _sgn(_i64_det(a, b, c))
     estimate = _fp_det(a, b, c)
-    error = _ERROR * wp.float64(na) * wp.float64(nb) * wp.float64(nc)
+    error = _ERROR * scale
     if wp.abs(estimate) > error:
         return 1 if estimate > wp.float64(0) else -1
+    if normal(a) == normal(b) or normal(a) == normal(c) or normal(b) == normal(c):
+        return 0
     return sign(exact_w(a, b, c))
 
 
 @wp.func
 def _small(p: Plane) -> bool:
     return max_normal(p) < wp.int64(16384) and p.lo < wp.uint32(65536) and (p.mid | (p.hi & _MASK)) == wp.uint32(0)
+
+
+@wp.func
+def _unit_axis(p: Plane, k: int) -> bool:
+    return (
+        normal(p)[k] == wp.int64(1)
+        and normal(p)[(k + 1) % 3] == wp.int64(0)
+        and normal(p)[(k + 2) % 3] == wp.int64(0)
+        and (p.mid | (p.hi & _MASK)) == wp.uint32(0)
+        and p.lo < _SIGN_BIT
+    )
+
+
+@wp.func
+def _same(a: Plane, b: Plane) -> bool:
+    return a.a == b.a and a.b == b.b and a.c == b.c and a.lo == b.lo and a.mid == b.mid and a.hi == b.hi
 
 
 @wp.func(inline=False)
@@ -245,6 +278,9 @@ def side(a: Plane, b: Plane, c: Plane, p: Plane) -> int:
         h = _small_offset(p) * w - _small_offset(c) * _i64_det(a, b, p)
         h += _small_offset(b) * _i64_det(a, c, p) - _small_offset(a) * _i64_det(b, c, p)
         return _sgn(h) * _sgn(w)
+    if _unit_axis(a, 0) and _unit_axis(b, 1) and _unit_axis(c, 2):
+        point = wp.vec3i(int(-_small_offset(a)), int(-_small_offset(b)), int(-_small_offset(c)))
+        return side_int(p, point)
     orientation = det(a, b, c)
     if orientation == 0:
         return 0
@@ -261,6 +297,11 @@ def side(a: Plane, b: Plane, c: Plane, p: Plane) -> int:
     scale = wp.max(scale, wp.max(wp.abs(db) * na, wp.abs(da) * nb) * nc * np)
     if wp.abs(estimate) > _ERROR * scale:
         return orientation if estimate > wp.float64(0) else -orientation
+    # h is integral. If the entire interval is inside (-1, 1), h is zero.
+    if _ERROR * scale < wp.float64(0.5):
+        return 0
+    if _same(c, p) or _same(a, p) or _same(b, p):
+        return 0
     return sign(exact_h(a, b, c, p)) * orientation
 
 
@@ -278,3 +319,35 @@ def approximate(a: Plane, b: Plane, c: Plane) -> wp.vec3d:
     y = as_double(exact_h(a, b, c, axis(1, 0)))
     z = as_double(exact_h(a, b, c, axis(2, 0)))
     return wp.vec3d(x, y, z) / den
+
+
+@wp.func(inline=False)
+def estimate(a: Plane, b: Plane, c: Plane) -> wp.vec3d:
+    """Estimate a grid point for scheduling, never for a geometric decision.
+
+    Use direct binary64 Cramer quotients when conditioning permits. Reject
+    an uncertain denominator or possible centi-grid-unit cancellation and
+    use the full numerator/denominator conversion instead. The witness
+    built from the estimate must still pass the exact half-space tests.
+    """
+    if _small(a) and _small(b) and _small(c):
+        return approximate(a, b, c)
+    na = wp.float64(max_normal(a))
+    nb = wp.float64(max_normal(b))
+    nc = wp.float64(max_normal(c))
+    w = _fp_det(a, b, c)
+    e_w = _ERROR * na * nb * nc
+    if wp.abs(w) <= e_w:
+        return approximate(a, b, c)
+    da = _fp_offset(a)
+    db = _fp_offset(b)
+    dc = _fp_offset(c)
+    va = wp.vec3d(wp.float64(a.a), wp.float64(a.b), wp.float64(a.c))
+    vb = wp.vec3d(wp.float64(b.a), wp.float64(b.b), wp.float64(b.c))
+    vc = wp.vec3d(wp.float64(c.a), wp.float64(c.b), wp.float64(c.c))
+    xyz = (wp.cross(vb, vc) * (-da) + wp.cross(vc, va) * (-db) + wp.cross(va, vb) * (-dc)) / w
+    e_xyz = _ERROR * wp.max(wp.abs(da) * nb * nc, wp.max(wp.abs(db) * na * nc, wp.abs(dc) * na * nb))
+    size = wp.max(wp.abs(xyz[0]), wp.max(wp.abs(xyz[1]), wp.abs(xyz[2])))
+    if e_xyz + e_w * size > wp.float64(0.005) * (wp.abs(w) - e_w):
+        return approximate(a, b, c)
+    return xyz

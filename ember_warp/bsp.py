@@ -16,6 +16,8 @@ class Node:
     n: int
     cut: int
     axis: int
+    coord: int
+    stalled: int
 
 
 @wp.struct

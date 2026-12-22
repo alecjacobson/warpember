@@ -1,0 +1,29 @@
+{
+  "command": "python -m tests.random_scenes --device cuda:0 --seed 3530181 --start 0 --count 1000 --out evidence/random-cuda.jsonl --one-leaf",
+  "warp": "1.20.1",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "arch": "x86_64",
+  "files": {
+    "ember_warp/__init__.py": "623ae9d60a6e202b66eb95a4bb2a6a18e763216748d6cbebaa4c930c06c96a42",
+    "ember_warp/attributes.py": "6a4f2aa781cda4f0093ac1bb0664d7b8c1606167d6fa894f0f8ecc280a8befc2",
+    "ember_warp/bsp.py": "56495f6ce324cc697634dd04e5430df59a36a01d6a8b30e2fa4c7943317ea2cc",
+    "ember_warp/engine.py": "7c614a2d7d877cf9f35e113b88f68fe05ae6284c510d96d674ea5d13a9b17474",
+    "ember_warp/exact_io.py": "2aac21128cd4679e4fc379ddec94fb96c5a6867c235284deeca1a3f575968cdc",
+    "ember_warp/frontier.py": "67151c738a169a0e266706c484b9df37203fcd57a9a67cf2004f59a06cf8638e",
+    "ember_warp/model.py": "acba907d346d2a97521f442f72eef9f3f2b5524ff23d9237ab69a80f4970e1a2",
+    "ember_warp/planes.py": "d206743163e75885e966e3fb32560d4ae1b4dd280ddac469e9af123796a4647a",
+    "ember_warp/rings.py": "c16e596ee8a3676c2dfbedb26146d9887c4b3afa72b9cbe238c0b73cce975e43",
+    "ember_warp/select.py": "39a860c214331c993dfc95c67aeff9ab4525e1c047c2794abbb8fb6962c79b43",
+    "ember_warp/trace.py": "ffd8896f64e14485451ecc65624d2f606b675d5e6325eefebd6ceb9edf37fc44",
+    "ember_warp/wide.py": "bedbcd9b817630e9c42de709ec15dec5401e185434b8c51cd82b16dbdc28072d",
+    "cases/fixtures.py": "e7b6a8aed5aa92057669cea30b2afc6ee4b4cee6f332c2c9f4eac45db50b0677",
+    "tests/oracle.py": "bdbf754e99ec964183c4994f57e1ea8decb3600ddbfb2db3f9eb5e35964d79a9",
+    "tests/random_scenes.py": "a07d69d50a90a8a8c6d7824395e1d07f43feac8070d3dc6dd5edb798db4a857d"
+  },
+  "attempted": 1000,
+  "passed": 1000,
+  "failures": 0,
+  "records_sha256": "5e2078ea8bcf305ae4d0609591a9dee177017553c5e69a7f8e4334a7106a771e"
+}

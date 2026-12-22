@@ -4,7 +4,7 @@ import warp as wp
 
 from .bsp import Level
 from .model import GeometryError, Status, launch
-from .planes import Plane, approximate, axis, det, normal, side, side_int
+from .planes import Plane, estimate, axis, det, normal, side, side_int
 from .rings import Ring, Soup, bound, get
 
 wp.set_module_options({"enable_backward": False})
@@ -63,7 +63,7 @@ def witness(pool: Soup, r: Ring, lo: wp.vec3i, hi: wp.vec3i) -> wp.vec3i:
     x = wp.vec3d()
     s = get(pool.planes, r.s)
     for j in range(r.n):
-        x += approximate(s, bound(pool, r, j), bound(pool, r, j + 1))
+        x += estimate(s, bound(pool, r, j), bound(pool, r, j + 1))
     x = x / wp.float64(r.n)
     y = wp.vec3i()
     for k in range(3):
