@@ -94,3 +94,62 @@ the hardware. The CPU timer used a monotonic wall clock. The container
 had a four-core quota. Neither replay reported CPU throttling. The
 independent audit recorded 93 throttle events totaling 1,643,103 μs
 across the whole run, including offline geometry verification.
+
+## Repeatability over full sequences
+
+Both devices completed two full warmup chains followed by seven measured
+chains. Every chain rebuilt the stock and all 270 tools. The existing
+driver also runs two untimed first cuts before starting each chain with
+the untouched cube. All 4,860 operations matched the independent audit's
+stock, tool and native output hashes. The output hash covers every packed
+field, including winding labels and source attributes. All reported
+solver source hashes and settings matched across the 18 chains even as
+the repository revision changed.
+
+![Resident latency by subtraction step](../milling-repeated/medians.png)
+
+The curves show the median of seven measurements at each step. Shading
+covers the 25th to 75th percentiles. Both curves peak at step 253, as the
+tool exits the stock. The first three rows below describe the distribution
+of 270 step medians. The final row takes the median of the seven sums of
+resident intervals. Downloads, digest checks and checkpoint operations
+remain outside each interval.
+
+| Resident latency | CPU ms | CUDA ms |
+| --- | ---: | ---: |
+| Typical step (median) | 3.082 | 8.451 |
+| 95th percentile | 5.960 | 18.475 |
+| Slowest step | 8.025 | 23.279 |
+| Full chain (median) | 928.868 | 2,597.710 |
+
+The [CPU samples](../milling-repeated/cpu/) and
+[CUDA samples](../milling-repeated/cuda/) include warmups, a configuration
+and CPU accounting for each chain. The [step statistics](../milling-repeated/steps.csv)
+and [summary](../milling-repeated/summary.json) are derived from those files.
+Only the original single-chain runs feed the main figure ledger.
+
+The CPU runs used nice level 10 with CUDA hidden. The container had a
+four-core quota. Its cgroup recorded 12 throttling events totaling
+172,209 μs across the nine CPU chains, including warmups and checks.
+No throttling was recorded during the CUDA chains. The CUDA measurements
+used two cooperative exclusive GPU windows on the same MIG slice. Both
+preflights found no processes in `nvidia-smi pmon`. The compute process
+query reported insufficient permissions. These checks cannot establish
+hardware-wide isolation.
+
+To repeat from the repository root, use a fresh output directory. On
+shared machines run each CUDA command under the local exclusive GPU lock
+and check for other GPU users within that window. The two CUDA ranges
+correspond to the two warmups plus three measured chains, then the final
+four measured chains.
+
+```bash
+CUDA_VISIBLE_DEVICES='' nice -n 10 uv run --no-sync python -m bench.repeat_milling --device cpu
+uv run --no-sync python -m bench.repeat_milling --device cuda:0 --last 5
+uv run --no-sync python -m bench.repeat_milling --device cuda:0 --first 6
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python -m bench.repeat_milling --plot
+```
+
+The default reference is the checked-in [independent audit](raw.jsonl).
+Pass `--out evidence/milling-repeated` with `--plot` to regenerate the
+chart from the published samples alone.
