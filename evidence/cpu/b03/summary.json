@@ -1,0 +1,9 @@
+{
+  "failed": 0,
+  "attempts": 10,
+  "cpu_end": {
+    "quota": "400000 100000",
+    "usage": "usage_usec 115781289262\nuser_usec 107408651076\nsystem_usec 8372638186\ncore_sched.force_idle_usec 0\nnr_periods 3360881\nnr_throttled 57017\nthrottled_usec 12409380359\nnr_bursts 0\nburst_usec 0"
+  },
+  "raw_sha256": "106f64f22762e91943610f4f4f6db269c001c4377853ef78fe2ef581eb325858"
+}

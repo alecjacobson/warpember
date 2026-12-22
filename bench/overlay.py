@@ -1,4 +1,4 @@
-"""Compare CPU and CUDA difference boundaries in three survey size strata."""
+"""Compare CPU and CUDA difference boundaries in size strata or named survey rows."""
 
 import argparse
 import dataclasses
@@ -21,7 +21,7 @@ from tests.overlay import compare_packed
 STRATA = {374: 10, 183: 50, 71: 90}
 
 
-def generate(device, npz, scratch, out):
+def generate(device, npz, scratch, out, selected=STRATA):
     """Solve each input on one device and retain exact transfer buffers for offline comparison."""
     cases, assets = catalog()
     cfg = ew.Config()
@@ -36,7 +36,7 @@ def generate(device, npz, scratch, out):
         },
     }
     with (out / f"{tag}.jsonl").open("x") as log:
-        for index, pct in STRATA.items():
+        for index, pct in selected.items():
             row = cases[index]
             meshes = [(*load_asset(assets[row[k]], npz), row["transform_" + k]) for k in "ab"]
             bound = prepare(meshes, device)
@@ -65,12 +65,31 @@ def generate(device, npz, scratch, out):
     (out / f"{tag}.manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
 
-def compare(scratch, out):
+def differences(cpu, cuda):
+    """Summarize exact changes in ordering or partition choices between native buffers."""
+    fields = sorted(k for k in cpu if not np.array_equal(cpu[k], cuda[k]))
+    info = {"different_fields": fields}
+    if fields == ["planes"] and cpu["planes"].shape == cuda["planes"].shape:
+        a, b = cpu["planes"], cuda["planes"]
+        ids = np.flatnonzero(np.any(a != b, axis=1))
+        # Axis partition planes use a positive unit normal and a one-word offset.
+        if (
+            np.all(a[ids, :3] >= 0)
+            and np.all(a[ids, :3].sum(axis=1) == 1)
+            and np.array_equal(a[ids, :3], b[ids, :3])
+            and all(np.all(table[ids, 4] == 0) and np.all(table[ids, 5] % (1 << 31) == 0) for table in (a, b))
+        ):
+            delta = (a[ids, 3] * np.where(a[ids, 5], -1, 1)) - (b[ids, 3] * np.where(b[ids, 5], -1, 1))
+            info.update(changed_axis_offsets=len(ids), max_grid_shift=int(max(abs(delta))))
+    return info
+
+
+def compare(scratch, out, selected=STRATA):
     """Verify input identity and labels before accepting the cross-device overlay."""
     cpu, cuda = (
         [json.loads(line) for line in (out / f"{name}.jsonl").read_text().splitlines()] for name in ["cpu", "cuda"]
     )
-    require(len(cpu) == len(STRATA), "Incomplete CPU samples")
+    require([r["case_id"] for r in cpu] == [f"pair-{i:04d}" for i in selected], "Incomplete CPU samples")
     with (out / "overlay.jsonl").open("x") as log:
         for a, b in zip(cpu, cuda, strict=True):
             name = a["case_id"]
@@ -84,6 +103,7 @@ def compare(scratch, out):
                 "status": "OK",
                 "packed_match": a["digest"] == b["digest"],
                 **compare_packed(av, bv),
+                **differences(av, bv),
             }
             print(json.dumps(record), file=log, flush=True)
             print(record, flush=True)
@@ -95,10 +115,14 @@ if __name__ == "__main__":
     parser.add_argument("--npz", type=Path, default=os.getenv("THINGI10K_NPZ"))
     parser.add_argument("--scratch", type=Path, default=Path("runs/overlay-buffers"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--rows", type=int, nargs="+")
     args = parser.parse_args()
+    selected = STRATA if args.rows is None else dict.fromkeys(args.rows)
+    if any(not 0 <= i < 1000 for i in selected):
+        parser.error("Row index out of range")
     args.scratch.mkdir(exist_ok=True, parents=True)
     args.out.mkdir(exist_ok=True, parents=True)
     if args.stage == "compare":
-        compare(args.scratch, args.out)
+        compare(args.scratch, args.out, selected)
     else:
-        generate(args.stage, args.npz, args.scratch, args.out)
+        generate(args.stage, args.npz, args.scratch, args.out, selected)

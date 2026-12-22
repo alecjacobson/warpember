@@ -1,0 +1,113 @@
+{
+  "cpu": {
+    "jobs": 100,
+    "outcomes": {
+      "OK": 988,
+      "INVALID_INPUT": 12
+    },
+    "witnesses": 1976,
+    "cgroup_deltas": {
+      "nr_periods": 42290,
+      "nr_throttled": 111,
+      "throttled_usec": 2804984
+    }
+  },
+  "cuda": {
+    "jobs": 50,
+    "outcomes": {
+      "OK": 988,
+      "INVALID_INPUT": 12
+    },
+    "witnesses": 1976,
+    "cgroup_deltas": {
+      "nr_periods": 4028,
+      "nr_throttled": 44,
+      "throttled_usec": 1197866
+    }
+  },
+  "repeated": {
+    "jobs": 128,
+    "outcomes": {
+      "OK": 988,
+      "INVALID_INPUT": 12
+    },
+    "witnesses": 1976,
+    "cgroup_deltas": {
+      "nr_periods": 29823,
+      "nr_throttled": 358,
+      "throttled_usec": 8345766
+    }
+  },
+  "different_packing": [
+    "pair-0001",
+    "pair-0285"
+  ],
+  "overlays": [
+    {
+      "case_id": "pair-0001",
+      "status": "OK",
+      "packed_match": false,
+      "rings": [
+        31554,
+        31554
+      ],
+      "edges": [
+        121512,
+        121512
+      ],
+      "residual_events": 0,
+      "different_fields": [
+        "planes"
+      ],
+      "changed_axis_offsets": 53,
+      "max_grid_shift": 2
+    },
+    {
+      "case_id": "pair-0285",
+      "status": "OK",
+      "packed_match": false,
+      "rings": [
+        506305,
+        505907
+      ],
+      "edges": [
+        2015019,
+        2013427
+      ],
+      "residual_events": 0,
+      "different_fields": [
+        "back",
+        "corners",
+        "edges",
+        "face",
+        "flip",
+        "front",
+        "material",
+        "offsets",
+        "operand",
+        "original_edges",
+        "planes",
+        "source",
+        "support",
+        "uv"
+      ]
+    }
+  ],
+  "cpu_over_cuda": {
+    "n": 988,
+    "ratio": 4.994361670005523,
+    "interval95": [
+      4.818647981914195,
+      5.171544951361494
+    ]
+  },
+  "repeated_over_cuda": {
+    "n": 988,
+    "ratio": 0.9952024270192139,
+    "interval95": [
+      0.9931294161726814,
+      0.9969619821593612
+    ]
+  },
+  "cuda_faster": 984
+}

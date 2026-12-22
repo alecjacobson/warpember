@@ -1,0 +1,1 @@
+{"case_id": "pair-0001", "status": "OK", "packed_match": false, "rings": [31554, 31554], "edges": [121512, 121512], "residual_events": 0, "different_fields": ["planes"], "changed_axis_offsets": 53, "max_grid_shift": 2}
