@@ -3,7 +3,7 @@
 import warp as wp
 
 from .bsp import Level
-from .model import GeometryError, Status, launch
+from .model import GeometryError, Status, check_size, launch
 from .planes import Plane, axis, det, estimate, make_plane, normal, side, side_int
 from .rings import Ring, Soup, bound, get
 from .wide import from_i64
@@ -223,6 +223,7 @@ def classify(scene, level, cells, ids, cfg, stats):
     device = scene.device
     n = len(cells.rings)
     shape = (n, scene.jumps.shape[1])
+    check_size(n * shape[1])
     f, b = [wp.zeros(shape, dtype=int, device=device) for _ in range(2)]
     enabled = wp.zeros(n, dtype=int, device=device)
     totals = wp.zeros(3, dtype=int, device=device)

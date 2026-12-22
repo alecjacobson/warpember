@@ -45,6 +45,15 @@ class Frame:
     length: float
     bits: int
 
+    def __post_init__(self):
+        if type(self.bits) is not int or not 1 <= self.bits <= 26:
+            raise GeometryError(Status.INVALID_INPUT, "bits must be an integer between 1 and 26")
+        o = np.asarray(self.origin, dtype=np.float64)
+        if o.shape != (3,) or not np.isfinite(o).all() or not 0 < float(self.length) < float("inf"):
+            raise GeometryError(Status.INVALID_INPUT, "expected finite origin and positive finite extent")
+        object.__setattr__(self, "origin", tuple(o))
+        object.__setattr__(self, "length", float(self.length))
+
 
 def make_frame(bounds, bits=26):
     """Define a shared frame from two extreme corners."""
@@ -204,27 +213,6 @@ def _balance(c: wp.array2d[wp.vec3i], heads: wp.array[int], links: wp.array[int]
         wp.atomic_max(bad, 0, i + 1)
 
 
-@wp.kernel
-def _junctions(c: wp.array2d[wp.vec3i], bad: wp.array[int]):
-    # The derivative of the oriented interval sum on each supporting
-    # line consists of +1 at tails and -1 at heads, even at T-junctions.
-    i = wp.tid()
-    a = c[i // 3, i % 3]
-    b = c[i // 3, (i + 1) % 3]
-    for k in range(2):
-        p = a if k == 0 else b
-        total = int(0)
-        for j in range(c.shape[0] * 3):
-            x = c[j // 3, j % 3]
-            y = c[j // 3, (j + 1) % 3]
-            if x == p or y == p:
-                z = y if x == p else x
-                if not valid(triangle(a, b, z)):
-                    total += 1 if x == p else -1
-        if total != 0:
-            wp.atomic_max(bad, 0, i + 1)
-
-
 class Mesh:
     """Hold a validated device soup. Treat the buffers as immutable."""
 
@@ -261,6 +249,8 @@ class Mesh:
 def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, uv=None, material=None):
     """Snap and validate a closed triangle soup, or use exact integer coordinates."""
     v, f = np.asarray(V), np.asarray(F)
+    if frame is not None and not isinstance(frame, Frame):
+        raise GeometryError(Status.INVALID_INPUT, "expected a shared Frame")
     if frame is None and (v.dtype.kind not in "iu" or transform is not None):
         raise GeometryError(Status.INVALID_INPUT, "floating or transformed input requires a shared frame")
     if f.ndim != 2 or f.shape[1] != 3 or f.dtype.kind not in "iu":
@@ -303,17 +293,21 @@ def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, u
     launch(_link, n * 3, [d.corners, heads, links], device)
     launch(_balance, n * 3, [d.corners, heads, links, bad], device)
     if bad.numpy()[0]:
-        bad.zero_()
-        launch(_junctions, n * 3, [d.corners, bad], device)
-        if bad.numpy()[0]:
-            raise GeometryError(Status.UNVERIFIED_PWN, f"open oriented chain at edge {bad.numpy()[0] - 1}")
+        # Nonconforming triangulations may balance only after splitting
+        # T-junctions. Reuse the exact per-line endpoint check here.
+        from .exact_io import verify
+
+        verify(Mesh(out, d, frame))
     if uv is not None:
-        if np.shape(uv) != (n, 3, 2):
-            raise ValueError("expected three UV pairs per face")
+        if np.shape(uv) != (n, 3, 2) or np.asarray(uv).dtype.kind not in "fiu" or not np.isfinite(uv).all():
+            raise GeometryError(Status.INVALID_INPUT, "expected three finite UV pairs per face")
         d.uv = wp.array(np.ascontiguousarray(uv, dtype=np.float64), dtype=wp.vec2d, device=device)
     if material is not None:
-        if np.shape(material) != (n,):
-            raise ValueError("expected one material per face")
+        m = np.asarray(material)
+        if m.shape != (n,) or m.dtype.kind not in "iu":
+            raise GeometryError(Status.INVALID_INPUT, "expected one integer material per face")
+        if n and (int(m.min()) < -(1 << 31) or int(m.max()) >= 1 << 31):
+            raise GeometryError(Status.RANGE, "material must fit int32")
         d.material = wp.array(np.ascontiguousarray(material, dtype=np.int32), dtype=int, device=device)
     return Mesh(out, d, frame)
 

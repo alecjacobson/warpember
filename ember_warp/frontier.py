@@ -15,13 +15,14 @@ wp.set_module_options({"enable_backward": False})
 def _bounds(d: Data, box: wp.array[int]):
     i = wp.tid()
     for k in range(3):
-        for j in range(3):
-            v = d.corners[i, j][k]
-            wp.atomic_min(box, k, v - 1)
-            wp.atomic_max(box, k + 3, v + 1)
         if d.original_edges[i][0] == 0:
             wp.atomic_min(box, k, -67108864)
             wp.atomic_max(box, k + 3, 67108864)
+        else:
+            for j in range(3):
+                v = d.corners[i, j][k]
+                wp.atomic_min(box, k, v - 1)
+                wp.atomic_max(box, k + 3, v + 1)
 
 
 @wp.kernel
@@ -98,7 +99,7 @@ def candidate(level: Level, n: Node, d: Data, policy: int, centers: wp.array[wp.
         bottom = n.hi[2] + 1
         for j in range(n.start, n.start + n.n):
             face = level.pool.rings[j].origin
-            if d.operand[face] == 1:
+            if d.operand[face] == 1 and d.original_edges[face][0] != 0:
                 for e in range(3):
                     bottom = wp.min(bottom, d.corners[face, e][2])
         if n.lo[2] < bottom - 1 and bottom - 1 < n.hi[2]:

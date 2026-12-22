@@ -200,15 +200,15 @@ def solve(level, cfg, stats):
     device = level.ids.device
     first = int(0)
     capacity = 2 if cfg.force_replay else cfg.scratch
+    stride = min(64, max(8, cfg.threshold)) if device.is_cuda else 0
     while first < len(level.ids):
-        batch = min(len(level.ids) - first, cfg.arena_words // (2 * capacity))
+        batch = min(len(level.ids) - first, cfg.arena_words // (2 * capacity), (2**31 - 2) // max(1, stride))
         if not batch:
             raise GeometryError(Status.CAPACITY, f"owner {first} needs more than {cfg.arena_words} scratch words")
         cells = soup(0, 2 * batch * capacity, level.pool.planes, device)
         starts = wp.empty(batch, dtype=int, device=device)
         nr, ne = counts(batch, device), counts(batch, device)
         bad = wp.zeros(1, dtype=int, device=device)
-        stride = min(64, max(8, cfg.threshold)) if device.is_cuda else 0
         kinds = wp.empty((batch, stride), dtype=int, device=device)
         launch(_pairs, batch * stride, [level, first, kinds], device, cfg.block_dim)
         launch(_build, batch, [level, first, capacity, kinds, cells, starts, nr, ne, bad], device, cfg.block_dim)
