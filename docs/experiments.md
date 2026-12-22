@@ -47,7 +47,7 @@ The figure builder uses the per-case median, then the geometric mean across succ
 
 ## Policy checks
 
-The ablation, profiling and CUDA block experiments use rows 34, 346 and 350. The threshold sweep uses rows 346 and 350. These small cases were selected for tractability. They are not a random sample of the 1,000 pairs. Run `--variant ablations`, `profile`, `blocks` or `threshold` through the same pair command. Compare only one changed option at a time. Variance uses a sampled mean, while median bisects the rounded centroid order. The threshold test is inclusive. The default symbolic classifier's slow-path control forces the global corner scan. The finite-path solver is a separate control.
+The ablation and CUDA block experiments use rows 34, 346 and 350. Stage profiling adds 20 size strata. The threshold sweep uses rows 346 and 350. These small cases were selected for tractability. They are not a random sample of the 1,000 pairs. Run `--variant ablations`, `finite`, `profile`, `blocks` or `threshold` through the same pair command. Compare only one changed option at a time. Variance uses a sampled mean, while median bisects the rounded centroid order. The threshold test is inclusive. The default symbolic classifier's slow-path control forces the global corner scan. The finite control compares the bounded local solver with both proposal types against the same solver using only shifted-plane proposals. For quantitative results see [the policy experiments](../evidence/policy/README.md).
 
 A raw imported mesh lacks a unit-boundary certificate. Toggling the shortcut alone on that mesh is a negative control. The [policy checker](../bench/check_policies.py) separately certifies both operands before timing the same scene with direct emission on and off. This check also regenerates each distinct measured surface by digest and compares ordered labels and exact oriented multiplicity against the baseline. Preprocessing is recorded separately from its synchronized resident wall times.
 
@@ -56,6 +56,15 @@ To repeat the overlay and certificate check, start with the archived policy logs
 ```bash
 uv run python -m bench.check_policies replay --index 346 --scratch runs/control
 uv run python -m bench.check_policies compare --index 346 --scratch runs/control --policy runs/verified
+```
+
+## Verify the archived campaign
+
+Run these commands from the checkout containing the published logs. The first check rejects a missing or duplicated index, a changed raw hash or a mixed configuration. The second reads both surveys and the main repeated series, cross-checks preflight results and writes the per-case comparison. It keeps failed rows in the CSV with empty timing fields.
+
+```bash
+uv run python -m bench.groups --verify evidence/latency/b* evidence/policy/ablations-* --reps 7
+uv run python -m bench.consistency --out runs/paired
 ```
 
 ## Machine and resource scope

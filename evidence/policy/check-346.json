@@ -1,0 +1,1294 @@
+{
+  "machine": {
+    "start": "2026-12-22T22:05:16.183810+00:00",
+    "revision": "0d7158b32916efc7f05b0441b9154d195dda5548",
+    "dirty": true,
+    "os": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "warp": "1.20.1",
+    "numpy": "2.5.5",
+    "device": "cuda:0",
+    "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+    "cpu": {
+      "quota": "400000 100000",
+      "usage": "usage_usec 114703023920\nuser_usec 106387924114\nsystem_usec 8315099806\ncore_sched.force_idle_usec 0\nnr_periods 3354713\nnr_throttled 56817\nthrottled_usec 12405456350\nnr_bursts 0\nburst_usec 0"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "timer": "cuda events",
+    "driver": [
+      13,
+      2
+    ],
+    "toolkit": [
+      13,
+      4
+    ],
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.91.07, 2340 MHz, 12481 MHz"
+  },
+  "source_row": 346,
+  "variants": {
+    "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "paper_only": false,
+        "path_attempts": 32,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 64,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "block64",
+        "block128",
+        "block256",
+        "T25",
+        "all",
+        "no_shortcuts",
+        "no_fast_trace",
+        "no_prune",
+        "profile"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          9462
+        ],
+        "edges": [
+          36459,
+          36459
+        ],
+        "residual_events": 0
+      }
+    },
+    "a63f6a0d6db5e30f5ef1d48318af469f5015cd6a8c804cdb1371fe935a27eff6": {
+      "config": {
+        "threshold": 10,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T10"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          25079
+        ],
+        "edges": [
+          36459,
+          98927
+        ],
+        "residual_events": 0
+      }
+    },
+    "936f89cf8356c6a1ac1a5e9421149d1b52c88ffc7a134ee503e823a220942cc4": {
+      "config": {
+        "threshold": 12,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T12"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          20073
+        ],
+        "edges": [
+          36459,
+          78903
+        ],
+        "residual_events": 0
+      }
+    },
+    "7ef324c90e4c99f89b124e163655897f660ffa2f762175be53a0e7bb419c893b": {
+      "config": {
+        "threshold": 14,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T14"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          16523
+        ],
+        "edges": [
+          36459,
+          64703
+        ],
+        "residual_events": 0
+      }
+    },
+    "ecbbc9021f5d0e6bb376fa3a00ba0b039f5f28a384a5f5e6c06e7cb51cfc1357": {
+      "config": {
+        "threshold": 16,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T16"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          14369
+        ],
+        "edges": [
+          36459,
+          56087
+        ],
+        "residual_events": 0
+      }
+    },
+    "37b1210081e079447fce1b6b63b5127b4f92b256e56bc9c9470f3f92e35a1ff3": {
+      "config": {
+        "threshold": 18,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T18"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          12090
+        ],
+        "edges": [
+          36459,
+          46971
+        ],
+        "residual_events": 0
+      }
+    },
+    "82740a023d7fb9a7e35fd21ab3b582e8bf909c8ce33f24e997656e1f51728ce7": {
+      "config": {
+        "threshold": 20,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T20"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          10921
+        ],
+        "edges": [
+          36459,
+          42295
+        ],
+        "residual_events": 0
+      }
+    },
+    "7bbdd255a3dfc89afaddfdb4b0478a7fad9e4d934d8107ea17f0850f5d69100a": {
+      "config": {
+        "threshold": 21,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T21"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          10543
+        ],
+        "edges": [
+          36459,
+          40783
+        ],
+        "residual_events": 0
+      }
+    },
+    "0fa0e3804286ab215f2ae861bd9eceae2b3c4e406c18277b8f66cd93aedf12cb": {
+      "config": {
+        "threshold": 22,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T22"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          10271
+        ],
+        "edges": [
+          36459,
+          39695
+        ],
+        "residual_events": 0
+      }
+    },
+    "586d66978afc02ef6e130d1857ddeaad984d075a95133b3cd6067f440f55f046": {
+      "config": {
+        "threshold": 23,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T23"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          9977
+        ],
+        "edges": [
+          36459,
+          38519
+        ],
+        "residual_events": 0
+      }
+    },
+    "e8597b36ad44d85aa42c00a0e339d766fb9aea66bebb84e94523a7c6600d4711": {
+      "config": {
+        "threshold": 24,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T24"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          9760
+        ],
+        "edges": [
+          36459,
+          37651
+        ],
+        "residual_events": 0
+      }
+    },
+    "9bbd63fc9d71912357779f7955559083617227d9f1de145aba8338395520828e": {
+      "config": {
+        "threshold": 26,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T26"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          9252
+        ],
+        "edges": [
+          36459,
+          35619
+        ],
+        "residual_events": 0
+      }
+    },
+    "afc33bc8e9eaf9a0da1226c983e52978be0821c1f1631190be4be53a749803fe": {
+      "config": {
+        "threshold": 27,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T27"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          8933
+        ],
+        "edges": [
+          36459,
+          34343
+        ],
+        "residual_events": 0
+      }
+    },
+    "dc5177368287d46048b962f3cb2e0cf5b0a2020d810d40135ef5ca2ad60dbe47": {
+      "config": {
+        "threshold": 28,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T28"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          8691
+        ],
+        "edges": [
+          36459,
+          33375
+        ],
+        "residual_events": 0
+      }
+    },
+    "3059c3c7a5b8aed66aa95fa89e6dbf4d72a8c77d8076d97f25338aecb7af0977": {
+      "config": {
+        "threshold": 29,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T29"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          8440
+        ],
+        "edges": [
+          36459,
+          32371
+        ],
+        "residual_events": 0
+      }
+    },
+    "05f936d7cccb95a6fac2978ca4825dbaba1fed2f8c8ec1295978d0d980d4705a": {
+      "config": {
+        "threshold": 30,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T30"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          8219
+        ],
+        "edges": [
+          36459,
+          31487
+        ],
+        "residual_events": 0
+      }
+    },
+    "76025c174b3191556b47f98df915264089787d2681d68cf33f9681cbef9a2b42": {
+      "config": {
+        "threshold": 32,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T32"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          7595
+        ],
+        "edges": [
+          36459,
+          28991
+        ],
+        "residual_events": 0
+      }
+    },
+    "6ae3c3b6ac045f6306c63ab56dfeb335897cd0d9a3fdd977b64b59d2758231fe": {
+      "config": {
+        "threshold": 34,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T34"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          7276
+        ],
+        "edges": [
+          36459,
+          27715
+        ],
+        "residual_events": 0
+      }
+    },
+    "b593bd93a761986d8f5a4b7ed07573ae4cf3af94817384dac1c18bf4a9009405": {
+      "config": {
+        "threshold": 36,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T36"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6976
+        ],
+        "edges": [
+          36459,
+          26515
+        ],
+        "residual_events": 0
+      }
+    },
+    "e6fb359c8678d81a0985df2e95457efe9f588d0d619f6d96d07724139cb3d198": {
+      "config": {
+        "threshold": 38,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T38"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6741
+        ],
+        "edges": [
+          36459,
+          25575
+        ],
+        "residual_events": 0
+      }
+    },
+    "fbe22562c18d79858bf4bee66480d206bfd2a10f1cbfe0f112404398dc940bb5": {
+      "config": {
+        "threshold": 40,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T40"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6487
+        ],
+        "edges": [
+          36459,
+          24559
+        ],
+        "residual_events": 0
+      }
+    },
+    "1e3cc07e4f0595d5769420dc9200d774241cf7c16f1bedae480d5d1b4be818bb": {
+      "config": {
+        "threshold": 42,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T42"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6351
+        ],
+        "edges": [
+          36459,
+          24015
+        ],
+        "residual_events": 0
+      }
+    },
+    "daa16ace2a955874133ca64c079063067b39b1b66e5dbcfd72311719d7a605e3": {
+      "config": {
+        "threshold": 44,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T44"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6155
+        ],
+        "edges": [
+          36459,
+          23231
+        ],
+        "residual_events": 0
+      }
+    },
+    "33bdf6920c789ca8c379bad681eb17423fafbdaaa6e33c2b91c0a7518185df63": {
+      "config": {
+        "threshold": 46,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T46"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          6013
+        ],
+        "edges": [
+          36459,
+          22663
+        ],
+        "residual_events": 0
+      }
+    },
+    "7dc84c25cc5d3046c3cc95de8efff4fe620681e3344d285b691c94f6584db874": {
+      "config": {
+        "threshold": 48,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T48"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          5970
+        ],
+        "edges": [
+          36459,
+          22491
+        ],
+        "residual_events": 0
+      }
+    },
+    "5c0ac98df1d0d17341d9dbf9fd2726dc82a2f6c4c3efb39f0d12191d5dddee41": {
+      "config": {
+        "threshold": 50,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "T50"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          5852
+        ],
+        "edges": [
+          36459,
+          22019
+        ],
+        "residual_events": 0
+      }
+    },
+    "cbdce17f2f7d036ac1534a88d626613d0e84bd2fd32fc6204860230ccc50d4dc": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "variance",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "variance"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          9511
+        ],
+        "edges": [
+          36459,
+          36655
+        ],
+        "residual_events": 0
+      }
+    },
+    "f5ebc8b4cd2f5ab5d9ab5ea4933b88fe20e02b4e3abe28cac5b36f22d7e3b3ab": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "median",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "median"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          11405
+        ],
+        "edges": [
+          36459,
+          44231
+        ],
+        "residual_events": 0
+      }
+    },
+    "0a502723cabcc54a57ec7627fa8f662182c9d10e556687cb07d8c1525bb1563e": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "midpoint",
+        "fast_trace": true,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "midpoint"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          8363
+        ],
+        "edges": [
+          36459,
+          32063
+        ],
+        "residual_events": 0
+      }
+    },
+    "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a": {
+      "config": {
+        "threshold": 25,
+        "max_replication": 12,
+        "max_depth": 32,
+        "split": "class",
+        "fast_trace": true,
+        "paper_only": false,
+        "path_attempts": 32,
+        "prune": true,
+        "shortcuts": true,
+        "block_dim": 128,
+        "profile": false,
+        "force_replay": false,
+        "scratch": 64,
+        "arena_words": 33554432
+      },
+      "variants": [
+        "certified_direct"
+      ],
+      "overlay": {
+        "rings": [
+          9462,
+          3763
+        ],
+        "edges": [
+          36459,
+          13663
+        ],
+        "residual_events": 0
+      }
+    }
+  },
+  "certification_ms": 63.175331,
+  "eligible": [
+    true,
+    true
+  ],
+  "timings": [
+    {
+      "direct": false,
+      "rep": -2,
+      "resident_wall_ms": 79.058298,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": -1,
+      "resident_wall_ms": 78.832749,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 0,
+      "resident_wall_ms": 79.284117,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 1,
+      "resident_wall_ms": 79.133098,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 2,
+      "resident_wall_ms": 79.116998,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 3,
+      "resident_wall_ms": 79.146178,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 4,
+      "resident_wall_ms": 79.165958,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 5,
+      "resident_wall_ms": 79.053208,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": false,
+      "rep": 6,
+      "resident_wall_ms": 79.214198,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "direct_faces": 0,
+      "pairs": 97825
+    },
+    {
+      "direct": true,
+      "rep": -2,
+      "resident_wall_ms": 66.938048,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": -1,
+      "resident_wall_ms": 66.963068,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 0,
+      "resident_wall_ms": 66.866658,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 1,
+      "resident_wall_ms": 66.676328,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 2,
+      "resident_wall_ms": 66.748868,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 3,
+      "resident_wall_ms": 66.599268,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 4,
+      "resident_wall_ms": 66.766598,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 5,
+      "resident_wall_ms": 67.466708,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    },
+    {
+      "direct": true,
+      "rep": 6,
+      "resident_wall_ms": 66.934557,
+      "digest": "cfda49a75431457a8379ae7e78492a0f95568262f308e3fdc1239045bfc7242a",
+      "direct_faces": 1795,
+      "pairs": 28913
+    }
+  ],
+  "cpu_end": {
+    "quota": "400000 100000",
+    "usage": "usage_usec 114717380785\nuser_usec 106401907648\nsystem_usec 8315473137\ncore_sched.force_idle_usec 0\nnr_periods 3354758\nnr_throttled 56819\nthrottled_usec 12405459222\nnr_bursts 0\nburst_usec 0"
+  },
+  "replay_source_sha256": "7e3d9d7897c87fdc8f44ca22419b2f5df58af230a119e81f01804ad2288b7ccb"
+}
