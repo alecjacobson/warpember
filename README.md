@@ -4,7 +4,7 @@ Exact Boolean operations on oriented triangle soups, implemented in NVIDIA Warp 
 
 **Exactness starts at the integer grid.** A cut vertex is the intersection of three integer planes. Native output is a collection of convex rings with signed plane references, source IDs and winding counts on both sides. T-junctions are allowed. You can subtract another tool from the result without rounding any intersections.
 
-[Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
+[Figures 1–26](figures/results/README.md) · [CPU and CUDA](evidence/comparison/README.md) · [Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
 
 [![Plate and architectural model before and after subtraction](bench/evidence/gallery-cuda1-1/fig01-1.png)](bench/README.md#figure-1-and-figure-15)
 
@@ -59,8 +59,29 @@ difference = ew.select(patches, ew.DIFFERENCE)
 
 The [implementation notes](docs/algorithm.md) cover signs, exact bounds, layout, shortcuts, failure handling and differences from the paper. [The benchmark guide](docs/experiments.md) describes the datasets, measurement scopes and reconstruction limits.
 
-## Verification at a glance
+## Results
 
-Both CPU and CUDA passed an exact overlay for each of 1,000 seeded integer scenes, including mirrored layers, coincident surfaces and sub-grid slivers. The [reconstructed milling sequence](evidence/milling/README.md) checks all 270 exact subtractions against cumulative swept-volume geometry. Historical CPU timings and plotted coordinates are stored separately in [the paper targets](ember-paper-targets.json).
+We ran all 1,000 ordered pairs from the authors’ supplement. On **988 pairs**, both Warp backends produced a verified closed boundary. Of those results, 986 matched byte for byte. The other two had different subdivisions and passed full exact comparisons of oriented coverage and winding labels. **Twelve pairs failed strict input checks** when triangles collapsed during quantization. A separate opt-in experiment removed those faces and passed on both devices. The original failures remain in the [case table](evidence/comparison/paired.csv).
 
-The reproductions use the authors' ordered pair list. The subtraction convention is inferred from the secondary runner. Original tool geometry, some model placements, comparator builds and the reference machine are unavailable. Treat the experimental results as measurements of this port. No equality of timings or original tessellations is implied.
+| Study | What the measurements establish |
+| --- | --- |
+| [Exact verification](evidence/verification.md) | 1,000 seeded scenes on each backend passed the independent rational oracle. Fixtures include nested and reversed shells, coincident faces, signed winding jumps and sub-grid slivers. |
+| [Pair latency](evidence/latency/README.md) | The seven-repetition CUDA series had a 225.14 ms median and a 763.88 ms 95th percentile across successful cases. Every output digest matched the separate survey. |
+| [Matched devices](evidence/comparison/README.md) | Across paired single samples the geometric mean CPU time was 4.99× the CUDA time. Four cases were faster on CPU. |
+| [Milling](evidence/milling/README.md) | The reconstructed cutter sequence passed an independent cumulative comparison at every step. Eighteen full 270-step trajectories matched those buffers. |
+| [Controls](evidence/policy/README.md) | The local BSP took longer than classification on 21 of 23 profiled cases. All 65 distinct policy outputs passed exact overlays. |
+| [Worker scaling](evidence/subtrees/README.md) | All 432 trials with queued sibling subtrees matched the serial Warp outputs. The best geometric mean was 5.11× at 16 processes relative to one process. |
+| [Gallery](bench/README.md#gallery-recipes) | All ten Figure 19 reconstructions ran on CUDA. The UV example logs the original chair’s open boundary and separately tests its closed components. |
+
+These experiments used a four-core CPU quota and an RTX PRO 6000 Blackwell MIG slice. GPU timing jobs held a cooperative exclusive lock. GPU process visibility was limited, so hardware-wide isolation could not be established. The linked reports include CPU throttling and scheduling details.
+
+### Reproduction limits
+
+The subtraction convention is inferred from the secondary runner. The drill, some scene placements and cameras are reconstructions. [Historical CPU timings and digitized coordinates](ember-paper-targets.json) remain separate from this port’s measurements. A literal reference rerun requires [original inputs, executables and hardware](https://github.com/alecjacobson/warpember/issues/25). [Hardware profiling](https://github.com/alecjacobson/warpember/issues/26) needs access to performance counters. No direct speedup over the paper is claimed.
+
+Rebuild the [figure ledger](figures/results/README.md) and the paired comparison without downloading any mesh assets.
+
+```bash
+uv run python -m ember_warp reproduce --figures 1-26 --include-threshold --out runs/figures
+uv run python -m bench.consistency --out runs/paired
+```
