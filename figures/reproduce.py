@@ -427,14 +427,16 @@ def plot(index, refs, records, results, output):
                     ax.plot(*zip(*sorted(points)), "o-", ms=3, label=f"Warp {device} {kind}")
         else:
             timings = defaultdict(lambda: defaultdict(list))
+            scheduler = "subtrees" if any(row.get("suite") == "subtrees" for row in records) else "scaling"
+            label = "Queued subtrees" if scheduler == "subtrees" else "Parallel leaves"
             for row in records:
-                if row.get("suite") == "scaling" and successfully_measured(row):
+                if row.get("suite") == scheduler and successfully_measured(row):
                     timings[row["case_id"]][row["workers"]].append(row["ms"])
             for name, series_by_worker in timings.items():
                 if 1 in series_by_worker:
                     base = np.median(series_by_worker[1])
                     points = sorted((k, base / np.median(v)) for k, v in series_by_worker.items())
-                    ax.plot(*zip(*points), "o-", ms=3, label=f"Warp processes ({name})")
+                    ax.plot(*zip(*points), "o-", ms=3, label=f"{label} ({name})")
         ax.set_xlabel("Leaf face count ≤ T" if threshold else "Workers (published threads or Warp processes)")
         ax.set_ylabel("Slowdown from T = 25 (%)" if threshold else "Speedup (×)")
         ax.legend()
@@ -521,6 +523,19 @@ def reproduce(figures="1-26", include_threshold=False, inputs=(), out="runs/figu
                 base = Path(directory) / "milling-repeated"
                 if (base / "medians.png").is_file():
                     renders.append(os.path.relpath(base / "medians.png", out))
+        if any(Path(folder).resolve() == ROOT / "evidence" for folder in inputs):
+            guide = {
+                13: "comparison",
+                14: "milling",
+                16: "policy",
+                17: "policy",
+                18: "subtrees",
+                "threshold": "policy",
+            }.get(index)
+            if guide:
+                document = ROOT / "evidence" / guide / "README.md"
+                if document.exists():
+                    renders.append(os.path.relpath(document, out))
         files = ([artifact] if artifact else []) + (["17-crop.png"] if index == 17 else []) + renders
         if index == 18:
             files.extend(block_plot(results, out))
@@ -547,13 +562,19 @@ def reproduce(figures="1-26", include_threshold=False, inputs=(), out="runs/figu
                 label += " GPU"
             if path.parent.name.endswith("-fused"):
                 label += " fused"
-            if path.stem == "timeline":
+            if path.name == "README.md":
+                label = path.parent.name + " report"
+            if path.stem in ("timeline", "speedup"):
                 label += f" ({path.parent.name})"
             links.append(f"[{label}]({file})")
         links = ", ".join(links)
+        failure_count = str(sum(failures.values()))
+        if index == 13 and failures:
+            unique = {r["case_id"] for r in assigned_records if r["status"] != "OK"}
+            failure_count += f" ({len(unique)} cases)"
         md.append(
             f"| {index} | {name} | {', '.join(fidelity) or 'pending'} | {', '.join(checks) or 'pending'} | "
-            f"{len(measured)} | {sum(failures.values())} | {links or '—'} |"
+            f"{len(measured)} | {failure_count} | {links or '—'} |"
         )
     timing = summarize(results)
     if 13 in selected and any(key.endswith("/all") for key in timing):

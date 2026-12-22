@@ -126,7 +126,7 @@ The [CPU samples](../milling-repeated/cpu/) and
 [CUDA samples](../milling-repeated/cuda/) include warmups, a configuration
 and CPU accounting for each chain. The [step statistics](../milling-repeated/steps.csv)
 and [summary](../milling-repeated/summary.json) are derived from those files.
-Only the original single-chain runs feed the main figure ledger.
+The main figure ledger plots the median for each step across the seven measured chains on each device.
 
 The CPU runs used nice level 10 with CUDA hidden. The container had a
 four-core quota. Its cgroup recorded 12 throttling events totaling
