@@ -53,7 +53,13 @@ The [exact comparator](../tests/overlay.py) groups polygons by oriented support 
 
 In a separate [CPU quarantine diagnostic](diagnostic/diagnostic.jsonl), all 12 strict import failures reproduced. Explicit quarantine removed 298 zero-area triangles across those pairs, recording the original face indices. The residual inputs and all 344,667 output polygons passed structural and closure checks. Independent winding checks covered 24 sampled patches using the retained operand sizes. The [CUDA diagnostic](diagnostic-cuda/diagnostic.jsonl) agreed with the CPU run on every retained triangle hash, native output digest and sampled patch ID. These results apply to the changed inputs. The original survey still counts every strict rejection, and the diagnostic contributes no timings.
 
-## CPU process analogue of Figure 18
+The [completed 1,000-row study](comparison/README.md) matched the original import ledger on both devices. The two differing native digests both passed exact labelled overlays. [All repeated latency samples](latency/README.md) matched the survey.
+
+## CPU process experiments for Figure 18
+
+The [queued subtree scheduler](subtrees/README.md) retains the left child and shares the right. All 432 one-Boolean trials matched the serial packed outputs, including at sixteen workers. The geometric mean speedups against its own one-worker run were 3.06× at four, 4.41× at eight, and 5.11× at sixteen. The four-core cgroup throttled 38 of 250 accounting periods. Short trials can use more than four logical CPUs before a quota window expires. The measurements include dispatch and merging. They do not imply sustained execution on sixteen dedicated cores.
+
+### Parallel leaf control
 
 [Speedup](scaling/speedup.png) · [Worker timeline](scaling/timeline.png) · [Raw trials](scaling/raw.jsonl) · [Event stream](scaling/events.jsonl) · [Manifest](scaling/manifest.json)
 
