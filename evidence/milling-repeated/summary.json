@@ -1,0 +1,46 @@
+{
+  "reference_sha256": "644d9d6ceed878f15cb59288e466d8251ca85ee9527f22edc8fc7c7d3579c699",
+  "steps": 270,
+  "warmups": 2,
+  "repetitions": 7,
+  "cpu": {
+    "chain_totals_ms": [
+      950.579585,
+      917.7386139999999,
+      943.8949739999999,
+      928.8680360000001,
+      920.842138,
+      946.681153,
+      919.742706
+    ],
+    "median_chain_total_ms": 928.8680360000001,
+    "median_step_ms": 3.082073,
+    "p95_step_ms": 5.959676999999996,
+    "peak_step": 253,
+    "peak_ms": 8.024702999999999,
+    "throttle_events_and_usec_including_warmups": [
+      12,
+      172209
+    ]
+  },
+  "cuda": {
+    "chain_totals_ms": [
+      2626.059641122818,
+      2596.8927726745605,
+      2593.3058857917786,
+      2597.7098002433777,
+      2597.851974964142,
+      2630.2541465759277,
+      2597.432004213333
+    ],
+    "median_chain_total_ms": 2597.7098002433777,
+    "median_step_ms": 8.451007843017578,
+    "p95_step_ms": 18.474863243103023,
+    "peak_step": 253,
+    "peak_ms": 23.278688430786133,
+    "throttle_events_and_usec_including_warmups": [
+      0,
+      0
+    ]
+  }
+}

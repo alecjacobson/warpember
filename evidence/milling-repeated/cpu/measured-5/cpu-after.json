@@ -1,0 +1,4 @@
+{
+  "quota": "400000 100000",
+  "usage": "usage_usec 116015516435\nuser_usec 107634305370\nsystem_usec 8381211065\ncore_sched.force_idle_usec 0\nnr_periods 3361895\nnr_throttled 57040\nthrottled_usec 12409959540\nnr_bursts 0\nburst_usec 0"
+}
