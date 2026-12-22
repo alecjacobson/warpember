@@ -91,3 +91,29 @@ def test_invalid_input(device):
         ew.bind([ew.import_triangles(v, f, device=device)], [[1 << 30]])
     with pytest.raises(ew.GeometryError, match="INVALID_INPUT"):
         ew.import_triangles(v * np.nan, f, frame=ew.make_frame([[0] * 3, [1] * 3]), device=device)
+
+
+def test_invalid_configuration():
+    """Reject unchecked frame and scheduler descriptors before device narrowing."""
+    for origin, length, bits in (
+        ((0, 0, 0), -1, 26),
+        ((0, 0, 0), 1, 27),
+        ((0, 0, np.nan), 1, 24),
+        ((0, 0, 0), 1, True),
+    ):
+        with pytest.raises(ew.GeometryError, match="INVALID_INPUT"):
+            ew.Frame(origin, length, bits)
+    with pytest.raises(ValueError):
+        ew.Config(threshold=1 << 31)
+    with pytest.raises(TypeError):
+        ew.Config(scratch=4.0)
+
+
+def test_attribute_import(device):
+    """Reject nonfinite UV coordinates and material truncation at import."""
+    v, f = integration()[0]
+    with pytest.raises(ValueError):
+        ew.import_triangles(v, f, device=device, uv=np.full((12, 3, 2), np.nan))
+    for material in (np.full(12, 0.5), np.full(12, 1 << 40)):
+        with pytest.raises(ValueError):
+            ew.import_triangles(v, f, device=device, material=material)

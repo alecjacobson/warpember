@@ -45,12 +45,18 @@ class Config:
     arena_words: int = 1 << 25
 
     def __post_init__(self):
+        for key in ("threshold", "max_replication", "max_depth", "block_dim", "scratch", "arena_words"):
+            if type(getattr(self, key)) is not int:
+                raise TypeError(f"{key} must be an integer")
+        for key in ("fast_trace", "prune", "shortcuts", "profile", "force_replay"):
+            if type(getattr(self, key)) is not bool:
+                raise TypeError(f"{key} must be a boolean")
         if self.split not in ("midpoint", "class", "variance", "median", "feed"):
             raise ValueError("unknown split policy")
         if (
             self.max_replication < 1
             or not 0 <= self.max_depth <= 96
-            or self.threshold < 1
+            or not 1 <= self.threshold < 2**31
             or self.scratch < 1
             or not 1 <= self.arena_words < 2**31
         ):

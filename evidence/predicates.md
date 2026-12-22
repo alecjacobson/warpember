@@ -46,3 +46,7 @@ from the repository root, substituting `cuda:0` and a different output
 path for the GPU run. The [driver](../bench/predicates.py) records source
 digests because the measurements were made during development. The plane
 implementations correspond to commits `415710f` and `b5fd53d`, respectively.
+
+Raw samples and source hashes are recorded separately for
+[CPU before](predicates-before-cpu.jsonl), [CPU after](predicates-after-cpu.jsonl),
+[CUDA before](predicates-before-cuda.jsonl) and [CUDA after](predicates-after-cuda.jsonl).
