@@ -1,0 +1,5 @@
+# Keep composite renders with mixed source terms available locally.
+gallery-15-21/fig15-1.png
+gallery-cuda15/fig15-1.png
+gallery-cuda19-6/fig19-6.png
+gallery-tessellation*/fig26-2.png
