@@ -35,6 +35,8 @@ VARIANTS = {
 
 def variants(name):
     """Change only one solver parameter per run."""
+    if name == "finite":
+        return {"finite": {"paper_only": True}, "shifted": {"paper_only": True, "fast_trace": False}}
     if name == "threshold":
         return {f"T{t}": {"threshold": t} for t in sorted(set(range(10, 51, 2)) | set(range(20, 31)))}
     if name == "blocks":
