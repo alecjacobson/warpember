@@ -126,6 +126,11 @@ def publish(scene, planes, groups, op, stats):
         plans.append((cells, f, b, flags, ro, eo, n, m))
         n += dn
         m += dm
+    return _emit_plans(scene, planes, plans, n, m, op, stats)
+
+
+def _emit_plans(scene, planes, plans, n, m, op, stats):
+    device = scene.device
     width = scene.jumps.shape[1] if hasattr(scene, "jumps") else scene.front.shape[1]
     check_size(n, m, width * n)
     out = soup(n, m, planes, device)
@@ -161,6 +166,48 @@ def select(arrangement, indicator=UNION):
     )
 
 
+@wp.kernel(module="unique", enable_backward=False)
+def _choose_layers(
+    pool: Soup,
+    front: wp.array2d[int],
+    back: wp.array2d[int],
+    levels: wp.array[int],
+    flags: wp.array2d[int],
+    nr: wp.array2d[wp.int64],
+    ne: wp.array2d[wp.int64],
+):
+    i = wp.tid()
+    f = front[i, 0]
+    b = back[i, 0]
+    for j in range(levels.shape[0]):
+        level = levels[j]
+        keep = int(b >= level) - int(f >= level)
+        if keep != 0:
+            flags[j, i] = keep
+            nr[j, i] = wp.int64(1)
+            ne[j, i] = wp.int64(pool.rings[i].n)
+
+
 def select_layers(arrangement, levels):
-    """Extract nested boundaries without recomputing an arrangement."""
-    return [select(arrangement, at_least(k)) for k in levels]
+    """Select all requested positive levels in one pass over the first winding component."""
+    if arrangement.solid or arrangement.front is None:
+        raise ValueError("select_layers requires all arrangement patches")
+    thresholds = [at_least(k) for k in levels]
+    if not thresholds:
+        return []
+    size = arrangement.n
+    device = arrangement.device
+    shape = (len(thresholds), size + 1)
+    check_size(shape[0] * shape[1])
+    values = wp.array(thresholds, dtype=int, device=device)
+    flags = wp.zeros(shape, dtype=int, device=device)
+    nr, ne = [wp.zeros(shape, dtype=wp.int64, device=device) for _ in range(2)]
+    inputs = (arrangement.pool, arrangement.front, arrangement.back)
+    launch(_choose_layers, size, [*inputs, values, flags, nr, ne], device)
+    outputs = []
+    for i, level in enumerate(thresholds):
+        ro, n = scan(nr[i])
+        eo, m = scan(ne[i])
+        plans = [(*inputs, flags[i], ro, eo, 0, 0)]
+        outputs.append(_emit_plans(arrangement, arrangement.planes, plans, n, m, level, dict(arrangement.stats)))
+    return outputs
