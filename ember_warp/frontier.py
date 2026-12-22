@@ -3,9 +3,9 @@
 import warp as wp
 
 from .bsp import Level, Node, counts, scan
-from .model import launch, check_size, GeometryError, Status
-from .rings import Data, clip, relation, soup, get, bound
+from .model import GeometryError, Status, check_size, launch
 from .planes import Plane, axis, estimate
+from .rings import Data, bound, clip, get, relation, soup
 from .trace import cross_axis
 
 wp.set_module_options({"enable_backward": False})
@@ -79,18 +79,35 @@ def center(level: Level, j: int) -> wp.vec3d:
     return x / wp.float64(r.n)
 
 
+@wp.kernel
+def _centers(level: Level, centers: wp.array[wp.vec3d], threshold: int):
+    i = wp.tid()
+    if level.nodes[level.ids[i]].n > threshold:
+        centers[i] = center(level, i)
+
+
 @wp.func(inline=False)
-def candidate(level: Level, n: Node, d: Data, policy: int) -> wp.vec2i:
+def candidate(level: Level, n: Node, d: Data, policy: int, centers: wp.array[wp.vec3d]) -> wp.vec2i:
     extent = n.hi - n.lo
     k = int(0)
     for h in range(1, 3):
         if extent[h] > extent[k]:
             k = h
     cut = n.lo[k] + extent[k] // 2
+    if policy == 4:
+        bottom = n.hi[2] + 1
+        for j in range(n.start, n.start + n.n):
+            face = level.pool.rings[j].origin
+            if d.operand[face] == 1:
+                for e in range(3):
+                    bottom = wp.min(bottom, d.corners[face, e][2])
+        if n.lo[2] < bottom - 1 and bottom - 1 < n.hi[2]:
+            return wp.vec2i(2, bottom - 1)
+        return wp.vec2i(k, cut)
     if policy == 0 or extent[k] < 2:
         return wp.vec2i(k, cut)
     # Test separating class box walls first. Intersect original triangle
-    # bounds with the active node. No estimate quantity can reject a face.
+    # bounds with the active node. No estimated quantity can reject a face.
     if policy == 1:
         first = d.operand[level.pool.rings[n.start].origin]
         best = wp.float64(0)
@@ -104,7 +121,7 @@ def candidate(level: Level, n: Node, d: Data, policy: int) -> wp.vec2i:
                 r = level.pool.rings[j]
                 if (d.operand[r.origin] == first) == (group == 0):
                     if samples < 64:
-                        mean += center(level, j)
+                        mean += centers[j]
                         samples += 1
                 else:
                     found = True
@@ -137,7 +154,7 @@ def candidate(level: Level, n: Node, d: Data, policy: int) -> wp.vec2i:
     sq = wp.vec3d()
     num = int(0)
     for j in range(n.start, n.start + n.n, stride):
-        x = center(level, j)
+        x = centers[j]
         mean += x
         sq += wp.cw_mul(x, x)
         num += 1
@@ -154,7 +171,7 @@ def candidate(level: Level, n: Node, d: Data, policy: int) -> wp.vec2i:
             mid = low + (high - low) // 2
             before = int(0)
             for j in range(n.start, n.start + n.n):
-                if int(wp.floor(center(level, j)[k] + wp.float64(0.5))) <= mid:
+                if int(wp.floor(centers[j][k] + wp.float64(0.5))) <= mid:
                     before += 1
             if before > n.n // 2:
                 high = mid
@@ -174,6 +191,9 @@ def _tag(
     op: int,
     threshold: int,
     policy: int,
+    centers: wp.array[wp.vec3d],
+    certified: wp.array[int],
+    shortcuts: int,
     offset: int,
     planes: wp.array[Plane],
     sizes: wp.array[wp.int64],
@@ -185,11 +205,21 @@ def _tag(
     if n.n == 0 or (op != 0 and constant(level, i, op, d, jumps)):
         n.cut = -1
         wp.atomic_add(stats, 0, wp.int64(1))
-    elif n.n > threshold and n.stalled < 2:
-        pair = candidate(level, n, d, policy)
+    elif shortcuts != 0:
+        which = d.operand[level.pool.rings[n.start].origin]
+        if certified[which] != 0:
+            n.direct = 1
+            for j in range(n.start + 1, n.start + n.n):
+                if d.operand[level.pool.rings[j].origin] != which:
+                    n.direct = 0
+                    break
+        if n.direct == 1:
+            wp.atomic_add(stats, 4, wp.int64(n.n))
+    if n.cut == 0 and n.direct == 0 and n.n > threshold and n.stalled < 2:
+        pair = candidate(level, n, d, policy, centers)
         k = pair[0]
         x = pair[1]
-        if n.lo[k] < x and x < n.hi[k]:
+        if n.lo[k] < x and x < n.hi[k]:  # noqa: PLR1716
             n.cut = offset + i + 1
             n.axis = k
             n.coord = x
@@ -198,7 +228,8 @@ def _tag(
     if n.cut == 0:
         wp.atomic_add(stats, 1, wp.int64(1))
         wp.atomic_add(stats, 2, wp.int64(n.n))
-        wp.atomic_add(stats, 3, wp.int64(n.n) * wp.int64(n.n - 1) // wp.int64(2))
+        if n.direct == 0:
+            wp.atomic_add(stats, 3, wp.int64(n.n) * wp.int64(n.n - 1) // wp.int64(2))
     level.nodes[i] = n
 
 
@@ -307,24 +338,42 @@ def tag(scene, level, op, cfg, stats, depth):
     device = scene.device
     n = len(level.nodes)
     sizes = counts(n, device)
-    values = wp.zeros(4, dtype=wp.int64, device=device)
+    values = wp.zeros(5, dtype=wp.int64, device=device)
     offset = len(level.pool.planes)
     check_size(n + offset)
     planes = wp.zeros(n, dtype=Plane, device=device)
     threshold = (
         cfg.threshold if depth < cfg.max_depth and len(level.ids) <= cfg.max_replication * scene.n else 2147483647
     )
-    policy = ("midpoint", "class", "variance", "median").index(cfg.split)
+    policy = ("midpoint", "class", "variance", "median", "feed").index(cfg.split)
+    calculate = policy in (1, 2, 3) and threshold < len(level.ids)
+    centers = wp.empty(len(level.ids) if calculate else 0, dtype=wp.vec3d, device=device)
+    if calculate:
+        launch(_centers, len(level.ids), [level, centers, threshold], device, cfg.block_dim)
     launch(
         _tag,
         n,
-        [level, scene.attrs, scene.jumps, op if cfg.prune else 0, threshold, policy, offset, planes, sizes, values],
+        [
+            level,
+            scene.attrs,
+            scene.jumps,
+            op if cfg.prune else 0,
+            threshold,
+            policy,
+            centers,
+            scene.certified,
+            int(cfg.shortcuts),
+            offset,
+            planes,
+            sizes,
+            values,
+        ],
         device,
         cfg.block_dim,
     )
     summary = values.numpy()
-    for key, value in zip(("pruned", "leaves", "leaf_faces", "pair_attempts"), summary, strict=True):
-        stats[key] += int(value)
+    for key, value in zip(("pruned", "leaves", "leaf_faces", "pair_attempts", "direct_faces"), summary, strict=True):
+        stats[key] = stats.get(key, 0) + int(value)
     stats["levels"] += 1
     stats["frontiers"].append([n, len(level.ids), int(summary[2])])
     if summary[0] + summary[1] == n:

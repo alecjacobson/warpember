@@ -6,9 +6,27 @@ from dataclasses import dataclass
 import warp as wp
 
 from .bsp import solve
-from .frontier import root, tag, advance
+from .frontier import advance, root, tag
 from .select import UNION, code, publish
 from .trace import classify
+
+
+def live_bytes(*objects):
+    """Count distinct device buffers reachable from a phase boundary."""
+    tracked = {}
+
+    def visit(x):
+        if isinstance(x, wp.array):
+            tracked[x.ptr] = x.capacity
+        elif isinstance(x, (list, tuple)):
+            for value in x:
+                visit(value)
+        elif hasattr(x, "_cls"):
+            for field in x._cls.vars:
+                visit(getattr(x, field))
+
+    visit(objects)
+    return sum(tracked.values())
 
 
 @dataclass(frozen=True)
@@ -27,7 +45,7 @@ class Config:
     arena_words: int = 1 << 25
 
     def __post_init__(self):
-        if self.split not in ("midpoint", "class", "variance", "median"):
+        if self.split not in ("midpoint", "class", "variance", "median", "feed"):
             raise ValueError("unknown split policy")
         if (
             self.max_replication < 1
@@ -74,6 +92,8 @@ def _run(scene, op, cfg):
     level = root(scene)
     stats["frontiers"] = []
     depth = 0
+    permanent = (scene.pool, scene.attrs, scene.jumps, scene.certified)
+    stats["peak_bytes"] = live_bytes(permanent, level)
     while scene.n:
         plan, ready = tag(scene, level, op, cfg, stats, depth)
         mark("choose")
@@ -82,13 +102,23 @@ def _run(scene, op, cfg):
                 mark("bsp")
                 groups.append((cells, *classify(scene, level, cells, ids, cfg, stats)))
                 mark("classify")
+                stats["peak_bytes"] = max(
+                    stats["peak_bytes"], live_bytes(permanent, level, groups, ids) + stats.pop("_active_scratch", 0)
+                )
         if plan is None:
             break
-        level = advance(scene, level, plan, cfg, mark)
+        next_level = advance(scene, level, plan, cfg, mark)
+        stats["peak_bytes"] = max(stats["peak_bytes"], live_bytes(permanent, groups, level, next_level, plan))
+        level = next_level
         depth += 1
     stats["bsp_splits"] = stats["cells"] - stats["leaf_faces"]
     result = publish(scene, level.pool.planes, groups, op, stats)
     mark("emit")
+    stats["peak_bytes"] = max(
+        stats["peak_bytes"], live_bytes(permanent, groups, level, result.pool, result.attrs, result.front, result.back)
+    )
+    if scene.device.is_cuda and wp.is_mempool_enabled(scene.device):
+        stats["process_pool_high_bytes"] = wp.get_mempool_used_mem_high(scene.device)
     return result
 
 

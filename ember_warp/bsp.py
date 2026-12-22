@@ -3,7 +3,7 @@
 import warp as wp
 
 from .model import GeometryError, Status, check_size, launch, soup
-from .rings import Ring, Soup, clip, get, positive_interval, relation
+from .rings import Ring, Soup, bound, clip, get, positive_interval, relation
 
 wp.set_module_options({"enable_backward": False})
 
@@ -18,6 +18,7 @@ class Node:
     axis: int
     coord: int
     stalled: int
+    direct: int
 
 
 @wp.struct
@@ -72,11 +73,45 @@ def partition(cells: Soup, base: int, end: int, capacity: int, owner: Ring, othe
     return out if changed else end
 
 
+@wp.func(inline=False)
+def cut_kind(pool: Soup, r: Ring, q: Ring) -> int:
+    p = get(pool.planes, q.s)
+    mask = relation(pool, r, p)
+    if mask == 3:
+        if positive_interval(pool, r, pool, q, p):
+            return 3
+    elif mask == 0:
+        # A separating edge of either ring excludes positive area.
+        # Closed intervals meeting along that edge need no cut either.
+        for k in range(r.n):
+            if (relation(pool, q, bound(pool, r, k)) & 1) == 0:
+                return 1
+        for k in range(q.n):
+            if (relation(pool, r, bound(pool, q, k)) & 1) == 0:
+                return 1
+        return 0
+    return 1
+
+
+@wp.kernel
+def _pairs(level: Level, first: int, kinds: wp.array2d[int]):
+    t = wp.tid()
+    stride = kinds.shape[1]
+    i = first + t // stride
+    node = level.nodes[level.ids[i]]
+    if node.cut != 0 or node.direct != 0 or node.n > stride or t % stride >= node.n:
+        return
+    j = node.start + t % stride
+    if i != j:
+        kinds[t // stride, t % stride] = cut_kind(level.pool, level.pool.rings[i], level.pool.rings[j])
+
+
 @wp.kernel
 def _build(
     level: Level,
     first: int,
     capacity: int,
+    kinds: wp.array2d[int],
     cells: Soup,
     starts: wp.array[int],
     nr: wp.array[wp.int64],
@@ -98,11 +133,16 @@ def _build(
     for k in range(r.n):
         cells.edges[base + k + 1] = pool.edges[r.start + k]
     end = base + 1 + r.n
-    for j in range(node.start, node.start + node.n):
+    other_count = node.n if node.direct == 0 else 0
+    for j in range(node.start, node.start + other_count):
         if i == j:
             continue
         q = pool.rings[j]
-        mask = relation(pool, r, get(pool.planes, q.s))
+        mask = int(1)
+        if node.n <= kinds.shape[1]:
+            mask = kinds[t, j - node.start]
+        else:
+            mask = relation(pool, r, get(pool.planes, q.s))
         if mask == 1 or mask == 2:
             continue
         num = 1 if mask == 3 else q.n
@@ -168,7 +208,10 @@ def solve(level, cfg, stats):
         starts = wp.empty(batch, dtype=int, device=device)
         nr, ne = counts(batch, device), counts(batch, device)
         bad = wp.zeros(1, dtype=int, device=device)
-        launch(_build, batch, [level, first, capacity, cells, starts, nr, ne, bad], device, cfg.block_dim)
+        stride = min(64, max(8, cfg.threshold)) if device.is_cuda else 0
+        kinds = wp.empty((batch, stride), dtype=int, device=device)
+        launch(_pairs, batch * stride, [level, first, kinds], device, cfg.block_dim)
+        launch(_build, batch, [level, first, capacity, kinds, cells, starts, nr, ne, bad], device, cfg.block_dim)
         code = bad.numpy()[0]
         if code == 2:
             raise GeometryError(Status.INVARIANT, "degenerate BSP cell")
@@ -184,5 +227,6 @@ def solve(level, cfg, stats):
             launch(_unpack, batch, [level, first, cells, starts, ro, eo, out, ids], device, cfg.block_dim)
             stats["cells"] += n
             stats["scratch_bytes"] = max(stats["scratch_bytes"], cells.edges.capacity)
+            stats["_active_scratch"] = cells.edges.capacity
             yield out, ids
         first += batch
