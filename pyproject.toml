@@ -17,3 +17,11 @@ line-length = 120
 [tool.ruff.lint]
 # Explicit scalar constructors distinguish dynamic Warp locals from constants.
 ignore = ["UP018", "RUF046"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "ember_warp"

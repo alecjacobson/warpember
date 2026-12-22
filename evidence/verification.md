@@ -13,9 +13,11 @@ Seed 3530181 produces 1,000 distinct ordered integer inputs, with 200 scenes per
 | [Mixed policy, CPU](random-subdivision-cpu.jsonl) | 1,000 | 63,252 | 43,863 |
 | [Mixed policy, CUDA](random-subdivision-cuda.jsonl) | 1,000 | 63,246 | 43,857 |
 
-All single-leaf patch digests agreed. Mixed policy cycles through a single leaf, a forced midpoint split with threshold 4 and maximum depth 3, and the default policy. In the first mixed-policy runs 17 ordered patch digests differed, all in the default group. Case 587 had 110 CPU and 104 CUDA patches. Both covered the exact same oriented surface. Source manifests differ across these runs, including the plane predicate implementation. The data alone cannot attribute these differences to hardware.
+All single-leaf patch digests agreed. Mixed policy cycles through a single leaf, a forced midpoint split with threshold 4 and maximum depth 3, and the default policy. In the first mixed-policy runs 17 ordered patch digests differed, all in the default group. Case 587 had 110 CPU and 104 CUDA patches. Both covered the exact same oriented surface. Source manifests differ across these runs, including the plane predicate implementation. The original records alone cannot establish the cause.
 
 The [refined trace CPU run](refined/cpu.jsonl) and [ten CUDA batches](refined/) repeated the mixed-policy campaign. All 2,000 results passed, and the per-device JSONL records were byte-for-byte identical to the earlier mixed-policy results. Each manifest identifies the source snapshot and the SHA-256 digest of its records. Several files, including the trace implementation, changed during the campaign. These independent checks establish agreement with the oracle for each run.
+
+A [CPU replay](../tests/replay_splits.py) reproduced [both ordered digests](refined/splits.jsonl) for all 17 differences by varying just the rounding of two multiply-adds in the split variance heuristic. Separate binary64 products and additions matched CPU. Rounding once per multiply-add matched CUDA. In case 587 the two largest variances differed by about 10⁻¹⁴. This changed the first split from z = 8 to y = 6, accounting for the 110 versus 104 arrangement cells. The exact clipping and classification kernels were unchanged.
 
 The [identity tests](../tests/test_identities.py) verify commutativity for union and intersection, preserving the corresponding winding labels under permutation. Both De Morgan laws hold in the enclosing cube. These comparisons operate on oriented surfaces after repeated exact Boolean operations.
 
@@ -90,6 +92,7 @@ Use a development environment from the repository root. Each command creates a f
 ```bash
 uv run python -m tests.random_scenes --device cpu --one-leaf --out runs/one.jsonl
 uv run python -m tests.random_scenes --device cpu --out runs/mixed.jsonl
+uv run python -m tests.replay_splits --out runs/splits.jsonl
 uv run python -m tests.concepts --device cpu --out runs/concepts
 uv run python -m bench.scaling --out runs/scaling
 uv run python -m tests.degeneracies --device cpu --out runs/fixtures
