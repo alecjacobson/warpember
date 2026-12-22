@@ -29,6 +29,25 @@ class GeometryError(ValueError):
         super().__init__(f"{status.value} {detail}")
 
 
+def _reals(value, label):
+    """Reject non-real values and nonfinite results of binary64 narrowing."""
+    raw = np.asarray(value)
+    if raw.dtype.kind not in "fiu":
+        raise GeometryError(Status.INVALID_INPUT, f"{label} must be real numbers")
+    with np.errstate(over="ignore", invalid="ignore"):
+        converted = np.asarray(raw, dtype=np.float64)
+    if not np.isfinite(converted).all():
+        raise GeometryError(Status.INVALID_INPUT, f"{label} must be finite in float64")
+    return converted
+
+
+def _uv_buffer(uv, n, device):
+    values = _reals(uv, "UV coordinates")
+    if values.shape != (n, 3, 2):
+        raise GeometryError(Status.INVALID_INPUT, "expected three finite UV pairs per face")
+    return wp.array(np.ascontiguousarray(values), dtype=wp.vec2d, device=device)
+
+
 def check_size(*values):
     if any(not 0 <= v < 2**31 - 1 for v in values):
         raise GeometryError(Status.CAPACITY, "array exceeds the signed page limit")
@@ -48,22 +67,41 @@ class Frame:
     def __post_init__(self):
         if type(self.bits) is not int or not 1 <= self.bits <= 26:
             raise GeometryError(Status.INVALID_INPUT, "bits must be an integer between 1 and 26")
-        o = np.asarray(self.origin, dtype=np.float64)
-        if o.shape != (3,) or not np.isfinite(o).all() or not 0 < float(self.length) < float("inf"):
+        o = _reals(self.origin, "frame origin")
+        length = _reals(self.length, "frame extent")
+        if o.shape != (3,) or length.ndim != 0 or float(length) <= 0:
             raise GeometryError(Status.INVALID_INPUT, "expected finite origin and positive finite extent")
         object.__setattr__(self, "origin", tuple(o))
-        object.__setattr__(self, "length", float(self.length))
+        object.__setattr__(self, "length", float(length))
 
 
-def make_frame(bounds, bits=26):
-    """Define a shared frame from two extreme corners."""
-    x = np.asarray(bounds, dtype=np.float64)
-    if not isinstance(bits, int) or not 1 <= bits <= 26 or x.shape != (2, 3) or not np.isfinite(x).all():
-        raise GeometryError(Status.INVALID_INPUT, "expected two finite corners and 1 to 26 bits")
-    delta = x[1] - x[0]
-    if (delta < 0).any() or not 0 < max(delta) < float("inf"):
-        raise GeometryError(Status.INVALID_INPUT, "invalid or empty extent")
-    return Frame(tuple(x[0]), float(max(delta)), bits)
+@wp.kernel
+def _extent(bounds: wp.array[wp.float64], descriptor: wp.array[wp.float64]):
+    length = wp.float64(0)
+    for k in range(3):
+        descriptor[k] = bounds[k]
+    for k in range(3):
+        delta = bounds[k + 3] - bounds[k]
+        if not wp.isfinite(delta) or delta < wp.float64(0):
+            descriptor[3] = wp.float64(-1)
+            return
+        length = wp.max(length, delta)
+    descriptor[3] = length
+
+
+def _descriptor(bounds):
+    descriptor = wp.empty(4, dtype=wp.float64, device=bounds.device)
+    launch(_extent, 1, [bounds, descriptor], bounds.device)
+    return descriptor.numpy()
+
+
+def make_frame(bounds, bits=26, device="cpu"):
+    """Define a shared frame from two ordered corners and a 1 to 26 bit grid."""
+    corners = _reals(bounds, "frame bounds")
+    if corners.shape != (2, 3):
+        raise GeometryError(Status.INVALID_INPUT, "expected two three-dimensional corners")
+    descriptor = _descriptor(wp.array(corners.ravel(), dtype=wp.float64, device=device))
+    return Frame(tuple(descriptor[:3]), descriptor[3], bits)
 
 
 @wp.kernel
@@ -91,7 +129,7 @@ def _mapped(vertices, transform, device):
     v = np.asarray(vertices)
     if v.ndim != 2 or v.shape[1] != 3 or v.dtype.kind not in "fiu":
         raise GeometryError(Status.INVALID_INPUT, "expected numeric (N,3) vertices")
-    m = np.eye(3, 4) if transform is None else np.asarray(transform, dtype=np.float64)
+    m = np.eye(3, 4) if transform is None else _reals(transform, "affine transform")
     if m.shape == (4, 3):
         m = m.T
     if m.shape != (3, 4):
@@ -124,7 +162,8 @@ def joint_frame(instances, device="cpu", bits=26):
     for v, m in instances:
         _, b = _mapped(v, m, device)
         launch(_combine_bounds, 3, [bounds, b], device)
-    return make_frame(bounds.numpy().reshape(2, 3), bits)
+    descriptor = _descriptor(bounds)
+    return Frame(tuple(descriptor[:3]), descriptor[3], bits)
 
 
 @wp.kernel
@@ -291,14 +330,14 @@ def import_triangles(
     if f.ndim != 2 or f.shape[1] != 3 or f.dtype.kind not in "iu":
         raise GeometryError(Status.INVALID_INPUT, "expected integer (N,3) indices")
     n = len(f)
+    if v.ndim == 0:
+        raise GeometryError(Status.INVALID_INPUT, "expected numeric (N,3) vertices")
     check_size(len(v), n * 6)
     if not isinstance(source, (int, np.integer)) or not -(1 << 31) <= source < 1 << 31:
         raise GeometryError(Status.RANGE, "source must fit int32")
     mapped, bounds = _mapped(v, transform, device)
-    if frame is None:
-        b = bounds.numpy()
-        if np.any(b[3:] - b[:3] > LIMIT):
-            raise GeometryError(Status.RANGE, "integer extent exceeds the plane proof")
+    if frame is None and len(v) and not 0 <= _descriptor(bounds)[3] <= LIMIT:
+        raise GeometryError(Status.RANGE, "integer extent exceeds the plane proof")
     q = wp.empty(len(v), dtype=wp.vec3i, device=device)
     bad = wp.zeros(3, dtype=int, device=device)
     launch(
@@ -324,9 +363,7 @@ def import_triangles(
     if index or (collapsed and not quarantine):
         raise GeometryError(Status.INVALID_INPUT, f"invalid index or collapsed face {max(index, collapsed) - 1}")
     if uv is not None:
-        if np.shape(uv) != (n, 3, 2) or np.asarray(uv).dtype.kind not in "fiu" or not np.isfinite(uv).all():
-            raise GeometryError(Status.INVALID_INPUT, "expected three finite UV pairs per face")
-        d.uv = wp.array(np.ascontiguousarray(uv, dtype=np.float64), dtype=wp.vec2d, device=device)
+        d.uv = _uv_buffer(uv, n, device)
     if material is not None:
         m = np.asarray(material)
         if m.shape != (n,) or m.dtype.kind not in "iu":

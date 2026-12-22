@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import warp as wp
 
-from .model import LIMIT, Frame, GeometryError, Mesh, Status, check_size, launch
+from .model import LIMIT, Frame, GeometryError, Mesh, Status, _uv_buffer, check_size, launch
 from .planes import Plane, axis, det, exact_h, exact_w, side, side_int, valid
 from .rings import Data, Ring, Soup, bound, get, soup
 from .wide import Wide
@@ -428,9 +428,7 @@ def import_exact(
         )
         attrs.corners = wp.array(_integers("corners", corners, (n, 3, 3)), dtype=wp.vec3i, device=device)
     if uv is not None:
-        if np.shape(uv) != (n, 3, 2) or not np.isfinite(uv).all():
-            raise GeometryError(Status.INVALID_INPUT, "expected three finite UV pairs per face")
-        attrs.uv = wp.array(np.ascontiguousarray(uv, dtype=np.float64), dtype=wp.vec2d, device=device)
+        attrs.uv = _uv_buffer(uv, n, device)
     else:
         attrs.uv = wp.zeros((n, 3), dtype=wp.vec2d, device=device)
     if front is not None or back is not None:

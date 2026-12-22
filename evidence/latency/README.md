@@ -31,3 +31,5 @@ Revision manifests were captured during development, so many record a dirty work
 | exact_io | 36c15c9 |
 
 The results measure this Warp implementation and the available hardware. The CPU numbers from the original paper refer to a different machine and executable.
+
+After the study, the final frame extent reduction moved to a Warp kernel and numeric descriptor validation was tightened. Replaying all 1,000 indexed imports on each backend reproduced the preflight files byte for byte. The time series above uses the measured revision, including its original frame setup in the end-to-end interval.
