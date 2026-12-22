@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+import warp as wp
 
 from tests.oracle import require
 from tests.overlay import compare_packed
@@ -52,3 +53,16 @@ def test_overlay_disagreement():
     ]:
         with pytest.raises(AssertionError, match="Oriented coverage"):
             compare_packed(quad, altered)
+
+
+@pytest.mark.parametrize("device", ["cpu", "cuda:0"] if wp.is_cuda_available() else ["cpu"])
+def test_untrusted_selection(device):
+    """Reject an open chain selected by externally supplied side labels."""
+    import ember_warp as ew
+
+    patch = ew.import_exact(**square([[2, 3, 4, 5]]), solid=False, device=device)
+    with pytest.raises(ew.GeometryError, match="UNVERIFIED_PWN"):
+        ew.select(patch)
+    with pytest.raises(ew.GeometryError, match="UNVERIFIED_PWN"):
+        ew.select_layers(patch, [2, 1])
+    np.testing.assert_equal(ew.select(patch, ew.at_least(2)).n, 0)

@@ -5,7 +5,7 @@ from enum import IntEnum
 import warp as wp
 
 from .bsp import counts, scan
-from .exact_io import compact
+from .exact_io import compact, verify
 from .model import Mesh, check_size, launch
 from .rings import Data, Soup, copy_data, data, soup
 
@@ -141,6 +141,9 @@ def publish(scene, planes, groups, op, stats):
     result = compact(Mesh(out, attrs, scene.frame, front, back, stats, solid=op != 0))
     result._selected = op != 0 and (hasattr(scene, "jumps") or getattr(scene, "_computed", False))
     result._computed = hasattr(scene, "jumps")
+    if result.solid and not result._selected:
+        # Imported labels can expose an open chain even on well-formed rings.
+        verify(result)
     return result
 
 
