@@ -13,6 +13,7 @@ from ember_warp.planes import (
     axis,
     det,
     edge,
+    estimate,
     exact_h,
     exact_w,
     neg,
@@ -111,7 +112,11 @@ def test_arithmetic(device):
 
 @wp.kernel(enable_backward=False)
 def _predicates(
-    inputs: wp.array2d[Plane], magnitudes: wp.array2d[Wide], signs: wp.array2d[int], points: wp.array[wp.vec3d]
+    inputs: wp.array2d[Plane],
+    magnitudes: wp.array2d[Wide],
+    signs: wp.array2d[int],
+    points: wp.array[wp.vec3d],
+    estimates: wp.array[wp.vec3d],
 ):
     i = wp.tid()
     a = inputs[i, 0]
@@ -125,6 +130,7 @@ def _predicates(
     signs[i, 2] = int(valid(p))
     if signs[i, 0] != 0:
         points[i] = approximate(a, b, c)
+        estimates[i] = estimate(a, b, c)
 
 
 def _det(rows):
@@ -171,12 +177,18 @@ def test_determinants(device):
     cases.append([(n, n, n, d), (n, -n, n, -d), (n, n, -n, -d), (-n, n, n, -d)])
     # Determinant of a nearly rank-one integer matrix is exactly one.
     cases.append([(n, n - 1, n - 1, d), (n - 1, n - 2, n - 2, d), (n - 1, n - 2, n - 3, d), (n, n - 1, n - 1, d - 1)])
+    # Force both axis and direct paths, including uncertain signs at the
+    # edge of the 26-bit grid and an offset that cannot fit an int32.
+    for base in [-(1 << 31), 1 << 26, 1 << 12]:
+        for delta in (-1, 0, 1):
+            cases.append([(1, 0, 0, -base), (0, 1, 0, base), (0, 0, 1, 0), (n, n, 1, delta)])
     count = len(cases)
     inputs = wp.array(_plane_values(cases), dtype=Plane, device=device)
     magnitudes = wp.empty((count, 2), dtype=Wide, device=device)
     signs = wp.empty((count, 3), dtype=int, device=device)
     points = wp.zeros(count, dtype=wp.vec3d, device=device)
-    wp.launch(_predicates, dim=count, inputs=[inputs, magnitudes, signs, points], device=device)
+    estimates = wp.zeros_like(points)
+    wp.launch(_predicates, dim=count, inputs=[inputs, magnitudes, signs, points, estimates], device=device)
     exact, expected, xyz = [], [], []
     for case in cases:
         abc = case[:3]
@@ -189,6 +201,7 @@ def test_determinants(device):
     _check_wide(magnitudes.numpy().reshape(-1), exact)
     np.testing.assert_array_equal(signs.numpy(), expected)
     np.testing.assert_allclose(points.numpy(), xyz, rtol=1e-15)
+    np.testing.assert_allclose(estimates.numpy(), xyz, atol=0.01, rtol=1e-15)
 
 
 @wp.kernel(enable_backward=False)

@@ -1,0 +1,29 @@
+{
+  "command": "python -m tests.random_scenes --device cpu --seed 3530181 --start 0 --count 1000 --out evidence/random-cpu.jsonl --one-leaf",
+  "warp": "1.20.1",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "device": "x86_64",
+  "arch": "x86_64",
+  "files": {
+    "ember_warp/__init__.py": "97a4ac5ad1f7fba0acf56f2f52acf6b334c235e72939362670f6ded220d0ed34",
+    "ember_warp/attributes.py": "6a4f2aa781cda4f0093ac1bb0664d7b8c1606167d6fa894f0f8ecc280a8befc2",
+    "ember_warp/bsp.py": "3fa5ea4a2e45615699849b546465049c2f3be0eab546f101f6e8ce97d230d7e5",
+    "ember_warp/engine.py": "62e69bfcd456babbd74046a455b849877c92b7373628febff3ad2b8ae3b24101",
+    "ember_warp/exact_io.py": "070e5ac2ad78c8f2428a8fdbd3ab881fd72d9b2e03a625254e19994e1f2d4f45",
+    "ember_warp/frontier.py": "2e009306593f4375dac114115a5f9546debb03b6f9ed29e59b18f514ca98dc17",
+    "ember_warp/model.py": "a9b9f93f6c94aed80ad024e8deb2d9819772a0b914f1e471a1d4cec101def9f3",
+    "ember_warp/planes.py": "d206743163e75885e966e3fb32560d4ae1b4dd280ddac469e9af123796a4647a",
+    "ember_warp/rings.py": "cf4ec04c31f5f72e6a94fdb20c1439dd6e560a1df8a1a0f4d68fb3e836eb583a",
+    "ember_warp/select.py": "4ff22fe47cada9a9831b835d8a2d571fa31031f104d171f74934015107b2431e",
+    "ember_warp/trace.py": "0043f34e8611fd0624b132c9c5c9c486a5ad6d7325234accad124083c4f05d83",
+    "ember_warp/wide.py": "bedbcd9b817630e9c42de709ec15dec5401e185434b8c51cd82b16dbdc28072d",
+    "cases/fixtures.py": "e7b6a8aed5aa92057669cea30b2afc6ee4b4cee6f332c2c9f4eac45db50b0677",
+    "tests/oracle.py": "bdbf754e99ec964183c4994f57e1ea8decb3600ddbfb2db3f9eb5e35964d79a9",
+    "tests/random_scenes.py": "a07d69d50a90a8a8c6d7824395e1d07f43feac8070d3dc6dd5edb798db4a857d"
+  },
+  "attempted": 1000,
+  "passed": 1000,
+  "failures": 0,
+  "records_sha256": "81480f578447f33550aad22d4bef1cdf3886b3188e9c5c569296eae6451865c6"
+}

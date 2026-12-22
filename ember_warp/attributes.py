@@ -14,11 +14,18 @@ def _interpolate(
     weights: wp.array[wp.vec3d],
     uv: wp.array[wp.vec2d],
     material: wp.array[int],
+    missing: wp.array[int],
 ):
     i = wp.tid()
     r = pool.rings[i]
     s = get(pool.planes, r.s)
     refs = data.original_edges[i]
+    if refs[0] == 0:
+        wp.atomic_max(missing, 0, i + 1)
+        for j in range(r.n):
+            uv[r.start + j] = wp.vec2d()
+            material[r.start + j] = data.material[i]
+        return
     for j in range(r.n):
         a = bound(pool, r, j + r.n - 1)
         b = bound(pool, r, j)
@@ -52,10 +59,23 @@ def interpolate(result):
         polygon edges. The corner belonging to an edge is its start vertex.
         Weights index the original source triangle even on reversed walls.
     """
+    return _attributes(result, require_weights=True)
+
+
+def _attributes(result, require_weights):
     n = len(result.pool.edges)
+    missing = wp.zeros(1, dtype=int, device=result.device)
     outputs = [wp.empty(n, dtype=t, device=result.device) for t in (wp.vec3d, wp.vec2d, int)]
     if result.n:
-        wp.launch(_interpolate, dim=result.n, inputs=[result.pool, result.attrs], outputs=outputs, device=result.device)
+        wp.launch(
+            _interpolate,
+            dim=result.n,
+            inputs=[result.pool, result.attrs],
+            outputs=[*outputs, missing],
+            device=result.device,
+        )
+    if require_weights and missing.numpy()[0]:
+        raise ValueError("barycentric weights require original triangle provenance")
     return tuple(outputs)
 
 
@@ -94,9 +114,10 @@ def export(result):
         Device arrays of positions (vec3d), triangle indices (vec3i), UVs
         (vec2d) and per-triangle materials (int). Positions use the original
         frame, or grid coordinates for integer inputs. The fan retains
-        T-junctions and may lose fine detail in floating point.
+        T-junctions and may lose fine detail in floating point. Polygons
+        without source triangles receive zero UVs.
     """
-    _, uv, _ = interpolate(result)
+    _, uv, _ = _attributes(result, require_weights=False)
     n = len(uv)
     m = n - 2 * result.n
     positions = wp.empty(n, dtype=wp.vec3d, device=result.device)

@@ -5,6 +5,7 @@ from enum import IntEnum
 import warp as wp
 
 from .bsp import counts, scan
+from .exact_io import compact
 from .model import Mesh, check_size, launch
 from .rings import Data, Soup, copy_data, data, soup
 
@@ -137,7 +138,7 @@ def publish(scene, planes, groups, op, stats):
             [cells, scene.attrs, f, b, flags, ro, eo, fo, offset, out, attrs, front, back],
             device,
         )
-    return Mesh(out, attrs, scene.frame, front, back, stats, solid=op != 0)
+    return compact(Mesh(out, attrs, scene.frame, front, back, stats, solid=op != 0))
 
 
 def select(arrangement, indicator=UNION):
