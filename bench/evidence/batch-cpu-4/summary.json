@@ -1,0 +1,94 @@
+{
+  "cases": {
+    "pair-0034": {
+      "case_id": "pair-0034",
+      "nA": 1020,
+      "nB": 1100,
+      "snapped_hash": "09710a54f4a5996852ff2ed2c24848402e008f1b879247f6d2d5a7cc86fd3de1",
+      "frame": {
+        "origin": [
+          -0.4515476312569422,
+          -0.43482180331740194,
+          -0.30367265637
+        ],
+        "length": 1.2112183916069421,
+        "bits": 26
+      },
+      "n": 9022,
+      "digest": "6e888586443784c0c918661b48d92a395dc356ece509f4573e089e4b9d011804",
+      "sampled_patches": [
+        1187,
+        7352
+      ]
+    },
+    "pair-0346": {
+      "case_id": "pair-0346",
+      "nA": 1052,
+      "nB": 1438,
+      "snapped_hash": "a6c09467ef02ea5dcdfdb0a8f1b960dccf871f64c40f98c06373dc75f6adec20",
+      "frame": {
+        "origin": [
+          -0.3989436269935999,
+          -0.5195430554383,
+          -0.4149147249255999
+        ],
+        "length": 1.1291443863249,
+        "bits": 26
+      },
+      "n": 9462,
+      "digest": "52c1ebe79f0efe69e57d4408105af89833ca6e57cab1374864ed9ce5a45aca69",
+      "sampled_patches": [
+        1187,
+        7352
+      ]
+    },
+    "pair-0350": {
+      "case_id": "pair-0350",
+      "nA": 2096,
+      "nB": 4438,
+      "snapped_hash": "8f1c1c1fe38e616a567107dfa5af1fe977ab901a3818bc2ac902efeeead4e8aa",
+      "frame": {
+        "origin": [
+          -0.5725407644012928,
+          -0.6091639288994789,
+          -0.5609370965030289
+        ],
+        "length": 1.1897475644012927,
+        "bits": 26
+      },
+      "n": 8466,
+      "digest": "2699c08e73b9aeaf2e5690b07d0125f7c4dd0d07b55d31367fea2a04769e6fcf",
+      "sampled_patches": [
+        1187,
+        7352
+      ]
+    },
+    "pair-0374": {
+      "case_id": "pair-0374",
+      "nA": 2972,
+      "nB": 1540,
+      "snapped_hash": "f8158cffac685533fc2d649cf01b7d5e330b0611551c4f69ef79fa6dc0455f7a",
+      "frame": {
+        "origin": [
+          -0.40627429283346,
+          -0.5713150085058212,
+          -0.56074527941951
+        ],
+        "length": 1.196516021314335,
+        "bits": 26
+      },
+      "n": 41113,
+      "digest": "23c1f1aaff807230c68fd9bc0dc066406172b337cf09ae50db89fe7cacabd3fc",
+      "sampled_patches": [
+        4750,
+        29409
+      ]
+    }
+  },
+  "failed": 0,
+  "cpu_end": {
+    "quota": "400000 100000",
+    "usage": "usage_usec 114846961815\nuser_usec 106523756512\nsystem_usec 8323205302\ncore_sched.force_idle_usec 0\nnr_periods 3355130\nnr_throttled 56927\nthrottled_usec 12407066476\nnr_bursts 0\nburst_usec 0"
+  },
+  "raw_sha256": "3376899c6bb2fbb97022c6f384e63d4e6dd3ced27ada5280c5b707412c7418f4"
+}
