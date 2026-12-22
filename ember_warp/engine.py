@@ -36,6 +36,8 @@ class Config:
     max_depth: int = 32
     split: str = "class"
     fast_trace: bool = True
+    paper_only: bool = False
+    path_attempts: int = 32
     prune: bool = True
     shortcuts: bool = True
     block_dim: int = 128
@@ -51,6 +53,12 @@ class Config:
         for key in ("fast_trace", "prune", "shortcuts", "profile", "force_replay"):
             if type(getattr(self, key)) is not bool:
                 raise TypeError(f"{key} must be a boolean")
+        if (
+            type(self.path_attempts) is not int
+            or not 1 <= self.path_attempts < 2**31
+            or type(self.paper_only) is not bool
+        ):
+            raise ValueError("invalid tracing policy or attempt budget")
         if self.split not in ("midpoint", "class", "variance", "median", "feed"):
             raise ValueError("unknown split policy")
         if (
@@ -84,6 +92,9 @@ def _run(scene, op, cfg):
         ),
         0,
     )
+    classify_cells = classify
+    if cfg.paper_only:
+        from .paper import classify as classify_cells
     last = time.perf_counter()
 
     def mark(stage):
@@ -106,7 +117,7 @@ def _run(scene, op, cfg):
         if ready:
             for cells, ids in solve(level, cfg, stats):
                 mark("bsp")
-                groups.append((cells, *classify(scene, level, cells, ids, cfg, stats)))
+                groups.append((cells, *classify_cells(scene, level, cells, ids, cfg, stats)))
                 mark("classify")
                 stats["peak_bytes"] = max(
                     stats["peak_bytes"], live_bytes(permanent, level, groups, ids) + stats.pop("_active_scratch", 0)

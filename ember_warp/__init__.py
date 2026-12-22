@@ -1,6 +1,7 @@
 """Exact mesh Boolean operations in Warp."""
 
 from .attributes import export, interpolate
+from .certify import certify
 from .engine import Config, arrange, boolean
 from .exact_io import compact, import_exact, load, save, verify
 from .model import Frame, GeometryError, Mesh, Status, bind, import_triangles, joint_frame, make_frame
@@ -21,6 +22,7 @@ __all__ = [
     "at_least",
     "bind",
     "boolean",
+    "certify",
     "compact",
     "export",
     "import_exact",

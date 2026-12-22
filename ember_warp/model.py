@@ -161,6 +161,7 @@ def _import(q: wp.array[wp.vec3i], f: wp.array[wp.vec3l], out: Soup, d: Data, so
     c = q[int(refs[2])]
     s = triangle(a, b, c)
     if not valid(s):
+        out.rings[i] = Ring()
         wp.atomic_max(bad, 2, i + 1)
         return
     out.planes[4 * i] = s
@@ -246,8 +247,42 @@ class Mesh:
         return result
 
 
-def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, uv=None, material=None):
-    """Snap and validate a closed triangle soup, or use exact integer coordinates."""
+@wp.kernel
+def _retained(pool: Soup, counts: wp.array[wp.int64]):
+    i = wp.tid()
+    counts[i] = wp.int64(pool.rings[i].n != 0)
+
+
+@wp.kernel
+def _quarantine(pool: Soup, attrs: Data, starts: wp.array[wp.int64], out: Soup, d: Data, removed: wp.array[int]):
+    i = wp.tid()
+    j = int(starts[i])
+    r = pool.rings[i]
+    if r.n == 0:
+        removed[i - j] = i
+        return
+    copy_data(attrs, i, d, j, (j - i) * 4)
+    for k in range(4):
+        out.planes[4 * j + k] = pool.planes[4 * i + k]
+    for k in range(3):
+        out.edges[3 * j + k] = 4 * j + 2 + k
+    r.start = 3 * j
+    r.s = 4 * j + 1
+    r.origin = j
+    out.rings[j] = r
+
+
+def import_triangles(
+    V, F, frame=None, source=0, device="cpu", transform=None, uv=None, material=None, *, quarantine=False
+):
+    """Snap and validate a closed triangle soup, or use exact integer coordinates.
+
+    Set quarantine=True to retain the indices of zero-area contributions
+    in mesh.quarantined and omit them after checking closure of the remaining
+    snapped soup. The default rejects any collapse, including repeated indices.
+    """
+    if type(quarantine) is not bool:
+        raise TypeError("quarantine must be a boolean")
     v, f = np.asarray(V), np.asarray(F)
     if frame is not None and not isinstance(frame, Frame):
         raise GeometryError(Status.INVALID_INPUT, "expected a shared Frame")
@@ -286,18 +321,8 @@ def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, u
     faces = wp.array(np.ascontiguousarray(f, dtype=np.int64), dtype=wp.vec3l, device=device)
     launch(_import, n, [q, faces, out, d, source, bad], device)
     _, index, collapsed = bad.numpy()
-    if index or collapsed:
+    if index or (collapsed and not quarantine):
         raise GeometryError(Status.INVALID_INPUT, f"invalid index or collapsed face {max(index, collapsed) - 1}")
-    heads = wp.zeros(n * 3, dtype=int, device=device)
-    links = wp.empty(n * 6, dtype=int, device=device)
-    launch(_link, n * 3, [d.corners, heads, links], device)
-    launch(_balance, n * 3, [d.corners, heads, links, bad], device)
-    if bad.numpy()[0]:
-        # Nonconforming triangulations may balance only after splitting
-        # T-junctions. Reuse the exact per-line endpoint check here.
-        from .exact_io import verify
-
-        verify(Mesh(out, d, frame))
     if uv is not None:
         if np.shape(uv) != (n, 3, 2) or np.asarray(uv).dtype.kind not in "fiu" or not np.isfinite(uv).all():
             raise GeometryError(Status.INVALID_INPUT, "expected three finite UV pairs per face")
@@ -309,7 +334,31 @@ def import_triangles(V, F, frame=None, source=0, device="cpu", transform=None, u
         if n and (int(m.min()) < -(1 << 31) or int(m.max()) >= 1 << 31):
             raise GeometryError(Status.RANGE, "material must fit int32")
         d.material = wp.array(np.ascontiguousarray(material, dtype=np.int32), dtype=int, device=device)
-    return Mesh(out, d, frame)
+    removed = wp.empty(0, dtype=int, device=device)
+    if collapsed:
+        from .bsp import counts, scan
+
+        flags = counts(n, device)
+        launch(_retained, n, [out, flags], device)
+        starts, size = scan(flags)
+        clean = soup(size, 3 * size, wp.empty(4 * size, dtype=Plane, device=device), device)
+        kept = data(size, device)
+        removed = wp.empty(n - size, dtype=int, device=device)
+        launch(_quarantine, n, [out, d, starts, clean, kept, removed], device)
+        out, d, n = clean, kept, size
+    heads = wp.zeros(n * 3, dtype=int, device=device)
+    links = wp.empty(n * 6, dtype=int, device=device)
+    launch(_link, n * 3, [d.corners, heads, links], device)
+    launch(_balance, n * 3, [d.corners, heads, links, bad], device)
+    if bad.numpy()[0]:
+        # Nonconforming triangulations may balance only after splitting
+        # T-junctions. Reuse the exact per-line endpoint check here.
+        from .exact_io import verify
+
+        verify(Mesh(out, d, frame))
+    result = Mesh(out, d, frame, stats={"quarantined": len(removed)})
+    result.quarantined = removed
+    return result
 
 
 @wp.kernel
