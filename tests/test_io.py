@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import warp as wp
 
-from ember_warp import DIFFERENCE, boolean
+from ember_warp import DIFFERENCE, boolean, certify
 from ember_warp.attributes import export, interpolate
 from ember_warp.exact_io import compact, import_exact, load, save, verify
 from ember_warp.model import GeometryError, Status, bind, import_triangles
@@ -62,6 +62,12 @@ def test_compact(device):
     np.testing.assert_equal(verify(result), Status.OK)
     np.testing.assert_equal(result.edges.numpy()[0], -2)
     np.testing.assert_array_equal(interpolate(result)[0].numpy(), np.tile(np.eye(3), (mesh.n, 1)))
+    # A compacted scene must retain its per-operand jumps and certificates.
+    scene = compact(bind([certify(mesh)]))
+    selected = boolean(scene)
+    np.testing.assert_equal(selected.stats["direct_faces"], mesh.n)
+    np.testing.assert_equal(verify(selected), Status.OK)
+    np.testing.assert_array_equal(bind([compact(certify(mesh))]).certified.numpy(), [1])
 
 
 def test_unattributed(device):
