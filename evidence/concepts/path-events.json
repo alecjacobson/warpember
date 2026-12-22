@@ -1,0 +1,54 @@
+[
+  {
+    "case": "valid",
+    "code": 0
+  },
+  {
+    "case": "singular",
+    "code": 1
+  },
+  {
+    "case": "reconnected",
+    "code": 0
+  },
+  {
+    "case": "connector_count",
+    "code": 1
+  },
+  {
+    "case": "unsafe_wall",
+    "code": 2
+  },
+  {
+    "case": "edge",
+    "code": 3
+  },
+  {
+    "case": "endpoint_back",
+    "code": -2
+  },
+  {
+    "case": "endpoint_front",
+    "code": 2
+  },
+  {
+    "case": "parallel",
+    "code": 0
+  },
+  {
+    "case": "bend",
+    "code": 3
+  },
+  {
+    "case": "in_plane",
+    "code": 3
+  },
+  {
+    "case": "extension",
+    "code": 0
+  },
+  {
+    "case": "open_crossing",
+    "code": -1
+  }
+]

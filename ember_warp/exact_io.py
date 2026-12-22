@@ -106,7 +106,9 @@ def _check_refs(pool: Soup, attrs: Data, bad: wp.array[int]):
         end = pool.rings[i + 1].start
     count = pool.planes.shape[0]
     if (
-        r.start < 0
+        attrs.flip[i] < 0
+        or attrs.flip[i] > 1
+        or r.start < 0
         or end > pool.edges.shape[0]
         or end < r.start
         or (i == 0 and r.start != 0)

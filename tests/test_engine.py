@@ -117,3 +117,42 @@ def test_attribute_import(device):
     for material in (np.full(12, 0.5), np.full(12, 1 << 40)):
         with pytest.raises(ValueError):
             ew.import_triangles(v, f, device=device, material=material)
+
+
+def test_quarantine(device):
+    """Remove only zero-area contributions and preserve the closed, attributed remainder."""
+    v, f = integration()[0]
+    raw = np.vstack([f[:2], [0, 0, 0], f[2:]])
+    with pytest.raises(ew.GeometryError, match="collapsed"):
+        ew.import_triangles(v, raw, device=device)
+    with pytest.raises(ew.GeometryError, match="UNVERIFIED_PWN"):
+        ew.import_triangles(v, raw[:-1], device=device, quarantine=True)
+    mesh = ew.import_triangles(v, raw, device=device, quarantine=True, material=np.arange(13))
+    np.testing.assert_array_equal(mesh.quarantined.numpy(), [2])
+    np.testing.assert_array_equal(mesh.face.numpy(), np.delete(np.arange(13), 2))
+    np.testing.assert_array_equal(mesh.material.numpy(), mesh.face.numpy())
+    ew.verify(mesh)
+    arrays = mesh.numpy()
+    arrays["flip"][0] = -1
+    with pytest.raises(ew.GeometryError, match="INVALID_INPUT"):
+        ew.import_exact(**arrays, device=device)
+
+
+def test_certificate(device):
+    """Reject duplicate coverage, winding two, crossings and inward-only components for direct emission."""
+    from cases.fixtures import nested, reverse, soup
+
+    a, b = integration()
+    for shape, want in [
+        (a, True),
+        (soup([a, a]), False),
+        (reverse(a), False),
+        (nested()[0], False),
+        (soup([a, b]), False),
+    ]:
+        mesh = ew.import_triangles(*shape, device=device)
+        certified = ew.certify(mesh)
+        require(certified.stats["unit_boundary"] == want, "wrong unit-boundary decision")
+        result = ew.arrange(ew.bind([certified]))
+        require((result.stats["direct_faces"] > 0) == want, "wrong shortcut decision")
+        compare(decode(result.numpy()), reference([shape]))

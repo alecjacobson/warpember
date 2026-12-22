@@ -173,15 +173,22 @@ def check(figure, device, out):
         return """Three translated tetrahedra share part of the plane z = 0. Both priority orders B₁, A, B₂ and A, B₂, B₁ produced one owner per region. The rational overlay found no duplicate interior or uncovered region. Both orders retained a region with counts (1, 2) and the same oriented A − B surface."""
     if figure == 9:
         refs.test_invalid_swaps(device)
-        return """The port uses symbolic axis paths and an exact ray rescue. This test checks line proposals directly. It does not reproduce a clipped general path or reconnect separated intervals.
+        from tests.test_paper import path_records
 
-| Defining planes on z = 1 | Normal determinant | Accepted interior hit |
-| --- | ---: | --- |
-| y = 2 and y = 1 | 0 | No |
-| x = 5 and y = 1 | 1 | No, outside the square |
-| x = 1 and y = 1 | 1 | Yes |
+        records = path_records(device)
+        (out / "path-events.json").write_text(json.dumps(records, indent=2) + "\n")
+        text = """The finite-path solver exchanged one plane at a time in the box [0, 4]³. From (1, 1, 1), the first swap to x + y = 6 would reach (5, 1, 1) outside the node. Clipping produced exit and entry points (4, 1, 1) and (4, 2, 1). The path reconnected along x = 4 when the wall was clear and was rejected after adding a face there.
 
-The [notch paths](cells.json) show a connected alternative for regular cells."""
+| Proposal | Detected outcome |
+| --- | --- |
+| Interior | Accepted |
+| Singular intermediate | Rejected |
+| Same-wall reconnect | Accepted with one connector |
+| Unsafe connector | Rejected |
+
+The [segment event records](path-events.json) retain the signed codes. Open crossings contribute ±1, final endpoint events use ±2, ambiguous contacts return 3 and misses return 0. An edge, a bend on the surface and an in-plane contact were rejected. An in-plane extension outside the face missed.\n"""
+
+        return text + "\nThe [notch paths](cells.json) also illustrate the default symbolic axis variant."
     if figure == 10:
         meshes = sliver()
         geometry.test_subgrid_sliver(device, True)
@@ -190,9 +197,21 @@ The [notch paths](cells.json) show a connected alternative for regular cells."""
             indicator=ew.INTERSECTION,
             config=ew.Config(max_depth=0, fast_trace=False),
         )
-        pieces = geometry.checked(result, select(reference(meshes), all), True)
+        expected = reference(meshes)
+        target = select(expected, all)
+        pieces = geometry.checked(result, target, True)
         cap = [p for p in pieces if p.support == (0, 0, 1, -(1 << 24))]
-        return f"""At m = 2²⁴, the top patch has area {axial_area(cap)} and winding vectors (0, 1) and (1, 1). No integer vertical line passes through its interior. The intersection volume is {volume(pieces)}. The forced corner-ray run classified {result.stats["rescues"]} cells with formal perturbations and matched the same independent overlay as the local path."""
+        finite = ew.arrange(
+            bind_inputs(meshes, None, device),
+            config=ew.Config(paper_only=True, fast_trace=False, threshold=4, max_depth=3),
+        )
+        geometry.checked(finite, expected)
+        geometry.checked(ew.select(finite, ew.INTERSECTION), target, True)
+        stats = finite.stats
+        require(stats["paper_shifted"] > 0 and stats["rescues"] == 0, "Missing finite shifted witness")
+        return f"""At m = 2²⁴, the top patch has area {axial_area(cap)} and winding vectors (0, 1) and (1, 1). No integer vertical line passes through its interior. The intersection volume is {volume(pieces)}. The forced corner-ray run classified {result.stats["rescues"]} cells with formal perturbations and matched the same independent overlay as the local path.
+
+The finite-path solver classified {stats["cells"]} cells after subdivision. It used {stats["paper_shifted"]} shifted-plane witnesses and {stats["paper_axis"]} axis witnesses, with no symbolic corner rays. Both the arrangement and the selected intersection agreed with the rational overlay."""
     if figure == 11:
         rows = refs.shortcut_records(device)
         text = "Only the selected unit-jump boundary was certified. Each result was compared with the unpruned rational overlay.\n\n| Input | Enabled | Direct faces | Candidate pairs |\n| --- | --- | ---: | ---: |\n"
