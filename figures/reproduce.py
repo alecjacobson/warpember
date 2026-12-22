@@ -44,7 +44,7 @@ TITLES = [
     "Coincident caps",
     "Native tessellation",
 ]
-VARIANTS = ["all", "variance", "no_shortcuts", "no_fast_trace", "no_prune", "median", "midpoint"]
+VARIANTS = ["all", "variance", "no_shortcuts", "no_fast_trace", "no_prune", "median", "midpoint", "finite", "shifted"]
 SUBDIVISION = ("reference_ms", "choose_ms", "split_ms")
 LEAF = ("classify_ms", "bsp_ms", "emit_ms")
 
@@ -67,8 +67,17 @@ def read_logs(inputs):
     for item in inputs:
         path = Path(item)
         paths.extend(sorted(path.rglob("raw.jsonl")) if path.is_dir() else [path])
+        if path.is_dir():
+            paths.extend(sorted(path.rglob("measured-*/steps.jsonl")))
     locations = dict.fromkeys(p.resolve() for p in paths)
+    repeated = {
+        path.parents[3]
+        for path in locations
+        if path.name == "steps.jsonl" and path.parents[2].name == "milling-repeated"
+    }
     for path in locations:
+        if path.parent.parent in repeated and path.parent.name in {"milling", "milling-cpu", "milling-cuda"}:
+            continue
         if path.parent.name == "milling" and (path.parent.parent / "milling-cpu" / "raw.jsonl").resolve() in locations:
             continue
         data = path.read_bytes()
@@ -77,6 +86,9 @@ def read_logs(inputs):
         for line in data.splitlines():
             if line.strip():
                 row = json.loads(line)
+                if path.name == "steps.jsonl" and row.get("suite") == "milling":
+                    phase, rep = path.parent.name.rsplit("-", 1)
+                    row.update(phase=phase, repetition=int(rep) - 1, reps=7)
                 row["_artifacts"] = [path.parent / row[key] for key in ("render", "timeline") if row.get(key)]
                 # Public evidence for these mixed-license composites is
                 # numeric. A user-generated run elsewhere may link the PNG.
@@ -88,6 +100,24 @@ def read_logs(inputs):
                     row["_artifacts"] = [path]
                 records.append(row)
     return records, sources
+
+
+def milling_series(records):
+    """Check each repeated tool and workpiece before plotting per-step medians."""
+    samples = defaultdict(list)
+    for row in records:
+        if row.get("suite") == "milling" and successfully_measured(row):
+            samples[row["device"], row["step"]].append(row)
+    groups = defaultdict(list)
+    for (device, step), batch in sorted(samples.items()):
+        reps = batch[0].get("reps", 1)
+        if sorted(row.get("repetition", 0) for row in batch) != list(range(reps)):
+            raise ValueError(f"Missing or overlapping milling samples at {device} step {step}")
+        for field in ("digest", "tool_hash", "stock_hash"):
+            if len({r[field] for r in batch}) != 1:
+                raise ValueError(f"Changed {field} at {device} step {step}")
+        groups[device, f"×{reps}"].append((step + 1, float(np.median([r["ms"] for r in batch]))))
+    return groups
 
 
 def successfully_measured(row):
@@ -332,11 +362,7 @@ def plot(index, refs, records, results, output):
             if name == "Float Mesh Arrangements":
                 name += " (partial)"
             ax.scatter(*zip(*points), s=7, alpha=0.7, label=name)
-        groups = defaultdict(list)
-        for r in records:
-            if r.get("suite") == "milling" and successfully_measured(r):
-                groups[(r["device"], r.get("fidelity", "unknown"))].append((r["step"] + 1, r["ms"]))
-        for key, items in groups.items():
+        for key, items in milling_series(records).items():
             ax.scatter(
                 *zip(*sorted(items)),
                 label="Warp " + " ".join(key),
@@ -364,7 +390,7 @@ def plot(index, refs, records, results, output):
                         values[label].append(np.median([s["of_total_percent"][key] for s in r["profiles"]]))
             unit = "Share of resident time (%)"
         else:
-            labels += ["literal median", "midpoint"]
+            labels += ["literal median", "midpoint", "finite paths", "finite shifted only"]
             for (device, kind, variant), cases in results.items():
                 if variant not in VARIANTS:
                     continue
@@ -458,7 +484,15 @@ def reproduce(figures="1-26", include_threshold=False, inputs=(), out="runs/figu
     md = [
         "# EMBER evidence ledger",
         "",
-        "Historical marks are CPU reference values. A measured reconstruction uses different inputs or assumptions.",
+        (
+            "The [machine-readable ledger](ledger.json) includes source hashes, timing intervals and every failed attempt. "
+            "Historical marks are CPU reference values. The Warp trials use reconstructed inputs or conventions."
+        ),
+        "",
+        (
+            "Counts include repeated trials. Geometry fixtures have no timed samples. "
+            "Each input that fails on multiple runs contributes a failure in each series."
+        ),
         "",
         "| Figure | Topic | Input | Geometry | Measured samples | Failures | Artifact |",
         "| --- | --- | --- | --- | ---: | ---: | --- |",
@@ -482,6 +516,11 @@ def reproduce(figures="1-26", include_threshold=False, inputs=(), out="runs/figu
         renders = sorted(
             {os.path.relpath(file, out) for r in assigned_records for file in r["_artifacts"] if file.is_file()}
         )
+        if index == 14 and any(r.get("reps") == 7 for r in measured):
+            for directory in inputs:
+                base = Path(directory) / "milling-repeated"
+                if (base / "medians.png").is_file():
+                    renders.append(os.path.relpath(base / "medians.png", out))
         files = ([artifact] if artifact else []) + (["17-crop.png"] if index == 17 else []) + renders
         if index == 18:
             files.extend(block_plot(results, out))
@@ -500,10 +539,18 @@ def reproduce(figures="1-26", include_threshold=False, inputs=(), out="runs/figu
                 "artifacts": files,
             }
         )
-        links = ", ".join(
-            f"[{Path(x).parent.name if x.endswith('raw.jsonl') else Path(x).stem}{' GPU' if 'cuda' in x and x.endswith('.png') else ''}]({x})"
-            for x in files
-        )
+        links = []
+        for file in files:
+            path = Path(file)
+            label = path.parent.name if path.name == "raw.jsonl" else path.stem
+            if path.suffix == ".png" and "cuda" in path.parent.name:
+                label += " GPU"
+            if path.parent.name.endswith("-fused"):
+                label += " fused"
+            if path.stem == "timeline":
+                label += f" ({path.parent.name})"
+            links.append(f"[{label}]({file})")
+        links = ", ".join(links)
         md.append(
             f"| {index} | {name} | {', '.join(fidelity) or 'pending'} | {', '.join(checks) or 'pending'} | "
             f"{len(measured)} | {sum(failures.values())} | {links or '—'} |"

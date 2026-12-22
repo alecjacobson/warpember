@@ -203,3 +203,34 @@ class TestReporting(unittest.TestCase):
                 (subdir / "raw.jsonl").write_text(json.dumps({"suite": "milling", "source": name}))
             rows, _ = read_logs([directory, subdir])
             self.assertEqual([r["source"] for r in rows], ["milling-cpu", "milling-cuda"])
+
+
+def test_repeated_milling():
+    """Use per-step medians across seven complete trajectories and reject digest drift."""
+    from figures.reproduce import milling_series
+
+    runs = REPO / "evidence" / "milling-repeated"
+    records, _ = read_logs([runs])
+    curves = milling_series(records)
+    np.testing.assert_equal({key: len(v) for key, v in curves.items()}, {("cpu", "×7"): 270, ("cuda:0", "×7"): 270})
+    summary = json.loads((runs / "summary.json").read_bytes())
+    for (device, _), points in curves.items():
+        np.testing.assert_allclose(np.median([y for x, y in points]), summary[device.split(":")[0]]["median_step_ms"])
+    records[0]["digest"] = "changed"
+    with np.testing.assert_raises_regex(ValueError, "Changed digest"):
+        milling_series(records)
+
+
+def test_rejected_pairs():
+    """Keep strict pair rejections separate and compare the explicit quarantine runs."""
+    path = REPO / "bench" / "evidence" / "preflight-cpu" / "imports.jsonl"
+    expected = [r["case_id"] for r in map(json.loads, path.read_text().splitlines()) if r["status"] != "OK"]
+    keys = ("case_id", "snapped_hash", "digest", "sampled_patches")
+    reports = []
+    for name in ("diagnostic", "diagnostic-cuda"):
+        path = REPO / "evidence" / name / "diagnostic.jsonl"
+        records = list(map(json.loads, path.read_text().splitlines()))
+        np.testing.assert_equal([r["case_id"] for r in records], expected)
+        np.testing.assert_equal([r["status"] for r in records], ["OK"] * 12)
+        reports.append([[r[k] for k in keys] for r in records])
+    np.testing.assert_equal(*reports)
