@@ -172,3 +172,24 @@ The [paired comparison](../evidence/accelerated/progress.json) requires unchange
 The [reuse estimate](../evidence/accelerated/reuse.json) adds the measured time to prepare two indexes and one plan, divided by the number of calls, to each pair's median synchronized solve time. It then takes the geometric mean across accepted pairs. These estimates combine separate measurements and exclude input conversion, output downloads and verification.
 
 The [scheduling experiment](../evidence/accelerated/scheduling.csv) compares the same groups on the [preceding solver](https://github.com/alecjacobson/warpember/tree/bf704c8/evidence/distinct), [two-segment trial](https://github.com/alecjacobson/warpember/commit/df118ab) and [final four-segment implementation](https://github.com/alecjacobson/warpember/tree/9fba88c). Use the single-pass protocol on each revision. The table retains every device time from the trial, with two warmups and seven measured samples per row, and the group medians for the other two revisions. The ordered case IDs, output digests, counts and triangle totals matched in each group. Divide summed triangle counts by the sum of the group medians in milliseconds and then by 1,000 to get millions of triangles per second. The extra 20 trial batches used the same cooperative GPU lock. The four-core quota recorded no throttling across 483 periods.
+
+## Isolated CUDA stage costs
+
+Run each [profiling batch](../bench/stages.py) on an idle GPU in its own exclusive window. Use a new output directory. Supply the same inputs and environment as the indexed timing series above.
+
+```bash
+for i in {0..19}; do
+    uv run python -m bench.stages --out runs/profile --batch "$i" || break
+done
+uv run python -m bench.stage_report --out runs/profile
+```
+
+Recompute the [committed summary](../evidence/stages/) offline with `uv run python -m bench.stage_report --out evidence/stages`. It checks the source and raw log hashes, ordered rows, import errors, geometry digests, depths, trial counts and event samples. Each accepted row has three schedules.
+
+- The intact indexed graph uses a device condition to skip the first 16 rounds when the queue starts empty.
+- An experimental capture on the same plan launches those 16 rounds unconditionally. Each kernel still checks its own queue. Both schedules keep the subsequent device loop for deeper cuts.
+- The instrumented graph separates cross contacts, partitioning, classification and publication. Record an event after each stage on the same stream. The complete sequence gets a single output check each trial.
+
+The two intact schedules alternate order by row and repetition. The instrumented run comes last. Each series includes two warmups and seven timed trials. All 27 results must match the control byte for byte. Validation, preparation and host synchronization after the stop event are outside the event intervals. The four separate graph launches can add overhead. Use the intact timings for latency comparisons.
+
+The report takes per-pair medians and resamples pairs 2,000 times with seed 3530181 for the 95% interval on the geometric mean of control time divided by trial time. The cost model assigns each pair's intact time in proportion to its four stage medians, reduces the specified costs, then takes the geometric mean over pairs. It assumes the other stages are unaffected. These scenarios are estimates.
