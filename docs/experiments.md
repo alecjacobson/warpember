@@ -70,3 +70,60 @@ uv run python -m bench.consistency --out runs/paired
 ## Machine and resource scope
 
 The saved measurements used a four-core CPU quota, an AMD EPYC 9B45 host and an NVIDIA RTX PRO 6000 Blackwell MIG 2g.48gb slice. GPU benchmarks ran under a cooperative exclusive lock with activity checks. Correctness work used a shared lock. No unrelated GPU activity was visible during preflight. Process queries were permission-limited, so hardware-wide isolation could not be established. Exclusive GPU access did not reserve CPU time. Each benchmark family records CPU throttling metadata in its manifests or summaries. Results include the cost of Python scheduling. They describe this hardware and port only.
+
+## Resident CUDA pair campaign
+
+Use the pinned indexed inputs from the [historical scope](#inputs-and-historical-scope). Every batch writes a new directory. The exact solver uses Warp conditional graph nodes, which require CUDA 12.4 or newer. The full comparison also reads the earlier survey, CPU and CUDA comparison, latency and policy logs.
+
+The geometry checks regenerate the established CUDA subdivision result for each strict success, require its saved digest, run the pair plan twice, and compare the oriented coverage and ordered winding labels of every ring. The tests also include an independent rational oracle for 1,000 small pairs. These commands run one bounded job per batch.
+
+```bash
+for i in {0..49}; do
+    uv run python -m bench.resident_check --batch "$i" --out runs/resident-check || break
+done
+for i in {0..9}; do
+    uv run python -m bench.resident_oracle --batch "$i" --out runs/resident-oracle || break
+done
+```
+
+Reserve an idle device for each timing batch, including warm-ups. Timing uses the ordered pair list shuffled with seed 3530181. A separate diagnostic explicitly removes zero-area faces on the twelve rejected cases. It requires agreement with the archived exclusions and checks the resulting exact boundaries.
+
+```bash
+for i in {0..19}; do
+    uv run python -m bench.resident_time --batch "$i" --out runs/resident-time || break
+done
+uv run python -m bench.resident_quarantine --out runs/resident-time/quarantine.json
+```
+
+Recheck the published results offline with the commands below. Replace `evidence` with `runs` for the first three commands to summarize a new run. The report command rebuilds the CSV and SVG from the checked-in evidence.
+
+```bash
+uv run python -m bench.resident_check --summary --out evidence/resident-check
+uv run python -m bench.resident_oracle --out evidence/resident-oracle
+uv run python -m bench.resident_time --summary --out evidence/resident-time --checks evidence/resident-check
+uv run python -m bench.resident_report
+```
+
+### Conditional graph diagnostics
+
+[The diagnostic runner](../bench/resident_memcheck.py) uses a fresh process for each allocator mode. Keep instrumentation separate from timing. The one-counter reproducer uses only Warp, including one captured while loop with a single write to the condition. `sync-loop` adds a device synchronization before launch.
+
+```bash
+compute-sanitizer --tool memcheck --error-exitcode 42 uv run python -m bench.resident_memcheck unpooled
+compute-sanitizer --tool memcheck --track-stream-ordered-races no --error-exitcode 42 uv run python -m bench.resident_memcheck pooled
+compute-sanitizer --tool memcheck --error-exitcode 42 uv run python -m bench.resident_memcheck sync-loop
+uv run python -m bench.resident_memcheck stress
+```
+
+The pooled command checks addresses with stream-order diagnostics disabled. It cannot clear a stream-order finding. To investigate the outstanding report, run `loop` and `pooled` with the default stream-order checks in separate processes. See [issue 41](https://github.com/alecjacobson/warpember/issues/41).
+
+### Replace the operands on the device
+
+The additional [replacement pass](../bench/resident_replace.py) uses the verified timing and geometry records to size the workspace and check results. It binds both operand orders, evaluates B − A, then times a device copy of A and B plus a complete A − B graph launch. Each timing batch needs the same idle-device conditions as the main campaign.
+
+```bash
+for i in {0..9}; do
+    uv run python -m bench.resident_replace --out runs/resident-replace --batch "$i" || break
+done
+uv run python -m bench.resident_replace --out runs/resident-replace
+```
