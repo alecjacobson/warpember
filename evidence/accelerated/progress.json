@@ -1,0 +1,38 @@
+{
+  "previous_csv_sha256": "c7125871708413ba4d89787192eaf96e10f3552869628aaabd90209977f03c47",
+  "accepted": 988,
+  "rejected": 12,
+  "resident_ms": {
+    "geometric_speedup": 1.250658002524404,
+    "paired_interval95": [
+      1.2457830312380338,
+      1.255891031934055
+    ],
+    "faster": 988,
+    "slower": 0,
+    "slowest_relative_case": "pair-0541",
+    "max_new_over_old": 0.9901885645010406
+  },
+  "replace_ms": {
+    "geometric_speedup": 1.2308247671589903,
+    "paired_interval95": [
+      1.226368589682676,
+      1.2356304179771243
+    ],
+    "faster": 988,
+    "slower": 0,
+    "slowest_relative_case": "pair-0541",
+    "max_new_over_old": 0.9943169374918353
+  },
+  "indexed_ms": {
+    "geometric_speedup": 1.0952464522429495,
+    "paired_interval95": [
+      1.093743130779515,
+      1.0967333134649258
+    ],
+    "faster": 987,
+    "slower": 1,
+    "slowest_relative_case": "pair-0582",
+    "max_new_over_old": 1.015232837183141
+  }
+}
