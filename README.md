@@ -4,7 +4,7 @@ Exact Boolean operations on oriented triangle soups, implemented in NVIDIA Warp 
 
 **Exactness starts at the integer grid.** A cut vertex is the intersection of three integer planes. Native output is a collection of convex rings with signed plane references, source IDs and winding counts on both sides. T-junctions are allowed. You can subtract another tool from the result without rounding any intersections.
 
-[Figures 1–26](figures/results/README.md) · [CPU and CUDA](evidence/comparison/README.md) · [Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
+[Resident CUDA performance](evidence/resident-time/README.md) · [Figures 1–26](figures/results/README.md) · [CPU and CUDA](evidence/comparison/README.md) · [Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
 
 [![Plate and architectural model before and after subtraction](bench/evidence/gallery-cuda1-1/fig01-1.png)](bench/README.md#figure-1-and-figure-15)
 
@@ -77,12 +77,14 @@ The [implementation notes](docs/algorithm.md) cover signs, exact bounds, layout,
 
 ## Results
 
-We ran all 1,000 ordered pairs from the authors’ supplement. On **988 pairs**, both Warp backends produced a verified closed boundary. Of those results, 986 matched byte for byte. The other two had different subdivisions and passed full exact comparisons of oriented coverage and winding labels. **Twelve pairs failed strict input checks** when triangles collapsed during quantization. A separate opt-in experiment removed those faces and passed on both devices. The original failures remain in the [case table](evidence/comparison/paired.csv).
+The [CUDA pair graph](evidence/resident-time/README.md) measured **0.729 ms geometric mean and 32.25 million input triangles/s** across 988 strict successes. Figure 13 reports 1.6 ms and about 15 million triangles/s for parallel C++ on a different machine. Replacing the inputs on the device before each launch measured 0.769 ms. Fresh host calls through download measured 5.65 ms geometrically. All 988 CUDA outputs matched the [exact oriented coverage and ordered winding labels](evidence/resident-check/README.md) of the previous solver. The paired resident speedup over the previous Warp CUDA implementation was 312.8×.
+
+In the original subdivision study we ran all 1,000 ordered pairs from the authors’ supplement. On **988 pairs**, both Warp backends produced a verified closed boundary. Of those results, 986 matched byte for byte. The other two had different subdivisions and passed full exact comparisons of oriented coverage and winding labels. **Twelve pairs failed strict input checks** when triangles collapsed during quantization. A separate opt-in experiment removed those faces and passed on both devices. The original failures remain in the [case table](evidence/comparison/paired.csv).
 
 | Study | What the measurements establish |
 | --- | --- |
 | [Exact verification](evidence/verification.md) | 1,000 seeded scenes on each backend passed the independent rational oracle. Fixtures include nested and reversed shells, coincident faces, signed winding jumps and sub-grid slivers. |
-| [Pair latency](evidence/latency/README.md) | The seven-repetition CUDA series had a 225.14 ms median and a 763.88 ms 95th percentile across successful cases. Every output digest matched the separate survey. |
+| [Earlier subdivision latency](evidence/latency/README.md) | The seven-repetition CUDA series had a 225.14 ms median and a 763.88 ms 95th percentile across successful cases. Every output digest matched the separate survey. |
 | [Matched devices](evidence/comparison/README.md) | Across paired single samples the geometric mean CPU time was 4.99× the CUDA time. Four cases were faster on CPU. |
 | [Milling](evidence/milling/README.md) | The reconstructed cutter sequence passed an independent cumulative comparison at every step. Eighteen full 270-step trajectories matched those buffers. |
 | [Controls](evidence/policy/README.md) | The local BSP took longer than classification on 21 of 23 profiled cases. All 65 distinct policy outputs passed exact overlays. |
@@ -93,7 +95,7 @@ These experiments used a four-core CPU quota and an RTX PRO 6000 Blackwell MIG s
 
 ### Reproduction limits
 
-The subtraction convention is inferred from the secondary runner. The drill, some scene placements and cameras are reconstructions. [Historical CPU timings and digitized coordinates](ember-paper-targets.json) remain separate from this port’s measurements. A literal reference rerun requires [original inputs, executables and hardware](https://github.com/alecjacobson/warpember/issues/25). [Hardware profiling](https://github.com/alecjacobson/warpember/issues/26) needs access to performance counters. No direct speedup over the paper is claimed.
+The subtraction convention is inferred from the secondary runner. The drill, some scene placements and cameras are reconstructions. [Historical CPU timings and digitized coordinates](ember-paper-targets.json) remain separate from this port’s measurements. A literal reference rerun requires [original inputs, executables and hardware](https://github.com/alecjacobson/warpember/issues/25). [Hardware profiling](https://github.com/alecjacobson/warpember/issues/26) needs access to performance counters. The paper comparison uses historical aggregates. [Pooled stream-order diagnostics](https://github.com/alecjacobson/warpember/issues/41) remain unresolved under Compute Sanitizer.
 
 Rebuild the [figure ledger](figures/results/README.md) and the paired comparison without downloading any mesh assets.
 

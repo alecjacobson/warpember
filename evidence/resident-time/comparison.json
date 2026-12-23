@@ -1,0 +1,100 @@
+{
+  "strict_successes": 988,
+  "resident_geomean_ms_interval95": [
+    0.708938477203997,
+    0.7493618281401794
+  ],
+  "under_paper_geomean": 939,
+  "faster_than_previous_cuda": 988,
+  "paper_geomean_divided_by_resident": 2.195323804604921,
+  "throughput_divided_by_paper": 2.14983588367317,
+  "slowest": [
+    {
+      "case_id": "pair-0013",
+      "status": "OK",
+      "nA": 2692,
+      "nB": 81152,
+      "resident_ms": 5.911647796630859,
+      "wall_ms": 5.922286,
+      "fresh_ms": 11.923271999999999,
+      "previous_ms": 1052.6173095703125,
+      "speedup": 178.0581905048903,
+      "rings": 18217,
+      "splits": 21436,
+      "levels": 29,
+      "rescues": 0,
+      "retries": 0
+    },
+    {
+      "case_id": "pair-0202",
+      "status": "OK",
+      "nA": 49042,
+      "nB": 68554,
+      "resident_ms": 5.111231803894043,
+      "wall_ms": 5.127526,
+      "fresh_ms": 14.498399,
+      "previous_ms": 1086.756591796875,
+      "speedup": 212.62126890213014,
+      "rings": 60251,
+      "splits": 17501,
+      "levels": 17,
+      "rescues": 0,
+      "retries": 0
+    },
+    {
+      "case_id": "pair-0566",
+      "status": "OK",
+      "nA": 62390,
+      "nB": 4780,
+      "resident_ms": 5.087296009063721,
+      "wall_ms": 5.108886,
+      "fresh_ms": 14.806028999999999,
+      "previous_ms": 616.1997680664062,
+      "speedup": 121.1252042280538,
+      "rings": 76325,
+      "splits": 29215,
+      "levels": 19,
+      "rescues": 0,
+      "retries": 0
+    },
+    {
+      "case_id": "pair-0695",
+      "status": "OK",
+      "nA": 91440,
+      "nB": 7834,
+      "resident_ms": 4.1631999015808105,
+      "wall_ms": 4.184807,
+      "fresh_ms": 14.036499,
+      "previous_ms": 1003.1422119140625,
+      "speedup": 240.9546107870436,
+      "rings": 73332,
+      "splits": 19778,
+      "levels": 39,
+      "rescues": 0,
+      "retries": 0
+    },
+    {
+      "case_id": "pair-0974",
+      "status": "OK",
+      "nA": 32712,
+      "nB": 50150,
+      "resident_ms": 3.976576089859009,
+      "wall_ms": 4.000737,
+      "fresh_ms": 12.609331,
+      "previous_ms": 676.432373046875,
+      "speedup": 170.10421975123282,
+      "rings": 54234,
+      "splits": 22405,
+      "levels": 24,
+      "rescues": 0,
+      "retries": 0
+    }
+  ],
+  "diagnostic_exclusions": 298,
+  "modified_population_including_residuals": {
+    "p50_ms": 0.688400000333786,
+    "p95_ms": 1.5637632250785825,
+    "geomean_ms": 0.7286227003829588,
+    "triangles_per_second": 32127074.069082998
+  }
+}
