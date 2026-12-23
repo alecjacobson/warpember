@@ -158,3 +158,15 @@ uv run python -m bench.accelerated --summary --out evidence/accelerated
 uv run python -m bench.resident_oracle --both --out evidence/accelerated-oracle
 uv run python -m bench.accelerated_report
 ```
+
+To reproduce the comparison against the preceding release, use its [published case table](https://github.com/alecjacobson/warpember/blob/bf704c8/evidence/accelerated/pairs.csv). From a checkout containing that commit, run the following commands.
+
+```bash
+mkdir -p runs
+git show bf704c8:evidence/accelerated/pairs.csv > runs/previous.csv
+uv run python -m bench.accelerated_report --previous runs/previous.csv
+```
+
+The [paired comparison](../evidence/accelerated/progress.json) requires unchanged pair order, sizes, acceptance and split counts. For each series it computes the geometric mean of old time divided by new time. The 95% interval resamples pairs 2,000 times with seed 3530181. This comparison uses our own CUDA runs on the same MIG slice. The paper supplies only its historical aggregate.
+
+The [reuse estimate](../evidence/accelerated/reuse.json) adds the measured time to prepare two indexes and one plan, divided by the number of calls, to each pair's median synchronized solve time. It then takes the geometric mean across accepted pairs. These estimates combine separate measurements and exclude input conversion, output downloads and verification.

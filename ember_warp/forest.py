@@ -165,18 +165,15 @@ def _shallow_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int)
     block, thread = wp.tid()
     # Each clip adds at most one edge. During the first four rounds
     # a triangle has at most six corners, leaving two of eight lanes for
-    # its segment endpoints. Issue two independent jobs in one warp.
-    # The two eight-lane halves of each group test the primary and
-    # transverse planes simultaneously. Only the first half emits.
-    group = thread >> 4
-    transverse = (thread & 8) != 0
+    # its segment endpoints. Issue four independent jobs in one warp.
+    group = thread >> 3
     lane = thread & 7
     size = f.levels[step]
     if size > f.jobs.shape[0] // 2:
         return
     if block == 0 and thread == 0:
         f.totals[6] += int(size != 0)
-    for index0 in range(2 * block, size, 2 * stride):
+    for index0 in range(4 * block, size, 4 * stride):
         t = index0 + group
         # Keep the warp converged at tile operations. A partial final
         # group reads a real job and never publishes any work.
@@ -184,7 +181,9 @@ def _shallow_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int)
         node, chosen, test, use_test = _target(f, job[0])
         plane = job[1]
         r = f.cells.rings[node]
-        active = chosen == plane and t < size and not transverse
+        # Reserve space as soon as the winner is known. Both candidate
+        # chords use the same bound, so their signs need not be ready.
+        active = chosen == plane and t < size
         # A clipped cycle keeps at most every edge plus one chord.
         count = 2 * (r.n + 1)
         first = int(0)
@@ -202,22 +201,25 @@ def _shallow_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int)
             e0 = plane
             e1 = job[lane - 4]
         z = int(0)
+        other = int(0)
         if e0 != 0:
-            axis = wp.where(transverse, test, chosen)
-            if wp.where(transverse, use_test, plane == chosen or lane >= 6):
-                z = det4(f.cells.planes, r.s, e0, e1, axis)
+            if plane == chosen or lane >= 6:
+                z = det4(f.cells.planes, r.s, e0, e1, chosen)
+            if use_test:
+                other = det4(f.cells.planes, r.s, e0, e1, test)
         word = wp.uint64(int(z < 0) + 2 * int(z > 0)) << wp.uint64(thread * 2)
-        codes = wp.tile_sum(wp.tile(word))[0] >> wp.uint64(32 * group)
-        top = codes >> wp.uint64(16)
+        extra = wp.uint64(int(other < 0) + 2 * int(other > 0)) << wp.uint64(thread * 2)
+        codes = wp.tile_sum(wp.tile(word))[0] >> wp.uint64(16 * group)
+        top = wp.tile_sum(wp.tile(extra))[0] >> wp.uint64(16 * group)
         if (top & wp.uint64(0x555)) != wp.uint64(0) and (top & wp.uint64(0xAAA)) != wp.uint64(0):
             cut = test
             codes = top
         side_a = int((codes >> wp.uint64(13)) & wp.uint64(1)) - int((codes >> wp.uint64(12)) & wp.uint64(1))
         side_b = int((codes >> wp.uint64(15)) & wp.uint64(1)) - int((codes >> wp.uint64(14)) & wp.uint64(1))
-        if cut != plane and (thread & 15) == 0 and t < size:
+        if cut != plane and lane == 0 and t < size:
             _route(f, node, job, cut, side_a, side_b, next_step, cur)
-        left = wp.tile(first)[16 * group]
-        start = wp.tile(offset)[16 * group]
+        left = wp.tile(first)[8 * group]
+        start = wp.tile(offset)[8 * group]
         if left + 1 >= f.cells.rings.shape[0] or start > f.cells.edges.shape[0] - count:
             wp.atomic_max(f.totals, 1, 3)
             wp.atomic_max(f.levels, next_step, _FAILED)
@@ -417,7 +419,7 @@ def partition(cuts, f, corners):
         # between each pair of launches. The last two slots alternate
         # for as many additional levels as the geometry requires.
         for i in range(16):
-            level(i, i + 1, 1536 if i < 8 else 512)
+            level(i, i + 1, 1024 if i < 8 else 384)
 
     def step():
         for cur in range(2):

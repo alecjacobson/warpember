@@ -1,7 +1,10 @@
 """Join paired CUDA measurements, validate the solver revision and graph latency and throughput."""
 
+import argparse
 import csv
+import io
 import json
+from pathlib import Path
 
 import numpy as np
 
@@ -51,7 +54,9 @@ def _plot(data, labels, rates, reference):
         latency.step(x, np.arange(1, len(x) + 1) / len(x), where="post", color=color, label=name, lw=2.1)
     target = reference["reported_geomean_ms"]["EMBER"]
     latency.axvline(target, color=gray, ls="--", lw=1.1)
-    latency.text(target * 1.08, 0.60, "CPU mean\n1.6 ms", color=gray, fontsize=9)
+    latency.text(target * 1.08, 0.60, "Paper CPU\n1.6 ms", color=gray, fontsize=9)
+    latency.axvline(target / 10, color=gray, ls=":", lw=1)
+    latency.text(target / 10 * 0.92, 0.34, "10× goal\n0.16 ms", color=gray, ha="right", fontsize=9)
     latency.legend(loc="upper left", frameon=False, fontsize=9, labelcolor=ink)
     throughput.set_xlim(0, 1.21 * max(rates))
     throughput.set_yticks(range(len(rates)), labels, color=ink)
@@ -75,7 +80,35 @@ def _plot(data, labels, rates, reference):
     plt.close(fig)
 
 
-def main():
+def _progress(previous, rows):
+    """Pair two ordered runs by row, retaining the rejection and split checks."""
+    raw = previous.read_bytes()
+    before = list(csv.DictReader(io.StringIO(raw.decode())))
+    require(len(before) == len(rows), "Changed population")
+    keep = []
+    for old, row in zip(before, rows, strict=True):
+        for key in ("case_id", "nA", "nB", "status"):
+            require(old[key] == str(row[key]), f"Changed {key} at {row['case_id']}")
+        if row["status"] == "OK":
+            require(int(old["splits"]) == row["splits"], f"Changed subdivision at {row['case_id']}")
+            keep.append((old, row))
+    summary = {"previous_csv_sha256": sha(raw), "accepted": len(keep), "rejected": len(rows) - len(keep)}
+    for key in ("resident_ms", "replace_ms", "indexed_ms"):
+        ratio = np.array([float(old[key]) / row[key] for old, row in keep])
+        require(np.all(np.isfinite(ratio) & (ratio > 0)), "Invalid timing ratio")
+        draws = np.random.default_rng(3530181).choice(np.log(ratio), (2000, len(ratio))).mean(axis=1)
+        summary[key] = {
+            "geometric_speedup": float(np.exp(np.log(ratio).mean())),
+            "paired_interval95": np.exp(np.quantile(draws, [0.025, 0.975])).tolist(),
+            "faster": int((ratio > 1).sum()),
+            "slower": int((ratio < 1).sum()),
+            "slowest_relative_case": keep[int(ratio.argmin())][1]["case_id"],
+            "max_new_over_old": float(1 / ratio.min()),
+        }
+    (OUT / "progress.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+
+
+def main(previous=None):
     """Reproduce the per-pair CSV and comparison from audited raw measurements."""
     reference = json.loads((REPO / "ember-paper-targets.json").read_bytes())["fig13"]
     current, _ = _records(OUT, "timings")
@@ -106,6 +139,10 @@ def main():
                 resident_ms=a["medians"]["resident_ms"],
                 replace_ms=a["medians"]["replace_ms"],
                 indexed_ms=b["medians"]["ms"],
+                indexed_wall_ms=b["medians"]["wall_ms"],
+                levels=a["stats"]["levels"],
+                refined=a["stats"]["refined"],
+                rescues=a["stats"]["rescues"],
                 index_setup_ms=sum(b["index_ms"]),
                 plan_setup_ms=sum(step["setup_ms"] for step in b["attempts"]),
                 splits=a["stats"]["bsp_splits"],
@@ -113,6 +150,20 @@ def main():
         rows.append(row)
     good = [r for r in rows if r["status"] == "OK"]
     require(len(good) == 988 and sum(r["nA"] + r["nB"] for r in good) == 25989970, "Changed denominator")
+    if previous is not None:
+        _progress(previous, rows)
+    # Combine the separately measured setup and synchronized worker time
+    # per pair before taking the mean. These are modeled reuse costs.
+    setup = np.array([r["index_setup_ms"] + r["plan_setup_ms"] for r in good])
+    wall = np.array([r["indexed_wall_ms"] for r in good])
+    reuse = {
+        "scope": "After import, two index builds and one plan capture amortized over synchronized launches",
+        "estimated_geomean_ms": {
+            count: float(np.exp(np.log(wall + setup / count).mean())) for count in (1, 2, 4, 8, 16, 32, 64, 128)
+        },
+        "measured_warm_geomean_ms": float(np.exp(np.log(wall).mean())),
+    }
+    (OUT / "reuse.json").write_text(json.dumps(reuse, indent=2, allow_nan=False) + "\n")
     with (OUT / "pairs.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(good[0]), lineterminator="\n")
         writer.writeheader()
@@ -136,4 +187,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous", type=Path, help="Compare with the pairs.csv of a prior solver revision")
+    main(parser.parse_args().previous)
