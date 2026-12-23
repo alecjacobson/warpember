@@ -158,3 +158,17 @@ uv run python -m bench.accelerated --summary --out evidence/accelerated
 uv run python -m bench.resident_oracle --both --out evidence/accelerated-oracle
 uv run python -m bench.accelerated_report
 ```
+
+To reproduce the comparison against the preceding release, use its [published case table](https://github.com/alecjacobson/warpember/blob/bf704c8/evidence/accelerated/pairs.csv). From a checkout containing that commit, run the following commands.
+
+```bash
+mkdir -p runs
+git show bf704c8:evidence/accelerated/pairs.csv > runs/previous.csv
+uv run python -m bench.accelerated_report --previous runs/previous.csv
+```
+
+The [paired comparison](../evidence/accelerated/progress.json) requires unchanged pair order, sizes, acceptance and split counts. For each series it computes the geometric mean of old time divided by new time. The 95% interval resamples pairs 2,000 times with seed 3530181. This comparison uses our own CUDA runs on the same MIG slice. The paper supplies only its historical aggregate.
+
+The [reuse estimate](../evidence/accelerated/reuse.json) adds the measured time to prepare two indexes and one plan, divided by the number of calls, to each pair's median synchronized solve time. It then takes the geometric mean across accepted pairs. These estimates combine separate measurements and exclude input conversion, output downloads and verification.
+
+The [scheduling experiment](../evidence/accelerated/scheduling.csv) compares the same groups on the [preceding solver](https://github.com/alecjacobson/warpember/tree/bf704c8/evidence/distinct), [two-segment trial](https://github.com/alecjacobson/warpember/commit/df118ab) and [final four-segment implementation](https://github.com/alecjacobson/warpember/tree/9fba88c). Use the single-pass protocol on each revision. The table retains every device time from the trial, with two warmups and seven measured samples per row, and the group medians for the other two revisions. The ordered case IDs, output digests, counts and triangle totals matched in each group. Divide summed triangle counts by the sum of the group medians in milliseconds and then by 1,000 to get millions of triangles per second. The extra 20 trial batches used the same cooperative GPU lock. The four-core quota recorded no throttling across 483 periods.

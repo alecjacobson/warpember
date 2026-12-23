@@ -1,0 +1,14 @@
+{
+  "scope": "After import, two index builds and one plan capture amortized over synchronized launches",
+  "estimated_geomean_ms": {
+    "1": 4.305463622840796,
+    "2": 2.2788430428329254,
+    "4": 1.2642768105723408,
+    "8": 0.7553602417065545,
+    "16": 0.4990960210885201,
+    "32": 0.36925935141255967,
+    "64": 0.30293256747923514,
+    "128": 0.2687230508776681
+  },
+  "measured_warm_geomean_ms": 0.23169370624998611
+}

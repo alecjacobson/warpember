@@ -11,6 +11,13 @@ from .tree import LANES, Tree, box_test, first_leaf, schedule
 wp.set_module_options({"enable_backward": False, "fuse_fp": False})
 
 
+# A small batch leaves many SMs idle with one walker per ray. Split
+# those walks at the first two levels. Larger batches already provide
+# sufficient concurrency and retain the single traversal per ray.
+_SPLIT_LIMIT = 16384
+_WALKERS = 4
+
+
 @dataclass(frozen=True)
 class _Workspace:
     queries: Queries
@@ -43,18 +50,60 @@ def allocate(size, device, *, staged=True):
 
 @wp.kernel
 def _queue(tree: Tree, queries: Queries, pairs: wp.array[wp.vec2i], carry: wp.array[int], totals: wp.array[int]):
-    q = wp.tid()
-    if q >= queries.count[0]:
+    t = wp.tid()
+    count = queries.count[0]
+    if count > _SPLIT_LIMIT:
+        if t < count:
+            # Raise low once to express half-open ray bounds using box_test.
+            low = queries.lo[t] + wp.vec3i(1)
+            carry[t] = schedule(tree, t, low, queries.hi[t], False, 0, pairs, totals, 0)
         return
-    # The ray uses hi - low - 1 on all three axes. Raising low once
-    # preserves this half-open test inside the shared box predicate.
+
+    q = t // _WALKERS
+    if q >= count:
+        return
+    lane = t % _WALKERS
+    if lane == 0:
+        # On overflow the four walkers share one full retry at the root.
+        carry[q] = 0
+    node = int(0)
+    for level in range(2):
+        if wp.abs(tree.width[node]) <= LANES:
+            # If a branch is already small, only the first walker in
+            # this subtree may stage it. Unused path bits must be zero.
+            if (lane >> level) != 0:
+                return
+            break
+        left = tree.nodes[node].child
+        if ((lane >> level) & 1) == 0:
+            node = left
+        else:
+            node = tree.nodes[left].skip
+
+    end = tree.nodes[node].skip
     lo = queries.lo[q] + wp.vec3i(1)
-    carry[q] = schedule(tree, q, lo, queries.hi[q], False, 0, pairs, totals, 0)
+    hi = queries.hi[q]
+    while node != end:
+        saved = node
+        data = tree.nodes[node]
+        test = box_test(lo, hi, data)
+        width = wp.abs(tree.width[node])
+        node = wp.where(test < 0 or width <= LANES, data.skip, data.child)
+        if test < 0 or width > LANES:
+            continue
+        slot = wp.atomic_add(totals, 0, 1)
+        if slot >= pairs.shape[0]:
+            wp.atomic_min(totals, 0, pairs.shape[0])
+            wp.atomic_max(totals, 1, 1)
+            return
+        pairs[slot] = wp.vec2i(q, saved)
 
 
 @wp.kernel
 def _evaluate(tree: Tree, geometry: Geometry, pairs: wp.array[wp.vec2i], totals: wp.array[int], stride: int):
     t = wp.tid()
+    if totals[1] != 0 and geometry.queries.count[0] <= _SPLIT_LIMIT:
+        return
     lane = t % LANES
     for task in range(t // LANES, totals[0], stride):
         item = pairs[task]
@@ -89,8 +138,9 @@ def find(work, tree, geometry):
 
     Set geometry.queries to work.queries, seed its count within capacity
     and clear work.totals before each call. Staged tasks retain query IDs
-    even when smaller than the width of a half warp. A full queue resumes
-    each unfinished traversal at its first unqueued subtree.
+    even when smaller than the width of a half warp. On overflow,
+    single walks resume at their first unqueued subtree. Split walks
+    discard the staged prefix and retry from the root without a queue.
     """
     device = work.totals.device
     size = len(work.carry)
@@ -98,7 +148,8 @@ def find(work, tree, geometry):
         raise ValueError("expected tree, queries and workspace on the same device")
     if geometry.queries.count.ptr != work.queries.count.ptr:
         raise ValueError("expected geometry.queries to use work.queries")
-    wp.launch(_queue, size, [tree, work.queries, work.pairs, work.carry, work.totals], device=device, block_dim=64)
+    walkers = max(size, min(size, _SPLIT_LIMIT) * _WALKERS)
+    wp.launch(_queue, walkers, [tree, work.queries, work.pairs, work.carry, work.totals], device=device, block_dim=64)
     stride = min(len(work.pairs), 262144 // LANES)
     wp.launch(
         _evaluate, stride * LANES, [tree, geometry, work.pairs, work.totals, stride], device=device, block_dim=128

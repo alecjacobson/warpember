@@ -181,6 +181,16 @@ def _shallow_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int)
         node, chosen, test, use_test = _target(f, job[0])
         plane = job[1]
         r = f.cells.rings[node]
+        # Reserve space as soon as the winner is known. Both candidate
+        # chords use the same bound, so their signs need not be ready.
+        active = chosen == plane and t < size
+        # A clipped cycle keeps at most every edge plus one chord.
+        count = 2 * (r.n + 1)
+        first = int(0)
+        offset = int(0)
+        if lane == 0 and active:
+            first = f.roots + 2 * wp.atomic_add(f.totals, 4, 1)
+            offset = wp.atomic_add(f.totals, 5, count)
         cut = chosen
         e0 = int(0)
         e1 = int(0)
@@ -208,14 +218,6 @@ def _shallow_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int)
         side_b = int((codes >> wp.uint64(15)) & wp.uint64(1)) - int((codes >> wp.uint64(14)) & wp.uint64(1))
         if cut != plane and lane == 0 and t < size:
             _route(f, node, job, cut, side_a, side_b, next_step, cur)
-        active = chosen == plane and t < size
-        # A clipped cycle keeps at most every edge plus one chord.
-        count = 2 * (r.n + 1)
-        first = int(0)
-        offset = int(0)
-        if lane == 0 and active:
-            first = f.roots + 2 * wp.atomic_add(f.totals, 4, 1)
-            offset = wp.atomic_add(f.totals, 5, count)
         left = wp.tile(first)[8 * group]
         start = wp.tile(offset)[8 * group]
         if left + 1 >= f.cells.rings.shape[0] or start > f.cells.edges.shape[0] - count:
@@ -242,6 +244,13 @@ def _split_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int):
         node, chosen, test, use_test = _target(f, job[0])
         plane = job[1]
         r = f.cells.rings[node]
+        # A clipped cycle keeps at most every edge plus one chord.
+        count = 2 * (r.n + 1)
+        first = int(0)
+        offset = int(0)
+        if lane == 0 and chosen == plane:
+            first = f.roots + 2 * wp.atomic_add(f.totals, 4, 1)
+            offset = wp.atomic_add(f.totals, 5, count)
         cut = chosen
         side_a = int(0)
         side_b = int(0)
@@ -297,13 +306,6 @@ def _split_kernel(f: Forest, cur: int, step: int, next_step: int, stride: int):
             _route(f, node, job, cut, side_a, side_b, next_step, cur)
         if chosen != plane:
             continue
-        # A clipped cycle keeps at most every edge plus one chord.
-        count = 2 * (r.n + 1)
-        first = int(0)
-        offset = int(0)
-        if lane == 0:
-            first = f.roots + 2 * wp.atomic_add(f.totals, 4, 1)
-            offset = wp.atomic_add(f.totals, 5, count)
         left = wp.tile(first)[0]
         start = wp.tile(offset)[0]
         if left + 1 >= f.cells.rings.shape[0] or start > f.cells.edges.shape[0] - count:
@@ -417,7 +419,7 @@ def partition(cuts, f, corners):
         # between each pair of launches. The last two slots alternate
         # for as many additional levels as the geometry requires.
         for i in range(16):
-            level(i, i + 1, 768 if i < 4 else (1536 if i < 8 else 512))
+            level(i, i + 1, 1024 if i < 8 else 384)
 
     def step():
         for cur in range(2):

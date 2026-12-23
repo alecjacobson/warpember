@@ -1,8 +1,8 @@
 {
   "machine": {
-    "start": "2026-12-23T03:54:05.337197+00:00",
-    "revision": "61024f923038267ec1f1f6146626c6a6d1ed6c14",
-    "dirty": true,
+    "start": "2026-12-23T08:55:34.202131+00:00",
+    "revision": "9fba88cd97ca297d92460551a66b34a80a5dc1c3",
+    "dirty": false,
     "os": "Linux",
     "arch": "x86_64",
     "python": "3.12.3",
@@ -12,7 +12,7 @@
     "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
     "cpu": {
       "quota": "400000 100000",
-      "usage": "usage_usec 127358350081\nuser_usec 118310673638\nsystem_usec 9047676442\ncore_sched.force_idle_usec 0\nnr_periods 3467101\nnr_throttled 57913\nthrottled_usec 12432938364\nnr_bursts 0\nburst_usec 0"
+      "usage": "usage_usec 128493710132\nuser_usec 119243411281\nsystem_usec 9250298850\ncore_sched.force_idle_usec 0\nnr_periods 3508699\nnr_throttled 57947\nthrottled_usec 12434320466\nnr_bursts 0\nburst_usec 0"
     },
     "affinity": [
       0,
@@ -218,21 +218,21 @@
       13,
       4
     ],
-    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.91.07, 2355 MHz, 12481 MHz"
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.91.07, 2347 MHz, 12481 MHz"
   },
   "sources": {
     "ember_warp/__init__.py": "a932cdd36ae4d118fb29baf2d543c0f66d69b6de8750b22faea144f17cf802de",
     "ember_warp/__main__.py": "cf3c2fc9cd2c182153a96fa551653a56c50164245b0eb655243637800f80a0f5",
     "ember_warp/attributes.py": "93b4343f7d157605b7188ccbf110ece7e1a430bfe523c41a4bce9eecdc8a186b",
     "ember_warp/bsp.py": "ecb0cb9d4e7cee9ae06572fe7cd94bc2ac80e2e8df69975be6181c05505184a0",
-    "ember_warp/candidates.py": "f574f69811f05ed5f9a94fe1b0bb81266c11f547a17075c38e74d5dba3cb5be0",
+    "ember_warp/candidates.py": "7d91b84f11b972bffd2dd16b7ac877a0ada455b1016cdf37b51736e0e33e6219",
     "ember_warp/certify.py": "e9bceda46ac68841fcdfb436cc8224e7bc9162965c0a12fa7ca718ccfc23f7f2",
     "ember_warp/columns.py": "fff929d17ab1b201d8215db12150abfdb6bfab6992ff1da49f59f83946d6fe30",
     "ember_warp/contact.py": "9f24577e0811c21adf614d60a67e8146a60383a33a12355182059a910a6d6e74",
     "ember_warp/corner.py": "a9e76e65abb003a159e2ffe80c3740e5a1c0bb762279dc75f322f55dcec4fc4f",
     "ember_warp/engine.py": "0fd2fe3ea5dc8b89d12f643a6dc2e875d1ebf76db412e3a89414b175da1a66c8",
     "ember_warp/exact_io.py": "c040eeab273628aa51629e9a907a7a9eecdb8e9707df49da43593347b6a820a9",
-    "ember_warp/forest.py": "cb09d7dcd951c52f01104dd850eaf49ccbfd06e8a99b09dc384b502ddaebce22",
+    "ember_warp/forest.py": "313545bd76d2c5efc43c78cb0a00496eaae8b5a8abe1042885336bb3eb0529bf",
     "ember_warp/frontier.py": "18d206db65702d9b139976e1d2c4867307a954a5f03b57cb7120cfb36afa2a39",
     "ember_warp/hits.py": "fa7aeba0307da1e878a7b29de9c445c7a2af10871a3756c91f16d98fa9432ae0",
     "ember_warp/indexed.py": "def399079f94e6f6d182a614ce0a5bb0fd4e96b0da21861e3c326d65eb07ab26",
@@ -240,14 +240,14 @@
     "ember_warp/model.py": "4238968238b4fdfaea44f643492e31f797703644d9a50653b32379c88a387e1c",
     "ember_warp/paper.py": "d34b52eb895d05878fa1a9778a2753c03c4b4c16e0955ba289f8f7f4a2912c45",
     "ember_warp/planes.py": "a3540497d0a462185f356c704c2fa78e77d5c8c280189c7e3c6ae18e15a20568",
-    "ember_warp/query.py": "d0ff3fe2bf4a06c9c7d2094a6ae1fbfad6a2c7e98f56243da0263c2e6199c519",
+    "ember_warp/query.py": "6529d30dd8ef131238665cdef22316e4d3812cb67d0667d23b27198d43f4e507",
     "ember_warp/ray.py": "50925f5214226f6c098213b7c0025ffb243d5e7932b6e3dfc026c335adfcd21a",
-    "ember_warp/resident.py": "6f40c7529fd58ec152e3b374813e60f193d4922379fb987ef0348ef804728914",
+    "ember_warp/resident.py": "ab98968b64aca89136274b1c9c891df8433ee9cc9b5538a14938aa79d15a9153",
     "ember_warp/rings.py": "c16e596ee8a3676c2dfbedb26146d9887c4b3afa72b9cbe238c0b73cce975e43",
     "ember_warp/segments.py": "476675451f0ee1991c192fe7d4e9ffd799d715648dc44ecac775f6b7cec5155c",
     "ember_warp/select.py": "218a436917e7da022e63322cddd7d287b4ce41c4b745e4dc981a5c3adb979778",
     "ember_warp/trace.py": "da6b76a16cc4e8c148609c5365c31511b7f9a055f3226b050de738bcb65c6be5",
-    "ember_warp/tree.py": "4f8db4afc924bbd6ee3b863f0c783686e595a812943591907f4dfb95a3498c2b",
+    "ember_warp/tree.py": "0a6a94e0d40a06cf1cced1929e5392a54c4f8106dd52714d123d6737da8b4c80",
     "ember_warp/wide.py": "bedbcd9b817630e9c42de709ec15dec5401e185434b8c51cd82b16dbdc28072d",
     "ember_warp/witness.py": "ac6875caf6015b5b9475c71a358912c9f322b983d65d2bcfca6d0456a4b6b63f",
     "bench/accelerated.py": "9c89fdd90a77c0eda0427768f9534934f178a407f948fc5234323902301b4cfa",
@@ -331,9 +331,9 @@
   "reference_sha256": "f4b18210a4492f8a4f5ac0ccb63ae727f99217c77886670ba435a477d4d32da3",
   "cpu_end": {
     "quota": "400000 100000",
-    "usage": "usage_usec 127361101531\nuser_usec 118313164271\nsystem_usec 9047937259\ncore_sched.force_idle_usec 0\nnr_periods 3467125\nnr_throttled 57913\nthrottled_usec 12432938364\nnr_bursts 0\nburst_usec 0"
+    "usage": "usage_usec 128496346143\nuser_usec 119245663191\nsystem_usec 9250682952\ncore_sched.force_idle_usec 0\nnr_periods 3508725\nnr_throttled 57947\nthrottled_usec 12434320466\nnr_bursts 0\nburst_usec 0"
   },
   "failed": 0,
-  "timings_sha256": "28df384fd4994c20bfc40ccefb9e8b3b69e50feeb76ad8546d2194abd9b39830",
-  "groups_sha256": "939ae9d275341aa53a21c978651f6c7c432b919f010b4203eef1f7eca79e6215"
+  "timings_sha256": "0ca132c8d72ee32d1f724dec2f036077c16b65fb84e1f51241864383aa1ad740",
+  "groups_sha256": "2e0b8030fcbd9851a8b9863c055bd948f3e1d22cc8b18eb4cc10a9f6a38fe4c1"
 }
