@@ -1,0 +1,148 @@
+{
+  "all": {
+    "count": 988,
+    "unconditional_faster": 950,
+    "geomean_ms": {
+      "control": 0.2190554553739675,
+      "unconditional": 0.2132115744423491,
+      "contacts": 0.02358407883839733,
+      "partition": 0.11429159896908235,
+      "classify": 0.05597752315223287,
+      "publish": 0.02224690297170207,
+      "split": 0.22401376129605757
+    },
+    "geomean_speedup": 1.0274088353172333,
+    "speedup_interval95": [
+      1.0237994123653251,
+      1.031011078783761
+    ],
+    "estimated_geomean_ms": {
+      "partition_2x": 0.16116525621283118,
+      "partition_3x": 0.141620126676583,
+      "partition_and_classification_2x": 0.13345236862340704
+    },
+    "stage_shares": {
+      "contacts": 0.15447054324478615,
+      "partition": 0.5048877994451989,
+      "classify": 0.24354263431673412,
+      "publish": 0.09709902299328078
+    },
+    "split_overhead_fraction": 0.017422144453944854,
+    "geomean_split_over_control": 1.0226349346727082
+  },
+  "by_levels": {
+    "0": {
+      "count": 38,
+      "unconditional_faster": 0,
+      "geomean_ms": {
+        "control": 0.07430375771010683,
+        "unconditional": 0.09548498795615477,
+        "contacts": 0.014224059997276467,
+        "partition": 0.019262679706091815,
+        "classify": 0.028124279831687433,
+        "publish": 0.017457871827991907,
+        "split": 0.08004462739174073
+      },
+      "geomean_speedup": 0.7781721430831195,
+      "speedup_interval95": [
+        0.765178511637602,
+        0.7927582082405941
+      ],
+      "estimated_geomean_ms": {
+        "partition_2x": 0.06513012989940017,
+        "partition_3x": 0.06206172049201745,
+        "partition_and_classification_2x": 0.05200144810671203
+      },
+      "stage_shares": {
+        "contacts": 0.18140717389007968,
+        "partition": 0.22700381986865226,
+        "classify": 0.3588175933596591,
+        "publish": 0.23277141288160894
+      },
+      "split_overhead_fraction": 0.06655834334455268,
+      "geomean_split_over_control": 1.0772621716391741
+    },
+    "1-16": {
+      "count": 510,
+      "unconditional_faster": 510,
+      "geomean_ms": {
+        "control": 0.19101106840221263,
+        "unconditional": 0.18233032513624495,
+        "contacts": 0.020468754850808648,
+        "partition": 0.09883897757974909,
+        "classify": 0.05142139614963415,
+        "publish": 0.021165888276270337,
+        "split": 0.19566324100467786
+      },
+      "geomean_speedup": 1.0476099807285544,
+      "speedup_interval95": [
+        1.0466000035773917,
+        1.0486030128894466
+      ],
+      "estimated_geomean_ms": {
+        "partition_2x": 0.14184381108418603,
+        "partition_3x": 0.1253427140441155,
+        "partition_and_classification_2x": 0.11658477806187213
+      },
+      "stage_shares": {
+        "contacts": 0.12981518144109952,
+        "partition": 0.4893681065939038,
+        "classify": 0.26797632087582035,
+        "publish": 0.11284039108917633
+      },
+      "split_overhead_fraction": 0.02216310083522033,
+      "geomean_split_over_control": 1.0243555132243392
+    },
+    ">16": {
+      "count": 440,
+      "unconditional_faster": 440,
+      "geomean_ms": {
+        "control": 0.2818813085163309,
+        "unconditional": 0.2739702116099059,
+        "contacts": 0.029033535775573882,
+        "partition": 0.15773264482654226,
+        "classify": 0.06554899272287003,
+        "publish": 0.02406780359095214,
+        "split": 0.286410399725114
+      },
+      "geomean_speedup": 1.0288757557251853,
+      "speedup_interval95": [
+        1.0278750304577349,
+        1.0298534183041015
+      ],
+      "estimated_geomean_ms": {
+        "partition_2x": 0.20208728189228173,
+        "partition_3x": 0.17519874492237725,
+        "partition_and_classification_2x": 0.16931539811400498
+      },
+      "stage_shares": {
+        "contacts": 0.17213493655430104,
+        "partition": 0.5228182290791338,
+        "classify": 0.22275732082834102,
+        "publish": 0.08228951353822422
+      },
+      "split_overhead_fraction": 0.012859840047523718,
+      "geomean_split_over_control": 1.0160673697472944
+    }
+  },
+  "rejected": [
+    143,
+    325,
+    380,
+    431,
+    538,
+    632,
+    672,
+    741,
+    821,
+    937,
+    954,
+    982
+  ],
+  "checked_outputs": 26676,
+  "cgroup_deltas": {
+    "nr_periods": 757,
+    "nr_throttled": 4,
+    "throttled_usec": 192195
+  }
+}

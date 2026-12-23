@@ -35,6 +35,8 @@ The [paired comparison](progress.json) uses the same rows and exact subdivisions
 
 The one isolated slowdown was pair 582, from 1.002 to 1.017 ms (+1.5%). It needed 15,244 splits over 38 levels. [Eight additional comparisons](dense.csv) on this pair held the solver fixed and varied the subdivision grid. The previous grid took 0.982 ms geometrically and the new one 1.032 ms. Both use four segments per warp in the first four rounds. We kept the new schedule for the gains across the full workload. Each row gives median event times over nine trials after four warmups. To repeat the comparison, change the first 16 rounds in [partition](../../ember_warp/forest.py) from 1,024 blocks for eight rounds and 384 for eight to 768 for four, 1,536 for four and 512 for eight. Leave the later rounds unchanged.
 
+See the [stage measurements](../stages/) for the cost of each part of an isolated launch and a controlled test of empty subdivision queues.
+
 ## Setup and reuse
 
 Both paths construct cross contacts, subdivide, classify, select, transfer attributes and compact on the GPU. Each dynamic call rebuilds the entire tree. The replacement test runs an untimed B − A before each timed restoration of A − B. Three dynamic plans required larger arenas.
