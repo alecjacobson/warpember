@@ -4,7 +4,7 @@ Exact Boolean operations on oriented triangle soups, implemented in NVIDIA Warp 
 
 **Exactness starts at the integer grid.** A cut vertex is the intersection of three integer planes. Native output is a collection of convex rings with signed plane references, source IDs and winding counts on both sides. T-junctions are allowed. You can subtract another tool from the result without rounding any intersections.
 
-[Resident CUDA performance](evidence/resident-time/README.md) · [Figures 1–26](figures/results/README.md) · [CPU and CUDA](evidence/comparison/README.md) · [Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
+[CUDA performance](evidence/accelerated/README.md) · [Figures 1–26](figures/results/README.md) · [CPU and CUDA](evidence/comparison/README.md) · [Gallery](bench/README.md#figure-19) · [Verification](evidence/verification.md) · [Milling](evidence/milling/README.md) · [Finite paths](evidence/paper.md) · [Arithmetic timings](evidence/predicates.md) · [Progress](https://github.com/alecjacobson/warpember/issues?q=is%3Aissue)
 
 [![Plate and architectural model before and after subtraction](bench/evidence/gallery-cuda1-1/fig01-1.png)](bench/README.md#figure-1-and-figure-15)
 
@@ -91,7 +91,9 @@ The [implementation notes](docs/algorithm.md) cover signs, exact bounds, layout,
 
 ## Results
 
-The [CUDA pair graph](evidence/resident-time/README.md) measured **0.729 ms geometric mean and 32.25 million input triangles/s** across 988 strict successes. Figure 13 reports 1.6 ms and about 15 million triangles/s for parallel C++ on a different machine. Replacing the inputs on the device before each launch measured 0.769 ms. Fresh host calls through download measured 5.65 ms geometrically. All 988 CUDA outputs matched the [exact oriented coverage and ordered winding labels](evidence/resident-check/README.md) of the previous solver. The paired resident speedup over the previous Warp CUDA implementation was 312.8×.
+The [CUDA comparison](evidence/accelerated/README.md) measured **0.254 ms** geometrically for an isolated solve with independently indexed operands. Independent pairs running concurrently sustained **199.15 million input triangles/s**. That is 6.3× the isolated speed and 13.3× the throughput reported for parallel C++ in Figure 13, on different hardware. Index preparation and graph capture are separate costs.
+
+The dynamic graph rebuilt its hierarchy on every call in **0.549 ms** geometrically, or **0.588 ms** including replacement of both operands on the GPU. All 988 successful results matched the [validated outputs](evidence/resident-check/README.md) byte for byte. The [earlier graph](evidence/resident-time/README.md) measured 0.729 ms for resident execution.
 
 In the original subdivision study we ran all 1,000 ordered pairs from the authors’ supplement. On **988 pairs**, both Warp backends produced a verified closed boundary. Of those results, 986 matched byte for byte. The other two had different subdivisions and passed full exact comparisons of oriented coverage and winding labels. **Twelve pairs failed strict input checks** when triangles collapsed during quantization. A separate opt-in experiment removed those faces and passed on both devices. The original failures remain in the [case table](evidence/comparison/paired.csv).
 

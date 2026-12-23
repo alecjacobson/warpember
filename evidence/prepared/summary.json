@@ -1,0 +1,319 @@
+{
+  "outcomes": {
+    "OK": 988,
+    "INVALID_INPUT": 12
+  },
+  "triangles": 25989970,
+  "slots": 6,
+  "warmups": 2,
+  "repetitions": 7,
+  "rejections": [
+    143,
+    325,
+    380,
+    431,
+    538,
+    632,
+    672,
+    741,
+    821,
+    937,
+    954,
+    982
+  ],
+  "cgroup_deltas": {
+    "nr_periods": 616,
+    "nr_throttled": 0,
+    "throttled_usec": 0
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 3530181,
+    "isolated_unit": "case",
+    "concurrent_unit": "whole group"
+  },
+  "overlays": [],
+  "isolated_outputs_checked": 8892,
+  "group_finals_checked": 8892,
+  "group_intermediates_overwritten": 44460,
+  "untimed_outputs_checked": 5928,
+  "capacity_retries": 3,
+  "digest_matches": 988,
+  "index_pair_wall_ms": {
+    "p50_ms": 1.9881285,
+    "p95_ms": 3.5675409999999994,
+    "geomean_ms": 2.2063875087109475,
+    "triangles_per_second": 10346072.49177804,
+    "calls": 988,
+    "summed_ms": 2512.061463,
+    "weighted_mean_per_call_ms": 2.54257233097166,
+    "mean_ms_interval95": [
+      2.375750793623482,
+      2.717062301745951
+    ],
+    "geomean_ms_interval95": [
+      2.1530075077474065,
+      2.2608601251487395
+    ],
+    "calls_per_second": 393.3024786822264,
+    "calls_per_second_interval95": [
+      368.0445602436608,
+      420.9195700270887
+    ],
+    "triangles_per_second_interval95": [
+      9491444.37409685,
+      11253930.100059394
+    ]
+  },
+  "plan_wall_ms": {
+    "p50_ms": 1.6807385,
+    "p95_ms": 2.9425654999999997,
+    "geomean_ms": 1.8476413925960098,
+    "triangles_per_second": 10270196.09532392,
+    "calls": 988,
+    "summed_ms": 2530.620619,
+    "weighted_mean_per_call_ms": 2.561356901821862,
+    "mean_ms_interval95": [
+      2.2127156583248992,
+      2.926359689321862
+    ],
+    "geomean_ms_interval95": [
+      1.7920245631862644,
+      1.9083643336310847
+    ],
+    "calls_per_second": 390.4180628981116,
+    "calls_per_second_interval95": [
+      341.72149348184064,
+      451.9333691689856
+    ],
+    "triangles_per_second_interval95": [
+      8848038.777688688,
+      11945018.364713136
+    ]
+  },
+  "isolated_latency": {
+    "ms": {
+      "p50_ms": 0.24136000126600266,
+      "p95_ms": 0.5196863919496536,
+      "geomean_ms": 0.2539417055439074,
+      "triangles_per_second": 93302785.11532006,
+      "calls": 988,
+      "summed_ms": 278.5551360324025,
+      "weighted_mean_per_call_ms": 0.2819383967939297,
+      "mean_ms_interval95": [
+        0.27088694605440927,
+        0.29375053942014995
+      ],
+      "geomean_ms_interval95": [
+        0.24726715081793377,
+        0.26084827106632696
+      ],
+      "calls_per_second": 3546.874109278934,
+      "calls_per_second_interval95": [
+        3404.2490720257024,
+        3691.5769374021593
+      ],
+      "triangles_per_second_interval95": [
+        88469017.78134993,
+        98050122.51468739
+      ],
+      "throughput_ratio": 2.893330473081032,
+      "ratio_interval95": [
+        2.830569626152752,
+        2.949988395612995
+      ],
+      "mean_over_measured_launches_ms": 0.28209830883259096,
+      "archive": {
+        "p50_ms": 0.6890400052070618,
+        "p95_ms": 1.568985593318939,
+        "geomean_ms": 0.7288218697596377,
+        "triangles_per_second": 32247538.25509755
+      },
+      "throughput_baseline": "archived resident launches on these same rows"
+    },
+    "wall_ms": {
+      "p50_ms": 0.25163,
+      "p95_ms": 0.5343063499999999,
+      "geomean_ms": 0.26588882985653745,
+      "triangles_per_second": 89575770.52225837,
+      "calls": 988,
+      "summed_ms": 290.14509,
+      "weighted_mean_per_call_ms": 0.29366911943319834,
+      "mean_ms_interval95": [
+        0.28230839066295543,
+        0.30561403438765183
+      ],
+      "geomean_ms_interval95": [
+        0.2591267841476686,
+        0.27289725772933576
+      ],
+      "calls_per_second": 3405.1928984908895,
+      "calls_per_second_interval95": [
+        3272.1010408503967,
+        3542.225569923945
+      ],
+      "triangles_per_second_interval95": [
+        84983052.25748505,
+        94071190.6272022
+      ],
+      "mean_over_measured_launches_ms": 0.29400872469635625
+    }
+  },
+  "all_groups_amortized": {
+    "groups": 100,
+    "throughput_baseline": "isolated indexed launches on these same rows",
+    "widths": {
+      "10": 89,
+      "9": 10,
+      "8": 1
+    },
+    "pairs": 988,
+    "triangles": 25989970,
+    "ms": {
+      "p50_ms": 0.12377659479777019,
+      "p95_ms": 0.2120133399963379,
+      "geomean_ms": 0.126058799512846,
+      "triangles_per_second": 199150762.02208152,
+      "calls": 5928,
+      "summed_ms": 783.0239684581757,
+      "weighted_mean_per_call_ms": 0.13208906350509036,
+      "mean_ms_interval95": [
+        0.12375656605906661,
+        0.14096105870149994
+      ],
+      "geomean_ms_interval95": [
+        0.11894448893099056,
+        0.13400554410695786
+      ],
+      "calls_per_second": 7570.6494804656,
+      "calls_per_second_interval95": [
+        7094.157842051345,
+        8080.3793487708745
+      ],
+      "triangles_per_second_interval95": [
+        188266014.65154034,
+        209604522.66541928
+      ],
+      "throughput_ratio": 2.134456777211268,
+      "ratio_interval95": [
+        2.074915728023069,
+        2.1951233025293715
+      ],
+      "p50_submission_ms": 7.107439994812012,
+      "suite_pass_ms": 130.50399474302927,
+      "mean_over_timed_calls_ms": 0.13216493440910826
+    },
+    "wall_ms": {
+      "p50_ms": 0.12412712962962963,
+      "p95_ms": 0.21236666666666665,
+      "geomean_ms": 0.12640872607088188,
+      "triangles_per_second": 198637967.91824976,
+      "calls": 5928,
+      "summed_ms": 785.0453849999999,
+      "weighted_mean_per_call_ms": 0.13243005819838055,
+      "mean_ms_interval95": [
+        0.12409344353651612,
+        0.14130249082776403
+      ],
+      "geomean_ms_interval95": [
+        0.11929181689151466,
+        0.13436868820994827
+      ],
+      "calls_per_second": 7551.155784451877,
+      "calls_per_second_interval95": [
+        7077.016082081919,
+        8058.4434786013135
+      ],
+      "triangles_per_second_interval95": [
+        187789597.9440163,
+        209054101.04347974
+      ],
+      "throughput_ratio": 2.217541269922885,
+      "ratio_interval95": [
+        2.1537175231273484,
+        2.281558103252784
+      ],
+      "p50_submission_ms": 7.12875,
+      "suite_pass_ms": 130.8408975,
+      "mean_over_timed_calls_ms": 0.1325024785762483
+    }
+  },
+  "ten_stream_amortized": {
+    "groups": 89,
+    "throughput_baseline": "isolated indexed launches on these same rows",
+    "widths": {
+      "10": 89
+    },
+    "pairs": 890,
+    "triangles": 23912070,
+    "ms": {
+      "p50_ms": 0.12462293306986491,
+      "p95_ms": 0.2120133399963379,
+      "geomean_ms": 0.12870578411881842,
+      "triangles_per_second": 199083544.25480056,
+      "calls": 5340,
+      "summed_ms": 720.6643850803375,
+      "weighted_mean_per_call_ms": 0.13495587735586845,
+      "mean_ms_interval95": [
+        0.12542698564266,
+        0.14501057301232875
+      ],
+      "geomean_ms_interval95": [
+        0.12057513909612254,
+        0.1371962698349205
+      ],
+      "calls_per_second": 7409.829194493513,
+      "calls_per_second_interval95": [
+        6896.048886780944,
+        7972.765964493057
+      ],
+      "triangles_per_second_interval95": [
+        187167925.7019258,
+        210407682.9809722
+      ],
+      "throughput_ratio": 2.1182962605478304,
+      "ratio_interval95": [
+        2.0553964222677847,
+        2.1876573431500943
+      ],
+      "p50_submission_ms": 7.4773759841918945,
+      "suite_pass_ms": 120.11073084672292,
+      "mean_over_timed_calls_ms": 0.13502775532093322
+    },
+    "wall_ms": {
+      "p50_ms": 0.12498173333333333,
+      "p95_ms": 0.21236666666666665,
+      "geomean_ms": 0.12904833896445028,
+      "triangles_per_second": 198590005.40007046,
+      "calls": 5340,
+      "summed_ms": 722.4553910000001,
+      "weighted_mean_per_call_ms": 0.13529127172284647,
+      "mean_ms_interval95": [
+        0.12576329765917602,
+        0.1453506141432584
+      ],
+      "geomean_ms_interval95": [
+        0.1209131984905808,
+        0.1375489550308285
+      ],
+      "calls_per_second": 7391.459827863613,
+      "calls_per_second_interval95": [
+        6879.915895342886,
+        7951.445471144457
+      ],
+      "triangles_per_second_interval95": [
+        186719174.13772434,
+        209887311.232626
+      ],
+      "throughput_ratio": 2.2003604953374896,
+      "ratio_interval95": [
+        2.1323438543933557,
+        2.273832473688152
+      ],
+      "p50_submission_ms": 7.498904,
+      "suite_pass_ms": 120.40923183333332,
+      "mean_over_timed_calls_ms": 0.1353630657035848
+    }
+  },
+  "scope": "strict"
+}
