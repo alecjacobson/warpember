@@ -5,7 +5,7 @@ import warp as wp
 from .candidates import Cuts
 from .minors import det4
 from .rings import Ring, Soup, soup
-from .segments import interval
+from .segments import bounded
 
 wp.set_module_options({"enable_backward": False})
 
@@ -50,12 +50,12 @@ def _push(f: Forest, slot: int, queue: int, node: int, plane: int, a: int, b: in
 
 
 @wp.kernel
-def _seed(cuts: Cuts, f: Forest):
+def _seed(cuts: Cuts, f: Forest, corners: wp.array2d[wp.vec3i]):
     t = wp.tid()
     if t >= wp.min(cuts.totals[0], cuts.records.shape[0]):
         return
     r = cuts.records[t]
-    a = interval(f.cells.planes, r[0], r[1])
+    a = bounded(f.cells.planes, corners, r[0], r[1])
     if a[0] != 0:
         # Normalize both endpoint meets to positive denominator.
         _push(f, 0, 0, r[0], r[1], -a[0], a[1])
@@ -397,11 +397,11 @@ def _init(f: Forest):
         f.cells.edges[3 * i + k] = 4 * i + 2 + k
 
 
-def partition(cuts, f):
+def partition(cuts, f, corners):
     device = f.totals.device
     f.levels.zero_()
     wp.launch(_init, f.roots, [f], device=device)
-    wp.launch(_seed, len(cuts.records), [cuts, f], device=device)
+    wp.launch(_seed, len(cuts.records), [cuts, f, corners], device=device)
 
     def level(i, j, stride):
         wp.launch_tiled(

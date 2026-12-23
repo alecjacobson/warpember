@@ -137,6 +137,9 @@ for i in {0..19}; do
     uv run python -m bench.prepared --batch "$i" --out runs/prepared || break
 done
 for i in {0..19}; do
+    uv run python -m bench.prepared --single-pass --batch "$i" --out runs/distinct || break
+done
+for i in {0..19}; do
     uv run python -m bench.accelerated --batch "$i" --out runs/accelerated || break
 done
 for i in {0..9}; do
@@ -144,12 +147,13 @@ for i in {0..9}; do
 done
 ```
 
-The first campaign builds two independent mesh indexes and a separate plan on each worker. The second rebuilds the joint tree during every launch, and also alternates the operand order. The oracle runs both paths on exactly the same small inputs. All GPU measurements exclude downloads used for verification.
+The first two campaigns build two independent mesh indexes and a separate plan for each pair. The first uses up to ten streams with six solves per stream. The second submits each accepted pair just once per timing window, for up to 50 streams. All results in the second campaign are checked before reuse. The third rebuilds the joint tree during every launch, and also alternates the operand order. The oracle runs both paths on exactly the same small inputs. All GPU measurements exclude downloads used for verification.
 
 Recompute the published summaries on CPU from the recorded evidence with the original source revision. The final command joins all successful timings and strict rejections and checks the hashes of the benchmark sources.
 
 ```bash
 uv run python -m bench.prepared --summary --out evidence/prepared
+uv run python -m bench.prepared --single-pass --summary --out evidence/distinct
 uv run python -m bench.accelerated --summary --out evidence/accelerated
 uv run python -m bench.resident_oracle --both --out evidence/accelerated-oracle
 uv run python -m bench.accelerated_report

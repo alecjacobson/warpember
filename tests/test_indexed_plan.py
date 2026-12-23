@@ -115,3 +115,20 @@ def test_contract(device):
         ew.IndexedPlan(a, b, capacity=0)
     with pytest.raises(TypeError):
         ew.IndexedPlan(a, b).launch(a)
+
+
+def test_centroid_point_contact(device):
+    """Preserve signed winding when an isolated vertex touches a reused centroid."""
+    shell = reverse(box((0, 0, 0), (12, 12, 12)))
+    tip = tetrahedron([(0, 4, 8), (-6, 0, 4), (-6, 8, 4), (-6, 4, 12)])
+    cutter = box((-3, 2, 3), (6, 9, 10))
+    meshes = [soup([shell, tip]), cutter]
+    left, right = _indices(meshes, device)
+    np.testing.assert_equal(left.columns.table.uniform, 1)
+    plan = ew.IndexedPlan(left, right, ew.DIFFERENCE)
+    plan.launch()
+    result = plan.mesh()
+    np.testing.assert_equal(result.stats["bsp_splits"] > 0, True)
+    expected = select(reference(meshes), lambda w: w[0] != 0 and w[1] == 0)
+    compare(decode(result.numpy()), expected, oriented=True)
+    np.testing.assert_equal(ew.verify(result), ew.Status.OK)

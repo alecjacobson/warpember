@@ -363,6 +363,7 @@ class MeshIndex:
             raise ValueError("expected a CUDA mesh")
         self.contacts = indexed.index(mesh)
         self.columns = columns.index(mesh)
+        self.columns.table.uniform = int(len(self.contacts.self_cuts.records) == 0)
         self.mesh = mesh
 
 
@@ -448,7 +449,7 @@ class _Plan:
         else:
             a, b = self._indices
             indexed.find(self._work, a.contacts, b.contacts, self._attrs.corners)
-        forest.partition(self._work.cuts, self._forest)
+        forest.partition(self._work.cuts, self._forest, self._attrs.corners)
 
     def _classify(self):
         s, f, o = self.scene, self._forest, self._out
