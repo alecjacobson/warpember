@@ -5,6 +5,7 @@ from .certify import certify
 from .engine import Config, arrange, boolean
 from .exact_io import compact, import_exact, load, save, verify
 from .model import Frame, GeometryError, Mesh, Status, bind, import_triangles, joint_frame, make_frame
+from .resident import DeviceResult, PairPlan
 from .select import DIFFERENCE, INTERSECTION, UNION, XOR, Indicator, at_least, select, select_layers
 
 __all__ = [
@@ -13,10 +14,12 @@ __all__ = [
     "UNION",
     "XOR",
     "Config",
+    "DeviceResult",
     "Frame",
     "GeometryError",
     "Indicator",
     "Mesh",
+    "PairPlan",
     "Status",
     "arrange",
     "at_least",
