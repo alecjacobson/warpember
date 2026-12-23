@@ -100,3 +100,22 @@ def test_centroid_reuse(device):
     right.table.spans.zero_()
     columns.find(left, right, g)
     np.testing.assert_array_equal(g.winding.numpy(), expected)
+
+
+def test_self_winding_on_split_faces(device):
+    """Reuse the same per-side contribution at every interior witness of a self-cut-free face."""
+    outer = box((-24, -24, -24), (24, 24, 24))
+    inner = box((-8, -8, -8), (8, 8, 8))
+    shell = ew.import_triangles(*soup([outer, inner]), device=device)
+    empty = ew.import_triangles(np.empty((0, 3), dtype=int), np.empty((0, 3), dtype=int), device=device)
+    index = ew.MeshIndex(shell)
+    np.testing.assert_equal(index.columns.table.uniform, 1)
+    g, expected = _rays(ew.bind([shell, empty]))
+    # No direct candidates remain. The nested component has nonzero
+    # winding on both sides, including all off-centroid probes.
+    index.columns.table.spans.zero_()
+    columns.find(index.columns, columns.index(empty), g)
+    np.testing.assert_array_equal(g.winding.numpy(), expected)
+    crossing = box((0, 0, 0), (32, 32, 32))
+    mixed = ew.MeshIndex(ew.import_triangles(*soup([outer, crossing]), device=device))
+    np.testing.assert_equal(mixed.columns.table.uniform, 0)

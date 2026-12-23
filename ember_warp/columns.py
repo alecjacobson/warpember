@@ -14,6 +14,7 @@ wp.set_module_options({"enable_backward": False})
 class _Table:
     extent: wp.array[wp.vec3i]
     self_hits: wp.array2d[int]
+    uniform: int
     width: int
     spans: wp.array[wp.vec2i]
     faces: wp.array[wp.vec2i]
@@ -168,6 +169,7 @@ def index(mesh):
         raise ValueError("expected an imported triangle mesh")
     device = mesh.device
     table = _Table()
+    table.uniform = 0
     table.self_hits = wp.zeros((3 * mesh.n, 4), dtype=int, device=device)
     table.extent = wp.zeros(3, dtype=wp.vec3i, device=device)
     table.faces = wp.empty(0, dtype=wp.vec2i, device=device)
@@ -231,25 +233,29 @@ def _find(left: _Table, right: _Table, split: int, geometry: hits.Geometry, stri
         op = int(owner >= split)
         first = _span(left, k, lower)
         second = _span(right, k, lower)
-        # Each bin list belongs to one operand. Only skip the owner's
-        # list if the query exactly matches its precomputed centroid.
-        if info[3] == wp.int64(3):
+        # With no self cuts, the two one-sided winding values are
+        # constant over the owner's open triangle. Use the cached axis
+        # and direction contribution even for a split-cell witness.
+        uniform = wp.where(op == 0, left.uniform, right.uniform)
+        use_cache = uniform != 0
+        if not use_cache and info[3] == wp.int64(3):
             d = geometry.attrs
             center = ray._project(d.corners[owner, 0] + d.corners[owner, 1] + d.corners[owner, 2], k)
-            if wp.int64(center[0]) == info[1] and wp.int64(center[1]) == info[2]:
-                if op == 0:
-                    first = wp.vec2i()
-                else:
-                    second = wp.vec2i()
-                if lane == 0:
-                    row = 3 * (owner - op * split) + k
-                    cache = left.self_hits
-                    if op == 1:
-                        cache = right.self_hits
-                    geometry.winding[q, op] = cache[row, int(upper[2] == 67108864)]
-                    geometry.winding[q, op + 2] = cache[row, 2]
-                    if cache[row, 3] != 0:
-                        wp.atomic_max(geometry.winding, q, 4, 1)
+            use_cache = wp.int64(center[0]) == info[1] and wp.int64(center[1]) == info[2]
+        if use_cache:
+            if op == 0:
+                first = wp.vec2i()
+            else:
+                second = wp.vec2i()
+            if lane == 0:
+                row = 3 * (owner - op * split) + k
+                cache = left.self_hits
+                if op == 1:
+                    cache = right.self_hits
+                geometry.winding[q, op] = cache[row, int(upper[2] == 67108864)]
+                geometry.winding[q, op + 2] = cache[row, 2]
+                if cache[row, 3] != 0:
+                    wp.atomic_max(geometry.winding, q, 4, 1)
         size = first[1] - first[0]
         for rank in range(lane, size + (second[1] - second[0]), _LANES):
             item = wp.vec2i()
