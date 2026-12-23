@@ -62,4 +62,4 @@ if __name__ == "__main__":
         import pytest
 
         wp.set_mempool_enabled(target, args.mode == "pooled")
-        raise SystemExit(pytest.main(["-q", "tests/test_resident.py"]))
+        raise SystemExit(pytest.main(["-q", "tests/test_resident.py", "tests/test_indexed_plan.py"]))

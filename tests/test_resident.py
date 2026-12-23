@@ -82,7 +82,7 @@ def test_narrow(device, bits):
     """Distinguish a precise dyadic witness from a genuinely symbolic intersection."""
     meshes = sliver(1 << bits)
     result = ew.boolean(bind_inputs(meshes, None, device), ew.INTERSECTION)
-    require(result.stats["refined"] > 0, "Expected an inconclusive coarse-grid proposal")
+    require(result.stats["refined"] > 0, "Expected an inconclusive floating-point proposal")
     np.testing.assert_equal(result.stats["rescues"] > 0, bits == 25)
     compare(decode(result.numpy()), select(reference(meshes), all), oriented=True)
     np.testing.assert_equal(ew.verify(result), ew.Status.OK)

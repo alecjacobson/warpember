@@ -55,5 +55,5 @@ def contribute(geometry: Geometry, query_id: int, other_face_id: int):
             wp.atomic_max(geometry.winding, query_id, 4, 1)
         else:
             wp.atomic_add(geometry.winding, query_id, d.operand[other_face_id] + 2, slope)
-    elif (side > 0) == (geometry.queries.hi[query_id][k] == 67108864):
+    elif (side > 0) == (ray._project(geometry.queries.hi[query_id], k)[2] == 67108864):
         wp.atomic_add(geometry.winding, query_id, d.operand[other_face_id], slope)

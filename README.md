@@ -64,6 +64,20 @@ Use `plan.launch(other_scene)` to copy a replacement pair on the same CUDA devic
 
 A kernel taking `result: ew.DeviceResult` must check `result.counts[3]` first. On success (zero), the first three entries give live lengths of `result.pool.rings`, `result.pool.edges` and `result.pool.planes`. The ring count applies to `result.attrs`, `result.front` and `result.back`. On failure the three counts are zero. Code 1 means capacity exhaustion, code 2 an invariant failure. `mesh()` turns failures into typed exceptions. For capacity exhaustion, retry with a larger `PairPlan(scene, indicator, capacity=2 * plan.capacity)`. The one-shot `boolean` grows its workspace automatically. Setup, import, and converting results to host arrays have separate costs.
 
+### Reuse an operand across pairings
+
+For an immutable collection of nonempty CUDA triangle imports in one grid frame, index each operand once. Each index holds only that operand's spatial data, self contacts and centroid winding contributions. Index construction reads device counts for allocation. Plan construction binds the inputs and captures the graph.
+
+```python
+left = ew.MeshIndex(a)
+right = ew.MeshIndex(b)
+indexed = ew.IndexedPlan(left, right, ew.DIFFERENCE)
+device_result = indexed.launch()
+mesh = indexed.mesh()  # optional host read of final sizes and status
+```
+
+Each launch recomputes cross contacts, partitions, winding labels, selection and packed output on the device. Keep the original meshes immutable and the plan alive until all consumers finish. A second plan can pair either index with a different partner. Use a separate plan per concurrent stream. The output lifetime, device status and capacity rules are the same as for `PairPlan`. Use `PairPlan.launch(other_scene)` when the inputs themselves change.
+
 ## What a call guarantees
 
 - Input must be a closed oriented chain after snapping. A closed chain may have self-intersections, nested components, reversed shells, repeated faces or T-junctions. Open edges, collapsed triangles and invalid references raise `GeometryError` with a typed status. `quarantine=True` explicitly records the indices of zero-area faces in `mesh.quarantined` and checks the remaining chain before returning it.
