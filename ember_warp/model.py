@@ -395,6 +395,7 @@ def import_triangles(
         verify(Mesh(out, d, frame))
     result = Mesh(out, d, frame, stats={"quarantined": len(removed)})
     result.quarantined = removed
+    result._triangles = True
     return result
 
 
@@ -445,5 +446,6 @@ def bind(meshes, jumps=None):
     # that side pair requires a jump component untouched by other operands.
     certified = [int(getattr(a, "_selected", False) and jumps is None) for a in meshes]
     result.certified = wp.array(certified, dtype=int, device=device)
+    result._pair = len(meshes) == 2 and jumps is None and all(getattr(a, "_triangles", False) for a in meshes)
     result.jumps = wp.array(np.ascontiguousarray(j, dtype=np.int32), dtype=int, device=device)
     return result

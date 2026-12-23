@@ -48,6 +48,22 @@ common = ew.select(patches, ew.INTERSECTION)
 difference = ew.select(patches, ew.DIFFERENCE)
 ```
 
+### Keep repeated CUDA calls on the device
+
+For two freshly imported triangle operands with default unit jumps, `boolean` uses the CUDA pair solver automatically on a nonempty CUDA scene. This requires CUDA graph conditional nodes (CUDA 12.4 or newer). Pass an explicit `Config()` for the configurable subdivision solver. CPU, custom jumps, iterated exact meshes, and `arrange` continue to use that solver.
+
+```python
+scene = ew.bind([a, b])
+plan = ew.PairPlan(scene, ew.DIFFERENCE)
+device_result = plan.launch()  # enqueues the full Boolean, no host read
+# Pass device_result to another Warp kernel on the same stream.
+mesh = plan.mesh()             # reads only the final status and sizes
+```
+
+Use `plan.launch(other_scene)` to copy a replacement pair on the same CUDA device with the same combined triangle count. Either operand may change size. Later calls to `plan.launch()` use the most recently supplied pair. Every launch rebuilds the hierarchy and reconstructs the full output. The graph and scratch allocations are reusable. Keep the plan alive through device consumption. The next launch overwrites both the device result and the sized mesh views.
+
+A kernel taking `result: ew.DeviceResult` must check `result.counts[3]` first. On success (zero), the first three entries give live lengths of `result.pool.rings`, `result.pool.edges` and `result.pool.planes`. The ring count applies to `result.attrs`, `result.front` and `result.back`. On failure the three counts are zero. Code 1 means capacity exhaustion, code 2 an invariant failure. `mesh()` turns failures into typed exceptions. For capacity exhaustion, retry with a larger `PairPlan(scene, indicator, capacity=2 * plan.capacity)`. The one-shot `boolean` grows its workspace automatically. Setup, import, and converting results to host arrays have separate costs.
+
 ## What a call guarantees
 
 - Input must be a closed oriented chain after snapping. A closed chain may have self-intersections, nested components, reversed shells, repeated faces or T-junctions. Open edges, collapsed triangles and invalid references raise `GeometryError` with a typed status. `quarantine=True` explicitly records the indices of zero-area faces in `mesh.quarantined` and checks the remaining chain before returning it.

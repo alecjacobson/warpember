@@ -144,6 +144,28 @@ def arrange(scene, config=Config()):
     return _run(scene, 0, config)
 
 
-def boolean(scene, indicator=UNION, config=Config()):
+def boolean(scene, indicator=UNION, config=None):
     """Compute a bounded solid directly from the bound inputs."""
+    if config is None:
+        if getattr(scene, "_pair", False) and scene.n and scene.device.is_cuda:
+            from .model import GeometryError, Status
+            from .resident import PairPlan
+
+            capacity = None
+            retries = 0
+            while True:
+                plan = PairPlan(scene, indicator, capacity=capacity)
+                plan.launch()
+                try:
+                    result = plan.mesh()
+                except GeometryError as error:
+                    if error.status != Status.CAPACITY:
+                        raise
+                    capacity = 2 * plan.capacity
+                    del plan
+                    retries += 1
+                    continue
+                result.stats["retries"] = retries
+                return result
+        config = Config()
     return _run(scene, code(indicator), config)
