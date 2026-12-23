@@ -298,6 +298,41 @@ def _leaves(
     tree.width[n - 1 + rank] = 1
 
 
+@wp.func
+def group_bounds(lo: wp.vec3i, hi: wp.vec3i, lane: int):
+    """Reduce inclusive boxes in groups of eight within a 32-thread tile."""
+    for k in range(3):
+        for h in range(3):
+            lo[k] = wp.min(lo[k], wp.tile(lo[k])[lane ^ (1 << h)])
+            hi[k] = wp.max(hi[k], wp.tile(hi[k])[lane ^ (1 << h)])
+    return lo, hi
+
+
+@wp.func
+def _summarize(
+    lower: wp.array[wp.vec3i],
+    upper: wp.array[wp.vec3i],
+    sizes: wp.array[wp.uint32],
+    start: int,
+    count: int,
+    offset: int,
+    block: int,
+):
+    i = start + wp.min(block, count // 8 - 1) * 8
+    lo = lower[i]
+    hi = upper[i]
+    span = sizes[i + offset]
+    for k in range(1, 8):
+        lo = wp.min(lo, lower[i + k])
+        hi = wp.max(hi, upper[i + k])
+        span = wp.max(span, sizes[i + k + offset])
+    if block < count // 8:
+        lower[start + count + block] = lo
+        upper[start + count + block] = hi
+        sizes[start + count + block + offset] = span
+    return lo, hi, span
+
+
 @wp.kernel
 def _summaries(
     lower: wp.array[wp.vec3i],
@@ -307,18 +342,32 @@ def _summaries(
     count: int,
     offset: int,
 ):
-    block = wp.tid()
-    i = start + block * 8
-    lo = lower[i]
-    hi = upper[i]
-    span = sizes[i + offset]
-    for k in range(1, 8):
-        lo = wp.min(lo, lower[i + k])
-        hi = wp.max(hi, upper[i + k])
-        span = wp.max(span, sizes[i + k + offset])
-    lower[start + count + block] = lo
-    upper[start + count + block] = hi
-    sizes[start + count + block + offset] = span
+    _summarize(lower, upper, sizes, start, count, offset, wp.tid())
+
+
+@wp.kernel
+def _double_kernel(
+    lower: wp.array[wp.vec3i],
+    upper: wp.array[wp.vec3i],
+    sizes: wp.array[wp.uint32],
+    start: int,
+    count: int,
+    offset: int,
+):
+    # Build two successive eight-way summaries in one launch. Padded
+    # lanes in the last warp read the last complete run and never write.
+    block, lane = wp.tid()
+    rank = block * 32 + lane
+    lo, hi, span = _summarize(lower, upper, sizes, start, count, offset, rank)
+    if count >= 64:
+        lo, hi = group_bounds(lo, hi, lane)
+        for h in range(3):
+            span = wp.max(span, wp.tile(span)[lane ^ (1 << h)])
+        if lane % 8 == 0 and rank + 7 < count // 8:
+            j = start + count + count // 8 + rank // 8
+            lower[j] = lo
+            upper[j] = hi
+            sizes[j + offset] = span
 
 
 @wp.kernel
@@ -464,15 +513,15 @@ def build(workspace, corners, bits=None):
     start = 0
     count = n
     while count >= 8:
-        wp.launch(
-            _summaries,
-            count // 8,
-            inputs=[workspace.lower, workspace.upper, workspace.max_size, start, count, n - 1],
-            device=device,
-            block_dim=64,
-        )
-        start += count
-        count //= 8
+        args = [workspace.lower, workspace.upper, workspace.max_size, start, count, n - 1]
+        if device.is_cuda:
+            wp.launch_tiled(_double_kernel, dim=(count // 8 + 31) // 32, inputs=args, device=device, block_dim=32)
+            start += count + count // 8
+            count //= 64
+        else:
+            wp.launch(_summaries, count // 8, inputs=args, device=device, block_dim=64)
+            start += count
+            count //= 8
     if n > 1:
         wp.launch(
             _branches,
@@ -488,7 +537,7 @@ def build(workspace, corners, bits=None):
                 n,
             ],
             device=device,
-            block_dim=64,
+            block_dim=128,
         )
     return tree
 

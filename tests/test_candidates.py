@@ -81,9 +81,40 @@ def test_candidate_search(device, n, force_full):
             totals = work.cuts.totals.numpy()
             np.testing.assert_array_equal(totals[:2], [len(expected), 0])
             np.testing.assert_equal(totals[13], int(force_full))
+            if n == 129 and corners.device.is_cuda:
+                np.testing.assert_array_less(2, totals[14])
             np.testing.assert_array_less(0, totals[12])
             records = work.cuts.records.numpy()[: totals[0]]
             np.testing.assert_array_equal(records[np.lexsort(records.T[::-1])], expected)
+
+
+def test_morton_run_boundaries(device):
+    """Rebuild coarse and fine boxes across a warp boundary and a partial group."""
+    if not wp.get_device(device).is_cuda:
+        pytest.skip("CUDA Morton runs")
+    n = 513
+    points = np.tile(np.int32([[0, 0, 0], [1, 0, 0], [0, 1, 0]]), (n, 1, 1))
+    points[:, :, 0] += 3 * np.arange(n, dtype=np.int32)[:, None]
+    corners = wp.array(points, dtype=wp.vec3i, device=device)
+    storage = tree.allocate(n, device)
+    work = candidates.allocate(n, 12, device)
+    with wp.ScopedCapture(device=device, force_module_load=False) as capture:
+        work.cuts.totals.zero_()
+        tree.build(storage, corners)
+        candidates.find(work, storage.tree, corners)
+    for touching in (False, True, False):
+        updated = points.copy()
+        if touching:
+            updated[[256, 512]] = updated[[255, 511]]
+        corners.assign(updated)
+        wp.capture_launch(capture.graph)
+        totals = work.cuts.totals.numpy()
+        # Nine diagonal groups plus two coincident pairs on demand.
+        np.testing.assert_equal(totals[14], 11 if touching else 9)
+        np.testing.assert_array_equal(totals[:2], [12 if touching else 0, 0])
+        if touching:
+            records = work.cuts.records.numpy()
+            np.testing.assert_array_equal(records[np.lexsort(records.T[::-1])], _exhaustive(corners))
 
 
 def test_capacity(device):

@@ -7,7 +7,7 @@ import pytest
 import warp as wp
 
 import ember_warp as ew
-from cases.fixtures import beams, box, coplanar, integration, nested, reverse, sliver, soup
+from cases.fixtures import beams, box, coplanar, integration, nested, reverse, sliver, soup, tetrahedron
 from tests.oracle import closed, compare, decode, reference, require, select, volume
 from tests.random_scenes import bind_inputs, scene
 
@@ -73,8 +73,17 @@ def test_exhaustion(device):
     np.testing.assert_equal(error.value.status, ew.Status.CAPACITY)
     other = bind_inputs([integration()[0], box((8, 0, 0), (9, 1, 1))], None, device)
     small.launch(other)
-    np.testing.assert_equal(small.mesh().n, 12)
-    np.testing.assert_equal(status.numpy()[3], 0)
+    # With only one split slot the node arena is much shorter than
+    # the plane array. Keep the last input plane live by subtracting an empty triangle operand.
+    result = small.mesh()
+    np.testing.assert_equal(result.n, 12)
+    np.testing.assert_array_equal(status.numpy(), [12, 36, 48, 0])
+    np.testing.assert_equal(ew.verify(result), ew.Status.OK)
+    empty = (np.empty((0, 3), dtype=np.int32), np.empty((0, 3), dtype=np.int32))
+    disjoint = soup([integration()[0], box((8, 0, 0), (9, 1, 1))])
+    small.launch(bind_inputs([disjoint, empty], None, device))
+    np.testing.assert_array_equal(status.numpy(), [24, 72, 96, 0])
+    np.testing.assert_equal(ew.verify(small.mesh()), ew.Status.OK)
 
 
 @pytest.mark.parametrize("bits", [24, 25])
@@ -82,8 +91,19 @@ def test_narrow(device, bits):
     """Distinguish a precise dyadic witness from a genuinely symbolic intersection."""
     meshes = sliver(1 << bits)
     result = ew.boolean(bind_inputs(meshes, None, device), ew.INTERSECTION)
-    require(result.stats["refined"] > 0, "Expected an inconclusive floating-point proposal")
+    np.testing.assert_equal(result.stats["refined"] > 0, bits == 25)
     np.testing.assert_equal(result.stats["rescues"] > 0, bits == 25)
+    compare(decode(result.numpy()), select(reference(meshes), all), oriented=True)
+    np.testing.assert_equal(ew.verify(result), ew.Status.OK)
+
+
+def test_witness_refinement(device):
+    """Recover a thin cut cell from all integer meets when the first three vertices fail."""
+    spike = tetrahedron([(3, 1, (1 << 26) - 4), (0, 6, 0), (5, 4, -1), (5, 0, 7)])
+    meshes = [box((0, 0, 0), (8, 8, 8)), spike]
+    result = ew.boolean(bind_inputs(meshes, None, device), ew.INTERSECTION)
+    require(result.stats["refined"] > 0, "Expected a failed three-corner proposal")
+    np.testing.assert_equal(result.stats["rescues"], 0)
     compare(decode(result.numpy()), select(reference(meshes), all), oriented=True)
     np.testing.assert_equal(ew.verify(result), ew.Status.OK)
 

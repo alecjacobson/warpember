@@ -3,7 +3,7 @@
 import warp as wp
 
 from . import candidates, columns, corner, forest, hits, indexed, query, ray, tree, witness
-from .exact_io import _copy_planes, _ref
+from .exact_io import _ref
 from .forest import Forest
 from .model import GeometryError, Mesh, Status, bind, check_size
 from .planes import Plane, _fp_offset
@@ -94,17 +94,59 @@ def _save(f: Forest, o: _Output, node: int, label: wp.vec4i):
 
 
 @wp.func
-def _propose(cells: Soup, r: Ring) -> wp.vec4l:
-    # Use the full dyadic grid even for the floating-point proposal. Its
-    # rounded transverse numerators are exact binary64 integers below
-    # 2**53. Only a certified strictly interior point may be used.
-    k, support, x, y, valid = witness._center(cells.planes, cells.planes[r.s - 1], cells.edges, r.start, r.n)
-    if valid:
-        d = wp.float64(67108864)
-        u = wp.floor(x * d + wp.float64(0.5))
-        v = wp.floor(y * d + wp.float64(0.5))
-        if witness._strict(cells.planes, cells.edges, r.start, r.n, support, k, u, v, d):
-            return wp.vec4l(wp.int64(k), wp.int64(u), wp.int64(v), wp.int64(67108864))
+def _translated(
+    cells: Soup, index: int, support: wp.vec4d, k: int, origin: wp.vec3i, corners: wp.array2d[wp.vec3i]
+) -> wp.vec3d:
+    # Work relative to an owner vertex, so the support offset is zero.
+    # Each four-plane input block contains the face through corner zero
+    # followed by the three edge planes through corners zero, one, two.
+    ref = wp.abs(cells.edges[index]) - 1
+    p = cells.planes[ref]
+    delta = wp.vec3l(origin - corners[ref // 4, wp.max(0, ref % 4 - 1)])
+    # Translate before converting to binary64 to avoid cancellation.
+    # Each term fits 55 magnitude bits, including signed high digits,
+    # since |delta| < 2^27 and |normal| < 2^54 per component.
+    mask = wp.int64(67108863)
+    shift = wp.int64(26)
+    low = wp.dot(wp.vec3l(p.a & mask, p.b & mask, p.c & mask), delta)
+    high = wp.dot(wp.vec3l(p.a >> shift, p.b >> shift, p.c >> shift), delta) + (low >> shift)
+    offset = wp.float64(high) * wp.float64(67108864) + wp.float64(low & mask)
+    e = witness._coefficients(p, k)
+    return wp.vec3d(support[2] * e[0] - e[2] * support[0], support[2] * e[1] - e[2] * support[1], support[2] * offset)
+
+
+@wp.func
+def _propose(cells: Soup, r: Ring, corners: wp.array2d[wp.vec3i]) -> wp.vec4l:
+    # Three consecutive vertices of a convex cell span a positive-area
+    # triangle. Use its centroid as a guess, then check every halfspace
+    # in the original frame with integer arithmetic.
+    plane = cells.planes[r.s - 1]
+    k = witness._dominant(plane)
+    support = witness._coefficients(plane, k)
+    origin = corners[r.origin, 0]
+    prev = _translated(cells, r.start + r.n - 1, support, k, origin, corners)
+    x = wp.float64(0)
+    y = wp.float64(0)
+    for j in range(3):
+        line = _translated(cells, r.start + j, support, k, origin, corners)
+        h = wp.cross(prev, line)
+        if h[2] == wp.float64(0):
+            return wp.vec4l()
+        inv = wp.float64(1) / h[2]
+        x += h[0] * inv
+        y += h[1] * inv
+        prev = line
+    delta = ray._project(origin, k)
+    third = wp.float64(1) / wp.float64(3)
+    x = x * third + wp.float64(delta[0])
+    y = y * third + wp.float64(delta[1])
+    d = wp.float64(67108864)
+    if wp.abs(x) < d and wp.abs(y) < d:
+        u = wp.int64(wp.floor(x * d + wp.float64(0.5)))
+        v = wp.int64(wp.floor(y * d + wp.float64(0.5)))
+        den = wp.int64(67108864)
+        if witness._strict64(cells.planes, cells.edges, r.start, r.n, witness._rotate(plane, k), k, u, v, den):
+            return wp.vec4l(wp.int64(k), u, v, den)
     return wp.vec4l()
 
 
@@ -180,7 +222,7 @@ def _prepare(bvh: tree.Tree, g: hits.Geometry, f: Forest, o: _Output):
         _invalidate(queries, t)
         return
     r = f.cells.rings[t]
-    q = _propose(f.cells, r)
+    q = _propose(f.cells, r, g.attrs.corners)
     if q[3] == wp.int64(0):
         wp.atomic_add(f.totals, 8, 1)
         q = witness.point64(f.cells.planes, r.s, f.cells.edges, r.start, r.n)
@@ -280,16 +322,25 @@ def _resolve(f: Forest, o: _Output):
 @wp.kernel
 def _emit(f: Forest, attrs: Data, o: _Output):
     node = wp.tid()
-    if (f.totals[1] | f.totals[7]) != 0:
-        return
     if node == 0:
-        total = o.offsets[f.roots]
+        # The contact pass has released status words 12 and 13.
+        f.totals[13] = wp.where(f.totals[7] != 0, 2, int(f.totals[1] != 0))
+        if (f.totals[1] | f.totals[7]) != 0:
+            for j in range(3):
+                f.totals[10 + j] = 0
+            return
+        total = o.offsets[f.roots] - o.offsets[0]
         f.totals[10] = int(total >> wp.int64(32))
         f.totals[11] = int(total & wp.int64(4294967295))
+        f.totals[12] = int(o.offsets[0])
+    if (f.totals[1] | f.totals[7]) != 0:
+        return
+    if node < 4 * f.roots and o.remap[node + 1] != o.remap[node]:
+        o.mesh.planes[int(o.remap[node])] = f.cells.planes[node]
     if node >= f.roots + 2 * f.totals[4] or o.flags[node] == 0:
         return
     r = f.cells.rings[node]
-    offset = o.offsets[r.origin]
+    offset = o.offsets[r.origin] - o.offsets[0]
     p = node
     while p >= f.roots:
         if ((p - f.roots) & 1) != 0:
@@ -316,16 +367,6 @@ def _emit(f: Forest, attrs: Data, o: _Output):
     r.origin = i
     r.s = _ref(o.remap, r.s) * o.flags[node]
     o.mesh.rings[i] = r
-
-
-@wp.kernel
-def _end(f: Forest, o: _Output):
-    # Staging counters 12 and 13 are dead after contact generation.
-    f.totals[12] = int(o.remap[f.roots * 4])
-    f.totals[13] = wp.where(f.totals[7] != 0, 2, int(f.totals[1] != 0))
-    if f.totals[13] != 0:
-        for j in range(3):
-            f.totals[10 + j] = 0
 
 
 @wp.kernel
@@ -410,10 +451,15 @@ class _Plan:
         o.flags = wp.empty(n + 2 * limit, dtype=int, device=device)
         o.symbolic = wp.empty(2 * limit, dtype=int, device=device)
         o.winding = wp.empty((2 * limit, 5), dtype=int, device=device)
-        o.live = wp.empty(4 * n + 1, dtype=wp.int64, device=device)
-        o.remap = wp.empty_like(o.live)
-        o.weights = wp.empty(n + 2 * limit, dtype=wp.int64, device=device)
-        o.offsets = wp.empty(n + 1, dtype=wp.int64, device=device)
+        # One exclusive scan of [4*n plane marks | n root weights | 0].
+        # The first root offset also gives the total plane count. Even
+        # including those marks, the low word is at most 7*n + 4*limit,
+        # below 2**31 by the page check. Child weights stay out of the scan.
+        self._counts = wp.empty(5 * n + 2 * limit, dtype=wp.int64, device=device)
+        o.live = self._counts[: 4 * n]
+        o.weights = self._counts[4 * n :]
+        o.remap = wp.empty(5 * n + 1, dtype=wp.int64, device=device)
+        o.offsets = o.remap[4 * n :]
         self._query = query.allocate(n + 2 * limit, device, staged=indices is None)
         g = hits.Geometry()
         g.queries = self._query.queries
@@ -429,7 +475,7 @@ class _Plan:
         self.output.back = o.back
         self.output.counts = self.totals[10:14]
         self._temp = wp.empty(
-            wp.utils.array_scan_temp_storage_size(4 * n + 1, wp.int64, device), dtype=wp.uint8, device=device
+            wp.utils.array_scan_temp_storage_size(5 * n + 1, wp.int64, device), dtype=wp.uint8, device=device
         )
         self._launched = False
         with wp.ScopedCapture(device=device, force_module_load=False) as cap:
@@ -469,11 +515,8 @@ class _Plan:
 
     def _publish(self):
         s, f, o = self.scene, self._forest, self._out
-        wp.utils.array_scan(o.weights[: s.n + 1], o.offsets, inclusive=False, temp_storage=self._temp)
-        wp.utils.array_scan(o.live, o.remap, inclusive=False, temp_storage=self._temp)
-        wp.launch(_copy_planes, 4 * s.n, [self._planes, o.remap, o.mesh.planes], device=s.device)
-        wp.launch(_emit, len(o.flags), [f, self._attrs, o], device=s.device)
-        wp.launch(_end, 1, [f, o], device=s.device)
+        wp.utils.array_scan(self._counts[: 5 * s.n + 1], o.remap, inclusive=False, temp_storage=self._temp)
+        wp.launch(_emit, max(4 * s.n, len(o.flags)), [f, self._attrs, o], device=s.device)
 
     def _replay(self):
         wp.capture_launch(self._graph)
