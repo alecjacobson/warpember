@@ -39,8 +39,14 @@ def _project(a: wp.vec3i, k: int) -> wp.vec3i:
 
 
 @wp.func
+def _break_tie(a: wp.vec3i, b: wp.vec3i) -> bool:
+    # At an exact edge, test the coefficients of eps and eps^2 in order.
+    return wp.where(a[1] == b[1], b[0] > a[0], a[1] > b[1])
+
+
+@wp.func
 def _positive64(a: wp.vec3i, b: wp.vec3i, x: wp.int64, y: wp.int64, den: wp.int64) -> bool:
-    # Edge directions are below 2^26 in magnitude, displacements
+    # Edge directions are below 2^27 in magnitude, displacements
     # below 2^53. Two signed digits suffice for each displacement.
     u = x - den * wp.int64(a[0])
     v = y - den * wp.int64(a[1])
@@ -50,13 +56,30 @@ def _positive64(a: wp.vec3i, b: wp.vec3i, x: wp.int64, y: wp.int64, den: wp.int6
     high = dx * (v >> _SHIFT) - dy * (u >> _SHIFT) + (low >> _SHIFT)
     if high != wp.int64(0):
         return high > wp.int64(0)
-    # Break a zero edge test by the two formal perturbations.
-    boundary = wp.where(a[1] == b[1], b[0] > a[0], a[1] > b[1])
-    return wp.where((low & _MASK) == wp.int64(0), boundary, True)
+    return wp.where((low & _MASK) == wp.int64(0), _break_tie(a, b), True)
+
+
+@wp.func
+def _positive_small(a: wp.vec3i, b: wp.vec3i, x: int, y: int, den: int) -> int:
+    # For den <= 8, each numerator is below 2^29 in magnitude, so both
+    # differences fit int32 even for operands at opposite grid limits.
+    # An edge component is below 2^27. Each product fits in 57 magnitude
+    # bits and their signed difference fits comfortably in int64.
+    u = wp.int64(b[0] - a[0]) * wp.int64(y - den * a[1])
+    v = wp.int64(b[1] - a[1]) * wp.int64(x - den * a[0])
+    return int(wp.where(u == v, _break_tie(a, b), u > v))
 
 
 @wp.func
 def _hit64(a: wp.vec3i, b: wp.vec3i, c: wp.vec3i, x: wp.int64, y: wp.int64, den: wp.int64) -> bool:
+    if den <= wp.int64(8):
+        # Centroids and coarse witnesses can use single-word edge tests.
+        # Compare all three sign bits without diverging on the first miss.
+        i, j, d = int(x), int(y), int(den)
+        p = _positive_small(a, b, i, j, d)
+        q = _positive_small(b, c, i, j, d)
+        r = _positive_small(c, a, i, j, d)
+        return ((p ^ q) | (p ^ r)) == 0
     positive = _positive64(a, b, x, y, den)
     return _positive64(b, c, x, y, den) == positive and _positive64(c, a, x, y, den) == positive
 

@@ -48,7 +48,7 @@ def _inside(a: wp.vec2i, b: wp.vec2i, d: wp.vec2i, e: wp.vec2i, f: wp.vec2i) -> 
     return wp.max(_orient(u, d - a), wp.max(_orient(u, e - a), _orient(u, f - a))) > wp.int64(0)
 
 
-@wp.func
+@wp.func(inline=False)
 def _coplanar(a: wp.vec3i, b: wp.vec3i, c: wp.vec3i, d: wp.vec3i, e: wp.vec3i, f: wp.vec3i, n: wp.vec3l) -> int:
     # Drop any axis with nonzero normal component. Orient both projections
     # counterclockwise and reject a separating edge of either triangle.
@@ -88,18 +88,29 @@ def contact(a: wp.vec3i, b: wp.vec3i, c: wp.vec3i, d: wp.vec3i, e: wp.vec3i, f: 
     Require two nondegenerate original triangles with integer coordinates
     of magnitude below 2^26. A point or boundary-only touch needs no cut.
     """
-    n = _normal(b - a, c - a)
-    u = _side(n, d - a)
-    v = _side(n, e - a)
-    w = _side(n, f - a)
+    # Use the first corner as origin throughout. Its translated value
+    # is constant even in the endpoint tests, reducing the live inputs.
+    # Every subsequent difference is still between two original points
+    # and has magnitude below 2^27 per coordinate.
+    b = b - a
+    c = c - a
+    d = d - a
+    e = e - a
+    f = f - a
+    a = wp.vec3i()
+    n = _normal(b, c)
+    u = _side(n, d)
+    v = _side(n, e)
+    w = _side(n, f)
+    if (u | v | w) == 0:
+        return _coplanar(a, b, c, d, e, f, n)
     # At least two strictly same-side vertices and none opposite leave
     # at most a single contact point.
     if wp.abs(u + v + w) >= 2:
         return 0
-    if (u | v | w) == 0:
-        return _coplanar(a, b, c, d, e, f, n)
+
     m = _normal(e - d, f - d)
-    x = _side(m, a - d)
+    x = _side(m, -d)
     y = _side(m, b - d)
     z = _side(m, c - d)
     if wp.abs(x + y + z) >= 2:

@@ -2,12 +2,12 @@
 
 import warp as wp
 
-from . import candidates, corner, forest, hits, query, ray, tree, witness
+from . import candidates, columns, corner, forest, hits, indexed, query, ray, tree, witness
 from .exact_io import _copy_planes, _ref
 from .forest import Forest
-from .model import GeometryError, Mesh, Status, check_size
+from .model import GeometryError, Mesh, Status, bind, check_size
 from .planes import Plane, _fp_offset
-from .rings import Data, Soup, copy_data, data, soup
+from .rings import Data, Ring, Soup, copy_data, data, soup
 from .select import UNION, code
 
 wp.set_module_options({"enable_backward": False})
@@ -93,67 +93,25 @@ def _save(f: Forest, o: _Output, node: int, label: wp.vec4i):
     wp.atomic_add(o.weights, p, weight)
 
 
-@wp.kernel
-def _prepare(bvh: tree.Tree, g: hits.Geometry, f: Forest, o: _Output):
-    t = wp.tid()
-    d = g.attrs
+@wp.func
+def _propose(cells: Soup, r: Ring) -> wp.vec4l:
+    # Use the full dyadic grid even for the floating-point proposal. Its
+    # rounded transverse numerators are exact binary64 integers below
+    # 2**53. Only a certified strictly interior point may be used.
+    k, support, x, y, valid = witness._center(cells.planes, cells.planes[r.s - 1], cells.edges, r.start, r.n)
+    if valid:
+        d = wp.float64(67108864)
+        u = wp.floor(x * d + wp.float64(0.5))
+        v = wp.floor(y * d + wp.float64(0.5))
+        if witness._strict(cells.planes, cells.edges, r.start, r.n, support, k, u, v, d):
+            return wp.vec4l(wp.int64(k), wp.int64(u), wp.int64(v), wp.int64(67108864))
+    return wp.vec4l()
+
+
+@wp.func
+def _store(g: hits.Geometry, t: int, node: int, i: int, q: wp.vec4l, x: int, y: int, z: int, box: tree.Node):
     queries = g.queries
-    total = f.roots + 2 * f.totals[4]
-    if (f.totals[1] | f.totals[7]) != 0:
-        total = 0
-    if t == 0:
-        queries.count[0] = total
-    if t >= total:
-        return
-    node = t
-    if t < f.roots:
-        node = bvh.order[t]
-    if f.child[node] != 0:
-        queries.lo[t] = wp.vec3i(268435456)
-        queries.hi[t] = wp.vec3i(-268435456)
-        queries.node[t] = -1
-        return
-    r = f.cells.rings[node]
-    i = r.origin
-    a, b, c = d.corners[i, 0], d.corners[i, 1], d.corners[i, 2]
-    q = wp.vec4l()
-    if t < f.roots:
-        axis = ray.nearest(bvh, a, b, c)
-        center = ray._project(a + b + c, axis)
-        q = wp.vec4l(wp.int64(axis), wp.int64(center[0]), wp.int64(center[1]), wp.int64(3))
-    else:
-        guess = witness.point(f.cells.planes, r.s, f.cells.edges, r.start, r.n)
-        q = wp.vec4l(guess)
-        if guess[3] == 0:
-            wp.atomic_add(f.totals, 8, 1)
-            q = witness.point64(f.cells.planes, r.s, f.cells.edges, r.start, r.n)
-            if q[3] == wp.int64(0):
-                row = wp.atomic_add(f.totals, 9, 1)
-                o.symbolic[row] = node
-                for h in range(5):
-                    o.winding[row, h] = 0
-                queries.lo[t] = wp.vec3i(268435456)
-                queries.hi[t] = wp.vec3i(-268435456)
-                queries.node[t] = -1
-                return
     k = int(q[0])
-    x = int(wp.floor(wp.float64(q[1]) / wp.float64(q[3])))
-    y = int(wp.floor(wp.float64(q[2]) / wp.float64(q[3])))
-    box = bvh.nodes[0]
-    # The transverse floors are exact (dyadic or thirds). Reconstruct
-    # the axial height from normalized radix digits, never from nearly
-    # cancelling plane products. After the top two digits the partial
-    # value fits 53 bits. Further operations have absolute error below
-    # 2^-18 grid units after division. Pad for rounding and truncation.
-    z = (a[k] + b[k] + c[k]) // 3
-    if t >= f.roots:
-        u = ray._project(a, k)
-        normal = ray._normal(ray._project(b, k) - u, ray._project(c, k) - u)
-        height = ray._numerator(u, normal, q[1], q[2], q[3])
-        value = wp.float64(height[3])
-        for j in range(3):
-            value = value * wp.float64(268435456) + wp.float64(height[2 - j])
-        z = int(value / (wp.float64(normal[2]) * wp.float64(q[3])))
     outward = 2 * z > box.lo[k] + box.hi[k]
     bottom = wp.max(-67108865, z - 2)
     top = wp.min(67108863, z + 2)
@@ -175,6 +133,75 @@ def _prepare(bvh: tree.Tree, g: hits.Geometry, f: Forest, o: _Output):
     g.owner[t] = i
     for h in range(5):
         g.winding[t, h] = 0
+
+
+@wp.func
+def _invalidate(queries: hits.Queries, t: int):
+    queries.lo[t] = wp.vec3i(268435456)
+    queries.hi[t] = wp.vec3i(-268435456)
+    queries.node[t] = -1
+
+
+@wp.kernel
+def _centroid_kernel(bvh: tree.Tree, g: hits.Geometry, f: Forest, o: _Output):
+    t = wp.tid()
+    o.weights[t] = wp.int64(0)
+    o.flags[t] = 0
+    if t == 0:
+        o.weights[f.roots] = wp.int64(0)
+    if (f.totals[1] | f.totals[7]) != 0:
+        if t == 0:
+            g.queries.count[0] = 0
+        return
+    if t == 0:
+        g.queries.count[0] = f.roots + 2 * f.totals[4]
+    node = bvh.order[t]
+    if f.child[node] != 0:
+        _invalidate(g.queries, t)
+        return
+    d = g.attrs
+    a, b, c = d.corners[node, 0], d.corners[node, 1], d.corners[node, 2]
+    axis = ray.nearest(bvh, a, b, c)
+    center = ray._project(a + b + c, axis)
+    q = wp.vec4l(wp.int64(axis), wp.int64(center[0]), wp.int64(center[1]), wp.int64(3))
+    _store(g, t, node, node, q, center[0] // 3, center[1] // 3, center[2] // 3, bvh.nodes[0])
+
+
+@wp.kernel
+def _prepare(bvh: tree.Tree, g: hits.Geometry, f: Forest, o: _Output):
+    u = wp.tid()
+    t = u + f.roots
+    queries = g.queries
+    if t >= queries.count[0]:
+        return
+    o.weights[t] = wp.int64(0)
+    o.flags[t] = 0
+    if f.child[t] != 0:
+        _invalidate(queries, t)
+        return
+    r = f.cells.rings[t]
+    q = _propose(f.cells, r)
+    if q[3] == wp.int64(0):
+        wp.atomic_add(f.totals, 8, 1)
+        q = witness.point64(f.cells.planes, r.s, f.cells.edges, r.start, r.n)
+        if q[3] == wp.int64(0):
+            row = wp.atomic_add(f.totals, 9, 1)
+            o.symbolic[row] = t
+            for h in range(5):
+                o.winding[row, h] = 0
+            _invalidate(queries, t)
+            return
+    k = int(q[0])
+    x = int(q[1] >> wp.int64(26))
+    y = int(q[2] >> wp.int64(26))
+    # The projection drops a largest normal component. After division
+    # each coordinate term has magnitude below 2**26 and the offset term
+    # below 3*2**26. Sixteen binary64 roundings per term contribute less
+    # than 2**-19 height error. Pad for truncation and endpoint ties.
+    normal = witness._coefficients(f.cells.planes[r.s - 1], k)
+    value = normal[0] * wp.float64(q[1]) + normal[1] * wp.float64(q[2]) + normal[3] * wp.float64(q[3])
+    z = int(-value / (normal[2] * wp.float64(q[3])))
+    _store(g, t, t, r.origin, q, x, y, z, bvh.nodes[0])
 
 
 @wp.kernel
@@ -301,25 +328,47 @@ def _end(f: Forest, o: _Output):
             f.totals[10 + j] = 0
 
 
-class PairPlan:
-    """Capture an exact Boolean for repeated, device-resident CUDA use.
+@wp.kernel
+def _join_kernel(a: tree.Tree, b: tree.Tree, result: tree.Tree):
+    # The prepared ray path needs only the joint root, Morton runs and
+    # leaf boxes for symbolic rescue. Interior nodes are never visited.
+    i = wp.tid()
+    n = a.order.shape[0]
+    m = b.order.shape[0]
+    if i == 0:
+        root = tree.Node()
+        root.lo = wp.min(a.nodes[0].lo, b.nodes[0].lo)
+        root.hi = wp.max(a.nodes[0].hi, b.nodes[0].hi)
+        result.nodes[0] = root
+    leaf = tree.Node()
+    if i < n:
+        leaf = a.nodes[n - 1 + i]
+    else:
+        leaf = b.nodes[m - 1 + i - n]
+        leaf.child -= n
+    result.order[i] = -1 - leaf.child
+    result.nodes[n + m - 1 + i] = leaf
 
-    Args:
-        scene: Nonempty result of binding two original triangle imports with
-            default jumps. Requires CUDA graph conditional nodes (CUDA 12.4+).
-        indicator: Selection to apply after computing signed winding pairs.
-        capacity: Maximum number of directed cuts, simultaneously queued
-            segments and splits. A separate edge arena reserves 16 integers
-            per split. On exhaustion retry with a larger plan.
 
-    Use the same stream for construction, launches and consumption, or
-    explicitly order these operations with events. Plans own mutable scratch
-    and output. Keep the plan alive until all enqueued work completes.
+class MeshIndex:
+    """Index one immutable, nonempty imported CUDA mesh in its grid frame.
+
+    Build once per operand to reuse the same index in independent pairings.
+    Setup reads allocation counts. No contact between distinct operands is
+    computed until a plan is launched. Keep all mesh arrays immutable.
     """
 
-    def __init__(self, scene, indicator=UNION, *, capacity=None):
-        if not getattr(scene, "_pair", False) or not scene.n or not scene.device.is_cuda:
-            raise ValueError("expected a nonempty bound CUDA pair of triangle imports with default jumps")
+    def __init__(self, mesh):
+        if not isinstance(mesh, Mesh) or not mesh.device.is_cuda:
+            raise ValueError("expected a CUDA mesh")
+        self.contacts = indexed.index(mesh)
+        self.columns = columns.index(mesh)
+        self.mesh = mesh
+
+
+class _Plan:
+    def _initialize(self, scene, indicator, capacity, indices=None):
+        self._indices = indices
         self.scene = scene
         self.indicator = indicator
         n = scene.n
@@ -331,14 +380,25 @@ class PairPlan:
         # arena. Live leaf edges total at most 3*n + 4*limit.
         check_size(9 * n + 26 * limit)
         self.capacity = limit
-        self._bvh = tree.allocate(n, device)
-        self._work = candidates.allocate(n, limit, device)
+        if indices is None:
+            self._bvh = tree.allocate(n, device)
+            self._tree = self._bvh.tree
+            self._work = candidates.allocate(n, limit, device)
+            self._planes = wp.empty_like(scene.planes)
+            self._attrs = data(n, device)
+            self._stage_input(scene)
+        else:
+            a, b = indices[0].contacts, indices[1].contacts
+            self._tree = tree.Tree()
+            self._tree.nodes = wp.empty(2 * n - 1, dtype=tree.Node, device=device)
+            self._tree.order = wp.empty(n, dtype=int, device=device)
+            wp.launch(_join_kernel, n, [a.tree, b.tree, self._tree], device=device)
+            self._work = indexed.allocate(a, b, limit)
+            self._planes = scene.planes
+            self._attrs = scene.attrs
         self._forest = forest.allocate(scene, self._work.cuts, limit)
         self.totals = self._forest.totals
-        self._planes = wp.empty_like(scene.planes)
-        self._attrs = data(n, device)
         self._forest.cells.planes = self._planes
-        self._stage_input(scene)
         o = _Output()
         o.op = code(indicator)
         o.mesh = soup(n + limit, 3 * n + 4 * limit, wp.empty(4 * n, dtype=Plane, device=device), device)
@@ -353,7 +413,7 @@ class PairPlan:
         o.remap = wp.empty_like(o.live)
         o.weights = wp.empty(n + 2 * limit, dtype=wp.int64, device=device)
         o.offsets = wp.empty(n + 1, dtype=wp.int64, device=device)
-        self._query = query.allocate(n + 2 * limit, device)
+        self._query = query.allocate(n + 2 * limit, device, staged=indices is None)
         g = hits.Geometry()
         g.queries = self._query.queries
         g.attrs = self._attrs
@@ -382,19 +442,26 @@ class PairPlan:
 
     def _build(self):
         self.totals.zero_()
-        tree.build(self._bvh, self._attrs.corners)
-        candidates.find(self._work, self._bvh.tree, self._attrs.corners)
+        if self._indices is None:
+            tree.build(self._bvh, self._attrs.corners)
+            candidates.find(self._work, self._tree, self._attrs.corners)
+        else:
+            a, b = self._indices
+            indexed.find(self._work, a.contacts, b.contacts, self._attrs.corners)
         forest.partition(self._work.cuts, self._forest)
 
     def _classify(self):
         s, f, o = self.scene, self._forest, self._out
-        o.flags.zero_()
-        o.weights.zero_()
         o.live.zero_()
-        args = [self._bvh.tree, self._attrs, f, o]
-        self._query.totals.zero_()
-        wp.launch(_prepare, len(o.flags), [self._bvh.tree, self._geometry, f, o], device=s.device, block_dim=64)
-        query.find(self._query, self._bvh.tree, self._geometry)
+        args = [self._tree, self._attrs, f, o]
+        wp.launch(_centroid_kernel, s.n, [self._tree, self._geometry, f, o], device=s.device, block_dim=128)
+        wp.launch(_prepare, 2 * self.capacity, [self._tree, self._geometry, f, o], device=s.device, block_dim=64)
+        if self._indices is None:
+            self._query.totals.zero_()
+            query.find(self._query, self._tree, self._geometry)
+        else:
+            a, b = self._indices
+            columns.find(a.columns, b.columns, self._geometry)
         wp.launch(_gather, len(o.flags), [self._geometry, f, o], device=s.device)
         wp.launch(_global, 262144, args, device=s.device, block_dim=64)
         wp.launch(_resolve, 2 * self.capacity, [f, o], device=s.device)
@@ -407,22 +474,7 @@ class PairPlan:
         wp.launch(_emit, len(o.flags), [f, self._attrs, o], device=s.device)
         wp.launch(_end, 1, [f, o], device=s.device)
 
-    def launch(self, scene=None):
-        """Enqueue the full Boolean and return device buffers without a host read.
-
-        Args:
-            scene: Optional replacement pair on the same CUDA device with the
-                same total number of triangles. Copy its exact inputs on the
-                device and retain them for subsequent calls.
-
-        Returns:
-            A DeviceResult whose counts and status become valid in stream order.
-        """
-        if scene is not None:
-            if not getattr(scene, "_pair", False) or scene.n != self.scene.n or scene.device != self.scene.device:
-                raise ValueError("replacement must be a triangle pair of the same size on the same device")
-            self._stage_input(scene)
-            self.scene = scene
+    def _replay(self):
         wp.capture_launch(self._graph)
         self._launched = True
         return self.output
@@ -457,3 +509,69 @@ class PairPlan:
         result._selected = True
         result._computed = True
         return result
+
+
+class PairPlan(_Plan):
+    """Capture an exact Boolean for repeated, device-resident CUDA use.
+
+    Args:
+        scene: Nonempty result of binding two original triangle imports with
+            default jumps. Requires CUDA graph conditional nodes (CUDA 12.4+).
+        indicator: Selection to apply after computing signed winding pairs.
+        capacity: Maximum number of directed cuts, simultaneously queued
+            segments and splits. A separate edge arena reserves 16 integers
+            per split. On exhaustion retry with a larger plan.
+
+    Use the same stream for construction, launches and consumption, or
+    explicitly order these operations with events. Plans own mutable scratch
+    and output. Keep the plan alive until all enqueued work completes.
+    """
+
+    def __init__(self, scene, indicator=UNION, *, capacity=None):
+        if not getattr(scene, "_pair", False) or not scene.n or not scene.device.is_cuda:
+            raise ValueError("expected a nonempty bound CUDA pair of triangle imports with default jumps")
+        self._initialize(scene, indicator, capacity)
+
+    def launch(self, scene=None):
+        """Enqueue the full Boolean and return device buffers without a host read.
+
+        Args:
+            scene: Optional replacement pair on the same CUDA device with the
+                same total number of triangles. Copy its exact inputs on the
+                device and retain them for subsequent calls.
+
+        Returns:
+            A DeviceResult whose counts and status become valid in stream order.
+        """
+        if scene is not None:
+            if not getattr(scene, "_pair", False) or scene.n != self.scene.n or scene.device != self.scene.device:
+                raise ValueError("replacement must be a triangle pair of the same size on the same device")
+            self._stage_input(scene)
+            self.scene = scene
+        return self._replay()
+
+
+class IndexedPlan(_Plan):
+    """Capture a Boolean on independent immutable CUDA mesh indices.
+
+    Args:
+        left: First MeshIndex in the common grid frame.
+        right: Second MeshIndex on the same device and in the same frame.
+        indicator: Selection to apply after computing signed winding pairs.
+        capacity: Maximum directed cuts, queued segments and splits. Retry
+            with more space if the result reports insufficient capacity.
+
+    Bind and capture once per pair. Each launch recomputes cross contacts,
+    all subdivisions, winding labels and output. Enqueue work and consume
+    the result on the same stream. Keep the plan alive through consumption.
+    """
+
+    def __init__(self, left, right, indicator=UNION, *, capacity=None):
+        if not isinstance(left, MeshIndex) or not isinstance(right, MeshIndex):
+            raise TypeError("expected two MeshIndex operands")
+        scene = bind([left.mesh, right.mesh])
+        self._initialize(scene, indicator, capacity, (left, right))
+
+    def launch(self):
+        """Enqueue a full solve, returning device buffers valid until the next launch."""
+        return self._replay()

@@ -19,13 +19,13 @@ class _Workspace:
     totals: wp.array
 
 
-def allocate(size, device):
+def allocate(size, device, *, staged=True):
     """Reserve ray and traversal storage for a positive maximum query count."""
     if type(size) is not int:
         raise TypeError("query capacity must be an integer")
     if size < 1:
         raise ValueError("query capacity must be positive")
-    capacity = min(64 * size, 2**24)
+    capacity = min(64 * size, 2**24) if staged else 0
     check_size(size + capacity)
     queries = Queries()
     queries.lo = wp.empty(size, dtype=wp.vec3i, device=device)

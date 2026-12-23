@@ -8,6 +8,12 @@ from .model import check_size
 
 wp.set_module_options({"enable_backward": False})
 
+# The high 18 Morton bits address the histogram. Sort the 12 remaining
+# bits together with the original 17-bit input rank to break ties exactly.
+_BUCKETS = 1 << 18
+_INDEX_LIMIT = 1 << 17
+_DENSE = 1024
+
 
 @wp.struct
 class Node:
@@ -47,6 +53,9 @@ class _Workspace:
     keys: wp.array
     indices: wp.array
     extent: wp.array
+    counts: wp.array
+    offsets: wp.array
+    temp: wp.array
 
 
 def allocate(n, device):
@@ -67,7 +76,16 @@ def allocate(n, device):
     tree.max_size = sizes[:nodes]
     tree.order = indices[:n]
     tree.width = wp.empty(nodes, dtype=int, device=device)
-    return _Workspace(tree, lower, upper, sizes, keys, indices, wp.empty(2, dtype=wp.vec3i, device=device))
+    # A final exclusive-scan entry supplies the end of the last bucket.
+    # Use the regular stable radix sort outside the packed CUDA range.
+    bins = _BUCKETS + 1 if tree.order.device.is_cuda and 1024 <= n <= _INDEX_LIMIT else 1
+    counts = wp.empty(bins, dtype=int, device=device)
+    offsets = wp.empty_like(counts)
+    temp_bytes = wp.utils.array_scan_temp_storage_size(bins, wp.int32, device) if bins > 1 else 0
+    temp = wp.empty(temp_bytes, dtype=wp.uint8, device=device)
+    return _Workspace(
+        tree, lower, upper, sizes, keys, indices, wp.empty(2, dtype=wp.vec3i, device=device), counts, offsets, temp
+    )
 
 
 @wp.kernel
@@ -89,6 +107,31 @@ def _extent(corners: wp.array2d[wp.vec3i], extent: wp.array[wp.vec3i]):
     wp.atomic_max(extent, 1, hi)
 
 
+@wp.kernel
+def _extent_parallel(corners: wp.array2d[wp.vec3i], extent: wp.array[wp.vec3i]):
+    # One global update per warp. Repeat the last face in a partial
+    # block so every lane participates in all six reductions.
+    block, lane = wp.tid()
+    begin = block * 128 + lane
+    i = wp.min(begin, corners.shape[0] - 1)
+    a = corners[i, 0]
+    b = corners[i, 1]
+    c = corners[i, 2]
+    lo = wp.min(a, wp.min(b, c))
+    hi = wp.max(a, wp.max(b, c))
+    for r in range(1, 4):
+        j = wp.min(begin + 32 * r, corners.shape[0] - 1)
+        for v in range(3):
+            lo = wp.min(lo, corners[j, v])
+            hi = wp.max(hi, corners[j, v])
+    for k in range(3):
+        lo[k] = wp.tile_min(wp.tile(lo[k]))[0]
+        hi[k] = wp.tile_max(wp.tile(hi[k]))[0]
+    if lane == 0:
+        wp.atomic_min(extent, 0, lo)
+        wp.atomic_max(extent, 1, hi)
+
+
 @wp.func
 def _spread(x: int) -> int:
     # Keep every intermediate below 2**31, including before the bit masks.
@@ -105,6 +148,7 @@ def _morton(
     bits: int,
     keys: wp.array[int],
     indices: wp.array[int],
+    counts: wp.array[int],
 ):
     i = wp.tid()
     a = corners[i, 0]
@@ -127,8 +171,82 @@ def _morton(
             # the center. Masking keeps any out-of-grid hint conservative.
             digit = int(((twice * wp.int64(512)) >> wp.int64(bits)) & wp.int64(1023))
         key = key | (_spread(digit) << k)
-    keys[i] = key
-    indices[i] = i
+    if counts.shape[0] > 1:
+        keys[corners.shape[0] + i] = key
+        indices[i] = wp.atomic_add(counts, key >> 12, 1)
+    else:
+        keys[i] = key
+        indices[i] = i
+
+
+@wp.kernel
+def _scatter(keys: wp.array[int], indices: wp.array[int], offsets: wp.array[int], n: int):
+    # Atomic insertion order is arbitrary. Only the bucket span matters.
+    # The second halves hold unsorted keys and packed bucket entries.
+    i = wp.tid()
+    key = keys[n + i]
+    bucket = key >> 12
+    packed = ((key & 4095) << 17) | i
+    indices[n + offsets[bucket] + indices[i]] = packed
+
+
+@wp.kernel
+def _chunks(keys: wp.array[int], indices: wp.array[int], offsets: wp.array[int], n: int):
+    # Sort disjoint, complete 256-element windows only inside dense
+    # buckets. Every lane reads the same first entry and takes the same
+    # branch. The input rank makes every packed key unique.
+    block, _ = wp.tid()
+    start = block * 256
+    face = indices[n + start] & (_INDEX_LIMIT - 1)
+    bucket = keys[n + face] >> 12
+    begin = offsets[bucket]
+    end = offsets[bucket + 1]
+    if end - begin > _DENSE and start + 256 <= end:
+        items = wp.tile_load(indices, shape=256, offset=n + start)
+        dummy = wp.tile_zeros(shape=256, dtype=int)
+        wp.tile_sort(items, dummy)
+        wp.tile_store(indices, items, offset=n + start)
+
+
+@wp.kernel
+def _rank(keys: wp.array[int], indices: wp.array[int], offsets: wp.array[int], n: int):
+    # Four lanes count strictly smaller packed keys in the bucket. The
+    # last tile may have excess lanes, which participate without writing.
+    block, lane = wp.tid()
+    at = block * 8 + lane // 4
+    i = wp.min(at, n - 1)
+    item = indices[n + i]
+    face = item & (_INDEX_LIMIT - 1)
+    key = keys[n + face]
+    bucket = key >> 12
+    start = offsets[bucket]
+    stop = offsets[bucket + 1]
+    local = int(0)
+    end = stop
+    if stop - start > _DENSE:
+        # Search each sorted window independently. Count the two partial
+        # windows by inspection, just as for small buckets. A window has
+        # 257 possible counts, so test the final entry after eight steps.
+        end = (start + 255) & -256
+        last = stop & -256
+        for j in range(last + lane % 4, stop, 4):
+            local += int(indices[n + j] < item)
+        for j in range(end + 256 * (lane % 4), last, 1024):
+            cursor = j
+            for k in range(8):
+                step = 128 >> k
+                if indices[n + cursor + step - 1] < item:
+                    cursor += step
+            local += cursor - j + int(indices[n + cursor] < item)
+    for j in range(start + lane % 4, end, 4):
+        local += int(indices[n + j] < item)
+    parts = wp.tile(local)
+    rank = start
+    for j in range(4):
+        rank += parts[(lane // 4) * 4 + j]
+    if lane % 4 == 0 and at < n:
+        keys[rank] = key
+        indices[rank] = face
 
 
 @wp.func
@@ -211,37 +329,46 @@ def _branches(
     upper: wp.array[wp.vec3i],
     sizes: wp.array[wp.uint32],
     width: wp.array[int],
+    offsets: wp.array[int],
     n: int,
 ):
-    i = wp.tid()
-    # Karras radix nodes are numbered by the endpoint away from the parent
-    # split. Node 0 sees the left sentinel and spans the entire sorted run.
-    left = _distance(keys, n, i, i - 1)
-    right = _distance(keys, n, i, i + 1)
-    step = int(1)
-    if left < right:
-        step = -1
-    threshold = wp.max(left, right)
-    length = int(2)
-    while _distance(keys, n, i, i + step * length) < threshold:
-        length *= 2
-    other = i
-    while length > 1:
-        length >>= 1
-        probe = other + step * length
-        if _distance(keys, n, i, probe) < threshold:
-            other = probe
-    first = wp.min(i, other)
-    last = wp.max(i, other)
-    width[i] = step * (last - first + 1)
-    low = first
-    high = last
-    while high - low > 1:
-        mid = (low + high) >> 1
-        if _distance(keys, n, first, mid) < _distance(keys, n, mid, last):
-            low = mid
-        else:
-            high = mid
+    # Exactly one radix split lies between each pair of adjacent leaves.
+    # Find both enclosing endpoints from the split so the left and right
+    # searches can issue independent loads.
+    low = wp.tid()
+    high = low + 1
+    threshold = _distance(keys, n, low, high)
+    first = int(0)
+    last = int(0)
+    if offsets.shape[0] > 1 and threshold >= 4096:
+        # All descendant Morton prefixes share the bits above the split.
+        # Round the bucket down and up to the two aligned boundaries.
+        mask = threshold >> 12
+        mask = mask | (mask >> 1)
+        mask = mask | (mask >> 2)
+        mask = mask | (mask >> 4)
+        mask = mask | (mask >> 8)
+        mask = mask | (mask >> 16)
+        bucket = keys[low] >> 12
+        first = offsets[bucket & ~mask]
+        last = offsets[(bucket | mask) + 1] - 1
+    else:
+        length = int(1)
+        while wp.min(_distance(keys, n, low, low - length), _distance(keys, n, high, high + length)) < threshold:
+            length *= 2
+        first = low
+        last = high
+        while length > 1:
+            length >>= 1
+            first = wp.where(_distance(keys, n, low, first - length) < threshold, first - length, first)
+            last = wp.where(_distance(keys, n, high, last + length) < threshold, last + length, last)
+
+    # Retain Karras numbering. The neighboring boundary with the longer
+    # prefix is the parent split. Equal sentinels select zero at the root.
+    left = _distance(keys, n, first, first - 1)
+    right = _distance(keys, n, last, last + 1)
+    i = wp.where(left > right, last, first)
+    width[i] = wp.where(left > right, first - last - 1, last - first + 1)
     child = low
     if child == first:
         child += n - 1
@@ -304,15 +431,28 @@ def build(workspace, corners, bits=None):
         raise ValueError("bits must be an integer between 1 and 26")
     if bits is None:
         wp.launch(_reset, 1, inputs=[corners, workspace.extent], device=device, block_dim=64)
-        wp.launch(_extent, min(n, 1024), inputs=[corners, workspace.extent], device=device, block_dim=64)
+        if device.is_cuda:
+            wp.launch_tiled(
+                _extent_parallel, dim=(n + 127) // 128, inputs=[corners, workspace.extent], device=device, block_dim=32
+            )
+        else:
+            wp.launch(_extent, min(n, 1024), inputs=[corners, workspace.extent], device=device, block_dim=64)
+    if len(workspace.counts) > 1:
+        workspace.counts.zero_()
     wp.launch(
         _morton,
         n,
-        inputs=[corners, workspace.extent, bits or 0, workspace.keys, workspace.indices],
+        inputs=[corners, workspace.extent, bits or 0, workspace.keys, workspace.indices, workspace.counts],
         device=device,
         block_dim=64,
     )
-    if n > 1:
+    if len(workspace.counts) > 1:
+        wp.utils.array_scan(workspace.counts, workspace.offsets, inclusive=False, temp_storage=workspace.temp)
+        args = [workspace.keys, workspace.indices, workspace.offsets, n]
+        wp.launch(_scatter, n, inputs=args, device=device, block_dim=64)
+        wp.launch_tiled(_chunks, dim=n // 256, inputs=args, device=device, block_dim=64)
+        wp.launch_tiled(_rank, dim=(n + 7) // 8, inputs=args, device=device, block_dim=32)
+    elif n > 1:
         wp.utils.radix_sort_pairs(workspace.keys, workspace.indices, n, end_bit=30)
     wp.launch(
         _leaves,
@@ -337,7 +477,16 @@ def build(workspace, corners, bits=None):
         wp.launch(
             _branches,
             n - 1,
-            inputs=[workspace.keys, tree.nodes, workspace.lower, workspace.upper, workspace.max_size, tree.width, n],
+            inputs=[
+                workspace.keys,
+                tree.nodes,
+                workspace.lower,
+                workspace.upper,
+                workspace.max_size,
+                tree.width,
+                workspace.offsets,
+                n,
+            ],
             device=device,
             block_dim=64,
         )
