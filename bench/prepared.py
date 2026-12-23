@@ -20,6 +20,9 @@ including a smaller final group if needed. A separate timing stream records
 the start, forks to all workers, joins their work and records the end. Each
 worker executes six copies of its own graph per submission. CUDA event times
 include the fork and drain. Host wall times include submission and waiting.
+Use --single-pass for one solve per accepted row in a batch of 50 and
+one stream per row. This includes every output in the verification with
+no intermediate overwrites. Pass the same flag to --summary for this run.
 Both series retain two warmups followed by seven measured samples.
 
 Validate every isolated output and each worker's final output in every timed
@@ -56,10 +59,20 @@ from .pairs import SEED, catalog, cpu_stats, digest, failure, load_asset, machin
 from .recover import REPO, sha
 from .resident_time import BATCHES, REPS, WARMUPS, _records
 
-WIDTH, SLOTS, DRAWS = 10, 6, 2000
+DRAWS = 2000
 MODES = ("ms", "wall_ms")
 REJECTIONS = [143, 325, 380, 431, 538, 632, 672, 741, 821, 937, 954, 982]
 ERRORS = (AssertionError, ValueError, TypeError, OSError, RuntimeError, MemoryError)
+
+
+@dataclass(frozen=True)
+class _Protocol:
+    width: int
+    slots: int
+
+
+_REPEATED = _Protocol(10, 6)
+_SINGLE_PASS = _Protocol(50, 1)
 
 
 @dataclass
@@ -169,18 +182,18 @@ def _compare(tasks):
             prior._same(task.expected, task.plan.mesh().numpy())
 
 
-def _group(tasks, events, group):
+def _group(tasks, events, group, protocol):
     n = len(tasks)
-    require(0 < n <= WIDTH and len({id(t.worker) for t in tasks}) == n, "Stream reused inside a group")
+    require(0 < n <= protocol.width and len({id(t.worker) for t in tasks}) == n, "Stream reused inside a group")
     require(len({id(t.plan) for t in tasks}) == n and len(set(group["source_rows"])) == n, "Duplicate plan or input")
-    group.update(streams=n, calls=n * SLOTS, ms=[], wall_ms=[], checked_finals=0, audited=0)
+    group.update(streams=n, calls=n * protocol.slots, ms=[], wall_ms=[], checked_finals=0, audited=0)
     timing = wp.get_stream()
     for _ in range(prior.COUNT):
         start = perf_counter_ns()
         wp.record_event(events[0])
         for task in tasks:
             task.worker.wait_event(events[0])
-        for _ in range(SLOTS):
+        for _ in range(protocol.slots):
             _submit(tasks)
         for task in tasks:
             timing.wait_stream(task.worker)
@@ -188,7 +201,7 @@ def _group(tasks, events, group):
         _compare(tasks)
         group["checked_finals"] += n
     # Check every slot with a readback barrier before the next overwrite.
-    for _ in range(SLOTS):
+    for _ in range(protocol.slots):
         _submit(tasks)
         _compare(tasks)
         group["audited"] += n
@@ -210,7 +223,7 @@ def _write(stream, record):
     print(json.dumps(record, allow_nan=False), file=stream, flush=True)
 
 
-def run(out, rows, npz):
+def run(out, rows, npz, protocol=_REPEATED):
     """Write one immutable batch or standalone smoke run, retaining every failure."""
     if not rows or len(set(rows)) != len(rows) or min(rows) < 0 or max(rows) >= 1000:
         raise ValueError("Choose distinct indices in 0..999")
@@ -224,8 +237,8 @@ def run(out, rows, npz):
         "seed": SEED,
         "warmups": WARMUPS,
         "repetitions": REPS,
-        "streams": WIDTH,
-        "slots": SLOTS,
+        "streams": protocol.width,
+        "slots": protocol.slots,
         "protocol": {
             "operation": "A-B",
             "index": "separate MeshIndex construction after import",
@@ -241,7 +254,7 @@ def run(out, rows, npz):
     log, groups = out / "timings.jsonl", out / "groups.jsonl"
     failed = 0
     with wp.ScopedDevice(device), log.open("x") as stream, groups.open("x") as grouped:
-        workers = [wp.Stream(device) for _ in range(WIDTH)]
+        workers = [wp.Stream(device) for _ in range(protocol.width)]
         events = [wp.Event(device, enable_timing=True) for _ in range(2)]
         tasks = []
         for i in rows:
@@ -257,10 +270,10 @@ def run(out, rows, npz):
                 print(row["case_id"], repr(exc), flush=True)
             _write(stream, row)
             print(row["case_id"], row["status"], row.get("medians", row.get("detail")), flush=True)
-            if tasks and (len(tasks) == WIDTH or i == rows[-1]):
+            if tasks and (len(tasks) == protocol.width or i == rows[-1]):
                 group = _entry(tasks)
                 try:
-                    _group(tasks, events, group)
+                    _group(tasks, events, group, protocol)
                 except ERRORS as exc:
                     wp.synchronize_device(device)
                     group.update(failure(exc))
@@ -281,12 +294,12 @@ def _positive(values, count):
     require(t.shape == (count,) and np.all(np.isfinite(t) & (t > 0)), "Missing or invalid setup measurements")
 
 
-def _audit(folder, rows, checks, cases, reference):
+def _audit(folder, rows, checks, cases, reference, protocol):
     """Require the exact row order, validation coverage and stream grouping."""
     meta = json.loads((folder / "manifest.json").read_bytes())
     raw = (folder / "groups.jsonl").read_bytes()
     require(meta["reference_sha256"] == reference and meta["groups_sha256"] == sha(raw), "Changed groups or reference")
-    require(meta["streams"] == WIDTH and meta["slots"] == SLOTS, "Changed stream protocol")
+    require(meta["streams"] == protocol.width and meta["slots"] == protocol.slots, "Changed stream protocol")
     require((meta["warmups"], meta["repetitions"], meta["seed"]) == (WARMUPS, REPS, SEED), "Changed repeat protocol")
     for key in ("cases/pairs.jsonl", "cases/pairs-assets.jsonl"):
         require(meta["sources"][key] == sha((REPO / key).read_bytes()), "Changed suite")
@@ -316,15 +329,21 @@ def _audit(folder, rows, checks, cases, reference):
             require(first["status"] == "CAPACITY" and first["capacity"] * 2 == second["capacity"], f"Changed retry {i}")
             _positive([first[k] for k in MODES], 2)
     groups = list(map(json.loads, raw.splitlines()))
-    expected = [good[i : i + WIDTH] for i in range(0, len(good), WIDTH)]
+    expected = [good[i : i + protocol.width] for i in range(0, len(good), protocol.width)]
     require([g["source_rows"] for g in groups] == expected, f"Missing or reordered groups in {folder}")
     for group, ids in zip(groups, expected, strict=True):
         n = len(ids)
         require(group["case_ids"] == [cases[i]["case_id"] for i in ids], "Changed group members")
         require(group["digests"] == [rows[i]["digest"] for i in ids], "Changed group outputs")
         require(group["triangles"] == sum(cases[i]["nA"] + cases[i]["nB"] for i in ids), "Changed triangle count")
-        require(group["status"] == "OK" and group["streams"] == n and group["calls"] == SLOTS * n, "Incomplete group")
-        require(group["checked_finals"] == prior.COUNT * n and group["audited"] == n * SLOTS, "Missing group checks")
+        require(
+            group["status"] == "OK" and group["streams"] == n and group["calls"] == protocol.slots * n,
+            "Incomplete group",
+        )
+        require(
+            group["checked_finals"] == prior.COUNT * n and group["audited"] == n * protocol.slots,
+            "Missing group checks",
+        )
         require(group["medians"] == _medians(group), "Changed group medians")
         require(group["amortized_ms"] == {k: group["medians"][k] / group["calls"] for k in MODES}, "Changed group cost")
     return groups
@@ -363,38 +382,38 @@ def _metrics(elapsed, triangles, calls=None, baseline=None):
     return data
 
 
-def _pool(groups, rows):
+def _pool(groups, rows, protocol):
     """Describe amortized throughput, including unequal group sizes."""
     calls = [g["calls"] for g in groups]
-    triangles = [g["triangles"] * SLOTS for g in groups]
+    triangles = [g["triangles"] * protocol.slots for g in groups]
     summary = {
         "groups": len(groups),
         "throughput_baseline": "isolated indexed launches on these same rows",
         "widths": Counter(g["streams"] for g in groups),
-        "pairs": sum(calls) // SLOTS,
-        "triangles": sum(triangles) // SLOTS,
+        "pairs": sum(calls) // protocol.slots,
+        "triangles": sum(triangles) // protocol.slots,
     }
     for key in MODES:
         times = [g["medians"][key] for g in groups]
-        baseline = [SLOTS * sum(rows[i]["medians"][key] for i in g["source_rows"]) for g in groups]
+        baseline = [protocol.slots * sum(rows[i]["medians"][key] for i in g["source_rows"]) for g in groups]
         metrics = _metrics(times, triangles, calls, baseline)
         metrics.update(
             p50_submission_ms=float(np.median(times)),
-            suite_pass_ms=sum(times) / SLOTS,
+            suite_pass_ms=sum(times) / protocol.slots,
             mean_over_timed_calls_ms=sum(sum(g[key][WARMUPS:]) for g in groups) / (REPS * sum(calls)),
         )
         summary[key] = metrics
     return summary
 
 
-def _summary(rows, groups, checks, counters):
+def _summary(rows, groups, checks, counters, protocol):
     ids = [i for i, r in sorted(rows.items()) if r["status"] == "OK"]
     require(sorted(i for g in groups for i in g["source_rows"]) == ids, "Group coverage differs from isolated runs")
     triangles = [rows[i]["nA"] + rows[i]["nB"] for i in ids]
     summary = {
         "outcomes": Counter(r["status"] for r in rows.values()),
         "triangles": sum(triangles),
-        "slots": SLOTS,
+        "slots": protocol.slots,
         "warmups": WARMUPS,
         "repetitions": REPS,
         "rejections": sorted(set(rows) - set(ids)),
@@ -403,8 +422,8 @@ def _summary(rows, groups, checks, counters):
         "overlays": [i for i in ids if rows[i]["digest"] != checks[i]["digest"]],
         "isolated_outputs_checked": len(ids) * prior.COUNT,
         "group_finals_checked": len(ids) * prior.COUNT,
-        "group_intermediates_overwritten": len(ids) * prior.COUNT * (SLOTS - 1),
-        "untimed_outputs_checked": len(ids) * SLOTS,
+        "group_intermediates_overwritten": len(ids) * prior.COUNT * (protocol.slots - 1),
+        "untimed_outputs_checked": len(ids) * protocol.slots,
         "capacity_retries": sum(len(rows[i]["attempts"]) - 1 for i in ids),
     }
     summary["digest_matches"] = len(ids) - len(summary["overlays"])
@@ -423,14 +442,16 @@ def _summary(rows, groups, checks, counters):
             metrics["throughput_baseline"] = "archived resident launches on these same rows"
         isolated[key] = metrics
     summary["isolated_latency"] = isolated
-    summary["all_groups_amortized"] = _pool(groups, rows)
-    full = [g for g in groups if g["streams"] == WIDTH]
+    summary["all_groups_amortized"] = _pool(groups, rows, protocol)
+    full = [g for g in groups if g["streams"] == protocol.width]
     if full:
-        summary["ten_stream_amortized"] = _pool(full, rows)
+        summary["ten_stream_amortized" if protocol == _REPEATED else "fifty_stream_amortized"] = _pool(
+            full, rows, protocol
+        )
     return summary
 
 
-def summarize(out, smoke=False):
+def summarize(out, smoke=False, protocol=_REPEATED):
     """Verify archived evidence and report latency and steady-state throughput."""
     checks = _reference()
     cases, _ = catalog()
@@ -443,15 +464,15 @@ def summarize(out, smoke=False):
             meta["timings_sha256"] == sha(raw) and not meta["failed"] and list(rows) == meta["requested"],
             "Bad smoke run",
         )
-        groups = _audit(out, rows, checks, cases, reference)
+        groups = _audit(out, rows, checks, cases, reference, protocol)
         counters = None
     else:
         rows, counters = _records(out, "timings")
         groups = []
         for b in range(len(BATCHES)):
-            groups.extend(_audit(out / f"b{b:02}", rows, checks, cases, reference))
+            groups.extend(_audit(out / f"b{b:02}", rows, checks, cases, reference, protocol))
         require(len(rows) == 1000 and sum(r["status"] == "OK" for r in rows.values()) == 988, "Incomplete population")
-    summary = _summary(rows, groups, checks, counters)
+    summary = _summary(rows, groups, checks, counters, protocol)
     summary["scope"] = "smoke" if smoke else "strict"
     text = json.dumps(summary, indent=2, allow_nan=False)
     (out / "summary.json").write_text(text + "\n")
@@ -466,12 +487,14 @@ if __name__ == "__main__":
     method.add_argument("--rows", nargs="+", type=int)
     method.add_argument("--batch", type=int, choices=range(len(BATCHES)))
     method.add_argument("--summary", action="store_true")
+    parser.add_argument("--single-pass", action="store_true", help="Run each accepted pair once per submission")
     args = parser.parse_args()
+    protocol = _SINGLE_PASS if args.single_pass else _REPEATED
     if args.summary:
-        summarize(args.out)
+        summarize(args.out, protocol=protocol)
     elif args.rows:
-        if run(args.out, args.rows, args.npz):
+        if run(args.out, args.rows, args.npz, protocol):
             raise SystemExit(1)
-        summarize(args.out, smoke=True)
+        summarize(args.out, smoke=True, protocol=protocol)
     else:
-        raise SystemExit(int(bool(run(args.out / f"b{args.batch:02}", BATCHES[args.batch], args.npz))))
+        raise SystemExit(int(bool(run(args.out / f"b{args.batch:02}", BATCHES[args.batch], args.npz, protocol))))
