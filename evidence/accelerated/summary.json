@@ -1,0 +1,67 @@
+{
+  "outcomes": {
+    "OK": 988,
+    "INVALID_INPUT": 12
+  },
+  "triangles": 25989970,
+  "cgroup_deltas": {
+    "nr_periods": 820,
+    "nr_throttled": 0,
+    "throttled_usec": 0
+  },
+  "digest_matches": 988,
+  "overlays": [],
+  "checked_outputs": 17784,
+  "resident_ms": {
+    "p50_ms": 0.4998079985380173,
+    "p95_ms": 1.276276832818985,
+    "geomean_ms": 0.5492160494654917,
+    "triangles_per_second": 42131649.927526265,
+    "archive": {
+      "p50_ms": 0.6890400052070618,
+      "p95_ms": 1.568985593318939,
+      "geomean_ms": 0.7288218697596377,
+      "triangles_per_second": 32247538.25509755
+    },
+    "speedup": {
+      "n": 988,
+      "ratio": 1.3270221627152776,
+      "interval95": [
+        1.3218780837568058,
+        1.3318004439152966
+      ]
+    },
+    "geomean_ms_interval95": [
+      0.534146287700511,
+      0.5652000674626245
+    ],
+    "faster_pairs": 988,
+    "capacity_retries": 3
+  },
+  "replace_ms": {
+    "p50_ms": 0.5294559895992279,
+    "p95_ms": 1.3612367689609526,
+    "geomean_ms": 0.5882895162364704,
+    "triangles_per_second": 39431807.655236654,
+    "archive": {
+      "p50_ms": 0.724448025226593,
+      "p95_ms": 1.677724778652191,
+      "geomean_ms": 0.7692027268085386,
+      "triangles_per_second": 30613461.82788102
+    },
+    "speedup": {
+      "n": 988,
+      "ratio": 1.3075241111373939,
+      "interval95": [
+        1.3026491413322938,
+        1.3121296949617547
+      ]
+    },
+    "geomean_ms_interval95": [
+      0.5723121673422324,
+      0.6053771904836874
+    ],
+    "faster_pairs": 988,
+    "capacity_retries": 0
+  }
+}
