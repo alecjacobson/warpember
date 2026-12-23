@@ -57,14 +57,14 @@ def _plot(data, labels, rates, reference):
     throughput.set_yticks(range(len(rates)), labels, color=ink)
     throughput.invert_yaxis()
     throughput.grid(axis="x", color=rule, linewidth=0.8)
-    throughput.barh(range(len(rates)), rates, height=0.57, color=["#005045", *colors])
+    throughput.barh(range(len(rates)), rates, height=0.57, color=["#005045", "#08625a", *colors])
     for i, rate in enumerate(rates):
         throughput.text(rate + 2.5, i, f"{rate:.1f}", va="center", weight="bold", color=ink)
     throughput.set_xlabel("Million input triangles per second", color=gray, labelpad=8)
     fig.text(
         0.031,
         0.031,
-        "Left shows the fraction completed by each time. Only the top bar overlaps independent pairs. "
+        "Left shows the fraction completed by each time. The top two bars overlap independent pairs. "
         "The CPU values come from Figure 13 on different hardware.",
         color=gray,
         fontsize=9,
@@ -80,8 +80,16 @@ def main():
     reference = json.loads((REPO / "ember-paper-targets.json").read_bytes())["fig13"]
     current, _ = _records(OUT, "timings")
     indexed, _ = _records(ROOT / "prepared", "timings")
+    distinct, _ = _records(ROOT / "distinct", "timings")
+    single = json.loads((ROOT / "distinct/summary.json").read_bytes())
+    require(
+        single["slots"] == 1
+        and single["group_intermediates_overwritten"] == 0
+        and single["all_groups_amortized"]["ms"]["calls"] == 988,
+        "Expected a single pass with no overwritten outputs",
+    )
     baseline, _ = _records(ROOT / "resident-time", "timings")
-    for root in (OUT, ROOT / "prepared"):
+    for root in (OUT, ROOT / "prepared", ROOT / "distinct"):
         for path in root.glob("b*/manifest.json"):
             manifest = json.loads(path.read_bytes())
             for name, digest in manifest["sources"].items():
@@ -90,9 +98,9 @@ def main():
     for i in range(1000):
         a, b, c = current[i], indexed[i], baseline[i]
         row = {k: a[k] for k in ("case_id", "nA", "nB", "status")}
-        require(all(a[k] == b[k] == c[k] for k in row), f"Changed case {i}")
+        require(all(a[k] == b[k] == c[k] == distinct[i][k] for k in row), f"Changed case {i}")
         if row["status"] == "OK":
-            require(a["digest"] == b["digest"] == c["digests"][0], f"Changed exact output {i}")
+            require(a["digest"] == b["digest"] == c["digests"][0] == distinct[i]["digest"], f"Changed exact output {i}")
             row.update(
                 baseline_ms=c["medians"]["ms"],
                 resident_ms=a["medians"]["resident_ms"],
@@ -112,13 +120,19 @@ def main():
     prepared = json.loads((ROOT / "prepared/summary.json").read_bytes())
     dynamic = json.loads((OUT / "summary.json").read_bytes())
     rates = [
+        single["all_groups_amortized"]["ms"]["triangles_per_second"],
         prepared["all_groups_amortized"]["ms"]["triangles_per_second"],
         prepared["isolated_latency"]["ms"]["triangles_per_second"],
         dynamic["resident_ms"]["triangles_per_second"],
         dynamic["resident_ms"]["archive"]["triangles_per_second"],
         reference["approx_throughput_input_tri_per_s"],
     ]
-    _plot(good, ["Indexed batch", "Indexed", "Rebuilt", "Earlier graph", "Paper CPU"], np.array(rates) / 1e6, reference)
+    _plot(
+        good,
+        ["Single pass", "Repeated batch", "Indexed", "Rebuilt", "Earlier graph", "Paper CPU"],
+        np.array(rates) / 1e6,
+        reference,
+    )
 
 
 if __name__ == "__main__":

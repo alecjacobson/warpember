@@ -78,6 +78,29 @@ mesh = indexed.mesh()  # optional host read of final sizes and status
 
 Each launch recomputes cross contacts, partitions, winding labels, selection and packed output on the device. Keep the original meshes immutable and the plan alive until all consumers finish. A second plan can pair either index with a different partner. Use a separate plan per concurrent stream. The output lifetime, device status and capacity rules are the same as for `PairPlan`. Use `PairPlan.launch(other_scene)` when the inputs themselves change.
 
+### Run distinct pairs concurrently
+
+Build one indexed plan per pair on the current CUDA stream. The following example enqueues each plan once and joins the workers on the device. Keep the plans and workers alive and consume the outputs on the original stream before the next submission. Each concurrent plan needs its own scratch space.
+
+```python
+import warp as wp
+
+# left and right are independent mesh indexes on the same device.
+plans = [ew.IndexedPlan(a_index, b_index, ew.DIFFERENCE)
+         for a_index, b_index in [(left, right), (right, left)]]
+main = wp.get_stream(left.mesh.device)
+workers = [wp.Stream(main.device) for _ in plans]
+ready = main.record_event()
+outputs = []
+for worker, plan in zip(workers, plans, strict=True):
+    worker.wait_event(ready)
+    with wp.ScopedStream(worker, sync_enter=False, sync_exit=False):
+        outputs.append(plan.launch())
+for worker in workers:
+    main.wait_stream(worker)
+# On main, check each output.counts[3] before consuming it.
+```
+
 ## What a call guarantees
 
 - Input must be a closed oriented chain after snapping. A closed chain may have self-intersections, nested components, reversed shells, repeated faces or T-junctions. Open edges, collapsed triangles and invalid references raise `GeometryError` with a typed status. `quarantine=True` explicitly records the indices of zero-area faces in `mesh.quarantined` and checks the remaining chain before returning it.
