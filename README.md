@@ -114,9 +114,9 @@ The [implementation notes](docs/algorithm.md) cover signs, exact bounds, layout,
 
 ## Results
 
-The [CUDA comparison](evidence/accelerated/README.md) measured **0.254 ms** geometrically for an isolated solve with independently indexed operands. Independent pairs running concurrently sustained **199.15 million input triangles/s**. That is 6.3× the isolated speed and 13.3× the throughput reported for parallel C++ in Figure 13, on different hardware. Index preparation and graph capture are separate costs.
+The [CUDA comparison](evidence/accelerated/README.md) measured **0.241 ms** geometrically for an isolated solve with independently indexed operands. The [single-pass measurement](evidence/distinct/) sustained **213.03 million input triangles/s**, with each independent pair submitted once per timing window. The ratios are 6.65× for isolated latency and 14.2× for concurrent throughput against the historical parallel CPU results in Figure 13, on different hardware. Index preparation and graph capture are separate costs.
 
-The dynamic graph rebuilt its hierarchy on every call in **0.549 ms** geometrically, or **0.588 ms** including replacement of both operands on the GPU. All 988 successful results matched the [validated outputs](evidence/resident-check/README.md) byte for byte. The [earlier graph](evidence/resident-time/README.md) measured 0.729 ms for resident execution.
+The dynamic graph rebuilt its hierarchy on every call in **0.537 ms** geometrically, or **0.576 ms** including replacement of both operands on the GPU. All 988 successful results matched the [validated outputs](evidence/resident-check/README.md) byte for byte. The [earlier graph](evidence/resident-time/README.md) measured 0.729 ms for resident execution.
 
 In the original subdivision study we ran all 1,000 ordered pairs from the authors’ supplement. On **988 pairs**, both Warp backends produced a verified closed boundary. Of those results, 986 matched byte for byte. The other two had different subdivisions and passed full exact comparisons of oriented coverage and winding labels. **Twelve pairs failed strict input checks** when triangles collapsed during quantization. A separate opt-in experiment removed those faces and passed on both devices. The original failures remain in the [case table](evidence/comparison/paired.csv).
 
